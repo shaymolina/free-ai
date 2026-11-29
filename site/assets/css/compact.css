@@ -780,3 +780,14 @@ body { font-size: 14.5px; }
 .vs-code i:nth-child(1) { width: 70%; } .vs-code i:nth-child(2) { width: 90%; background: #7a5a3a; } .vs-code i:nth-child(3) { width: 55%; } .vs-code i:nth-child(4) { width: 80%; }
 @media (max-width: 520px) { .vs-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .vs-c { padding: 9px; gap: 4px; } .vs-say, .vs-code { display: none; } .vs-c b { font-size: 13px; } .vs-c small, .vs-c em { font-size: 10.5px; white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { .vs-c, .vs-say { animation: none; } }
+
+/* איור: קלוד קוד לא עובד (הודעה ← מה זה אומר ← מה עושים) */
+.ill-fx { gap: 10px; }
+.fx-err { background: #1f1f1f; color: #f3f3f3; border-radius: var(--r-md); box-shadow: var(--shadow-float); padding: 13px 15px; display: grid; gap: 5px; animation: ill-up .6s cubic-bezier(.2,.8,.2,1) both .2s; }
+.fx-err small { font-size: 11.5px; color: #a8a8a8; }
+.fx-err span { font-family: var(--font-mono); font-size: 13px; line-height: 1.45; color: #ff9f8a; text-align: left; overflow-wrap: anywhere; }
+.fx-mean { background: var(--bg); border-radius: var(--r-md); box-shadow: var(--shadow-float), inset 0 0 0 1px var(--line-2); padding: 12px 14px; display: flex; align-items: baseline; gap: 10px; font-size: 14px; line-height: 1.45; color: var(--ink); animation: ill-up .6s cubic-bezier(.2,.8,.2,1) both .8s; }
+.fx-mean em { flex: none; font-style: normal; font-size: 11px; font-weight: 700; color: var(--brand); background: var(--brand-soft); border-radius: var(--r-xs); padding: 2px 7px; }
+.fx-do { animation-delay: 1.4s; }
+@media (max-width: 520px) { .fx-err span { font-size: 12px; } .fx-mean { font-size: 12.5px; } }
+@media (prefers-reduced-motion: reduce) { .fx-err, .fx-mean, .fx-do { animation: none; } }

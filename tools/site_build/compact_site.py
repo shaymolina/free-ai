@@ -8,7 +8,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "78"
+CSS_VERSION = "79"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -581,6 +581,7 @@ build_chapter(
         ("נכנסים לחשבון", "פותחים את קלוד ומתחברים עם אותו מייל מהפרק הקודם.", "claude-install-4.png"),
         ("לוחצים על Code", "למעלה בוחרים בלשונית Code. זה המקום שבו בונים.", "claude-install-5.png"),
     ]),
+    extra='\n                <p class="more-link">אין לשונית Code או שמופיעה שגיאה? <a href="article-claude-code-not-working.html">קלוד קוד לא עובד: הבעיות הנפוצות ואיך פותרים אותן</a></p>',
 )
 
 
@@ -690,7 +691,8 @@ build_chapter(
     flow=flow([
         ("איפה רואים", "לוחצים על העיגול הקטן בפינה למטה. רואים כמה כבר נוצל.", "claude-usage.png"),
     ]),
-    extra='\n                <p class="more-link">רוצים יותר עבודה בחודש? <a href="article-claude-code-price.html">כמה עולה קלוד קוד, וכל המנויים</a></p>',
+    extra='\n                <p class="more-link">רוצים יותר עבודה בחודש? <a href="article-claude-code-price.html">כמה עולה קלוד קוד, וכל המנויים</a></p>'
+          + '\n                <p class="more-link">מופיעה הודעת שגיאה אחרת? <a href="article-claude-code-not-working.html">מה אומרות ההודעות של קלוד קוד ומה עושים</a></p>',
 )
 
 
@@ -1054,6 +1056,13 @@ ILL_VS = """<div class="ill ill-vs" aria-hidden="true">
 </div>"""
 
 
+ILL_FIX = """<div class="ill ill-fx" aria-hidden="true">
+    <div class="fx-err"><small>ההודעה במסך:</small><span dir="ltr">You've hit your session limit · resets 3:45pm</span></div>
+    <div class="fx-mean"><em>מה זה אומר</em><span>נגמרה המכסה של 5 השעות. שום דבר לא התקלקל</span></div>
+    <div class="vb-fix fx-do"><span>ב-15:45 ממשיכים מאותה נקודה</span><b>עובד שוב ✓</b></div>
+</div>"""
+
+
 _ART_PENDING = []  # המאמרים נכתבים רק אחרי שכולם ידועים, בשביל "עוד מאמרים"
 
 
@@ -1260,6 +1269,7 @@ build_article(
             ])}
             <div class="note-box"><b>מה אנחנו בוחרים:</b> האפליקציה במחשב, כי הכול בלחיצות.</div>
             <p class="more-link">שמעתם גם על קרסר או קודקס? <a href="article-claude-code-vs-codex-cursor.html">קלוד קוד, קודקס או קרסר: מה ההבדל</a>.</p>
+            <p class="more-link">התחלתם ומשהו לא עובד? <a href="article-claude-code-not-working.html">קלוד קוד לא עובד: הבעיות הנפוצות ואיך פותרים אותן</a>.</p>
 
             <h2>כמה עולה קלוד קוד</h2>
             {plans([
@@ -1770,6 +1780,82 @@ build_article(
     lead="שלושתם כותבים קוד בשבילכם. קלוד קוד וקודקס הם עוזרים שבונים לפי בקשה, וקרסר הוא עורך קוד עם עוזר בפנים. למי שלא מתכנת, קלוד קוד הכי פשוט.",
     visual=ILL_VS,
     date="28 בנובמבר 2026",
+)
+
+build_article(
+    "article-claude-code-not-working.html",
+    "קלוד קוד לא עובד? הבעיות הנפוצות ואיך פותרים אותן",
+    "קלוד קוד לא עובד, נתקע או מציג שגיאה? מה אומרות ההודעות הנפוצות (מגבלה, Overloaded, התחברות, Windows) ומה עושים בכל מקרה, בעברית פשוטה.",
+    5,
+    f"""
+            <h2>התשובה הקצרה</h2>
+            <p>ברוב המקרים קלוד קוד לא שבור. או שנגמרה המכסה של המנוי והיא תחזור בשעה שכתובה בהודעה, או שהשרתים של Anthropic עמוסים לכמה דקות.</p>
+            <p>מה שעושים: קוראים את ההודעה האדומה, מוצאים אותה בטבלה שבהמשך, ועושים מה שכתוב לידה. לרוב זה לחכות, להתחבר מחדש או לפתוח שיחה חדשה.</p>
+
+            <h2>קודם בודקים: זה אצלכם או אצל Anthropic</h2>
+            {duo([
+                ("אצל Anthropic", "נופל אצל כולם", "נכנסים ל-status.claude.com. אם יש שם תקלה, אין מה לתקן אצלכם. מחכים שזה יחזור."),
+                ("אצלכם", "נופל רק לכם", "באתר הכול ירוק? אז הבעיה במחשב, בחשבון או במנוי, ואת זה פותרים לבד עם הטבלה שבהמשך."),
+            ])}
+            <p>זה כמו הפסקת חשמל: לפני שקוראים לחשמלאי, מציצים אם גם אצל השכנים חושך.</p>
+
+            <h2>ההודעה במסך ומה עושים</h2>
+            {table(["מה כתוב", "מה זה אומר", "מה עושים"], [
+                ['<span dir="ltr">You&#39;ve hit your session limit · resets 3:45pm</span>', "נגמרה כמות העבודה של 5 השעות", "מחכים לשעה שכתובה. אפשר לסמן Auto-continue when limits reset, והוא ימשיך לבד"],
+                ['<span dir="ltr">weekly limit</span>', "נגמרה הכמות של כל השבוע", "מחכים לאיפוס השבועי, או עוברים למנוי גדול יותר"],
+                ['<span dir="ltr">529 Overloaded</span>', "השרתים עמוסים עכשיו. זה לא המכסה שלכם, ולא יורד ממנה", "מחכים כמה דקות ושולחים שוב, או מחליפים מודל"],
+                ['<span dir="ltr">500 Internal server error</span>', "תקלה אצל Anthropic", "בודקים ב-status.claude.com, מחכים ושולחים שוב"],
+                ['<span dir="ltr">OAuth / session expired / Please run /login</span>', "פג תוקף ההתחברות, כמו כרטיס כניסה שנגמר", "מתנתקים, סוגרים את קלוד, פותחים ומתחברים שוב"],
+                ['<span dir="ltr">requires either Git for Windows or PowerShell</span>', "ב-Windows חסרה תוכנה שקלוד קוד צריך כדי להריץ פקודות", 'מתקינים Git for Windows מ-<a href="https://git-scm.com" target="_blank" rel="noopener">git-scm.com</a> ופותחים את קלוד מחדש'],
+            ])}
+            <p class="art-src">ההודעות והפתרונות לפי <a href="https://code.claude.com/docs/en/errors" target="_blank" rel="noopener">רשימת השגיאות</a> ו<a href="https://code.claude.com/docs/en/troubleshooting" target="_blank" rel="noopener">דף התקלות</a> של Anthropic, נבדק ב-29 בנובמבר 2026. אצלכם השעה והניסוח יכולים להיות קצת אחרים.</p>
+            <p>מה זה בדיוק מגבלת 5 שעות, ואיפה רואים כמה נשאר: <a href="guide-11.html">כמה נשאר מהמנוי</a>.</p>
+
+            <h2>אין לשונית Code, או שקלוד קוד לא נפתח</h2>
+            {rows_html([
+                ("יש לכם מנוי Free", 'קלוד קוד לא כלול בחינמי. צריך מנוי בתשלום, מ-20$ לחודש. <a href="article-claude-code-price.html">כמה עולה קלוד קוד</a>'),
+                ("נכנסתם עם מייל אחר", "המנוי שייך למייל אחד. מתנתקים ומתחברים עם המייל שעליו שילמתם"),
+                ("פתחתם את קלוד בדפדפן", 'הלשונית Code נמצאת באפליקציה למחשב. <a href="guide-4.html">איך מתקינים את האפליקציה</a>'),
+                ("אחרי עדכון משהו השתנה", "סוגרים את האפליקציה לגמרי ופותחים מחדש. אם לא עזר, מורידים את הגרסה האחרונה מ-claude.com/download ומתקינים מעליה"),
+            ])}
+
+            <h2>נתקע, איטי או שוכח מה ביקשתם</h2>
+            <p>שיחה ארוכה מאוד היא כמו תיק גב שמכניסים אליו עוד ועוד דברים: בסוף קשה למצוא בו משהו. קלוד קוד מתחיל להיות איטי ולשכוח הוראות מההתחלה.</p>
+            {rows_html([
+                ("כותבים <bdi dir=\"ltr\">/compact</bdi>", "קלוד מסכם את השיחה עד עכשיו וממשיך מהסיכום. כמו לרוקן את התיק ולהשאיר רק מה שצריך"),
+                ("פותחים שיחה חדשה", "לכל משימה חדשה. הקבצים נשארים בפרויקט, רק השיחה מתחילה נקייה"),
+                ("עוצרים ומנסחים מחדש", "נתקע באותה טעות? לוחצים עצור וכותבים מה בדיוק לא עובד, במקום \"זה עדיין לא עובד\""),
+            ])}
+
+            <h2>בנה משהו אחר ממה שביקשתם</h2>
+            <p>זו לא תקלה. קלוד קוד בנה את מה שהוא הבין מההודעה שלכם. "תבנה לי אתר" מביא אתר כללי. "דף לנגרייה, עם תמונות עבודות וטופס יצירת קשר" מביא משהו קרוב למה שרציתם.</p>
+            <p>מתקנים באותה שיחה: "הכותרת גדולה מדי", "תוריד את החלק של המחירים". איך כותבים בקשה טובה מההתחלה: <a href="article-what-is-prompt.html">מה זה פרומפט ואיך כותבים פרומפט טוב</a>, ולבנייה של אתר: <a href="guide-18.html">איך כותבים פרומפט לקלוד קוד</a>.</p>
+
+            <h2>כשכלום לא עזר</h2>
+            {rows_html([
+                ("1. כותבים <bdi dir=\"ltr\">/doctor</bdi>", "קלוד קוד בודק את עצמו: ההתקנה, ההגדרות וההרחבות. הוא מציע תיקונים ומתקן אחרי שתאשרו"),
+                ("2. מתנתקים ומתחברים", "כותבים <bdi dir=\"ltr\">/logout</bdi>, סוגרים, פותחים ומתחברים שוב. אם זה חוזר כל יום, בודקים שהשעה במחשב נכונה"),
+                ("3. מדווחים ל-Anthropic", "כותבים <bdi dir=\"ltr\">/feedback</bdi> ומתארים מה קרה. ההודעה מגיעה ישר אליהם"),
+                ("4. בעיה בתשלום או בחשבון", 'פונים לתמיכה של Anthropic דרך <a href="https://support.claude.com" target="_blank" rel="noopener">support.claude.com</a>'),
+            ])}
+            <div class="note-box"><b>מה אנחנו עושים:</b> קודם status.claude.com, אחר כך קוראים את ההודעה עד הסוף. ברוב הפעמים התשובה כתובה בה, כולל השעה שבה אפשר להמשיך.</div>
+
+            <h2>שאלות נפוצות</h2>
+            {faq_html([
+                ("למה קלוד לא עובד לי?", "בדרך כלל אחד משלושה: נגמרה המכסה (כתובה בהודעה שעת החזרה), השרתים עמוסים (מחכים כמה דקות), או שההתחברות פגה (מתנתקים ומתחברים שוב)."),
+                ("איך יודעים אם קלוד קוד נפל היום?", "נכנסים ל-status.claude.com. שם Anthropic מפרסמת תקלות בזמן אמת. אם הכול ירוק שם, הבעיה אצלכם."),
+                ("למה קלוד קוד לא עובד במנוי החינמי?", 'כי הוא לא כלול בו. קלוד קוד מגיע רק במנויים בתשלום, מ-20$ לחודש. <a href="article-claude-code-price.html">כל המחירים</a>.'),
+                ("הודעת Overloaded מורידה לי מהמכסה?", "לא. לפי Anthropic זה עומס זמני אצלם, והוא לא נספר במגבלת השימוש שלכם."),
+                ("מתי המגבלה מתאפסת?", 'השעה כתובה בהודעה עצמה. מגבלת 5 שעות מתחילה מההודעה הראשונה, ויש גם מגבלה שבועית. <a href="guide-11.html">איך רואים כמה נשאר</a>.'),
+                ("קלוד קוד הפסיק לעבוד אחרי עדכון. מה עושים?", "סוגרים את האפליקציה לגמרי ופותחים מחדש. לא עזר? מורידים את הגרסה האחרונה ומתקינים מעליה. הפרויקטים לא נמחקים."),
+            ])}
+            <p class="more-link">עוד לא התחלתם? <a href="article-what-is-claude-code.html">מה זה קלוד קוד, בהסבר פשוט</a>, <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>, או <a href="guide-1.html">המדריך הכתוב מההתחלה</a>.</p>
+            <p class="art-src">מקורות: <a href="https://code.claude.com/docs/en/troubleshooting" target="_blank" rel="noopener">Troubleshooting</a>, <a href="https://code.claude.com/docs/en/errors" target="_blank" rel="noopener">Error reference</a>, <a href="https://code.claude.com/docs/en/troubleshoot-install" target="_blank" rel="noopener">Troubleshoot installation and login</a>, <a href="https://claude.com/pricing" target="_blank" rel="noopener">Claude pricing</a>. נבדק ב-29 בנובמבר 2026.</p>"""
+,
+    seo_title="קלוד קוד לא עובד? הבעיות הנפוצות ואיך פותרים אותן",
+    lead="ברוב המקרים קלוד קוד לא שבור: נגמרה המכסה, השרתים עמוסים או שההתחברות פגה. מה כל הודעה אומרת, ומה עושים בכל מקרה.",
+    visual=ILL_FIX,
+    date="29 בנובמבר 2026",
 )
 
 _GS = (SITE / "files/github-drive-backup.gs").read_text()

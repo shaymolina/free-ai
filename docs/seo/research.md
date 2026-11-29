@@ -1,5 +1,5 @@
 # מחקר SEO – Free AI
-עודכן: 2026-11-28. מתעדכן על ידי סוכן ה-SEO (`.claude/agents/seo.md`).
+עודכן: 2026-11-29. מתעדכן על ידי סוכן ה-SEO (`.claude/agents/seo.md`).
 
 ## מצב נוכחי
 - האתר עוד לא מופיע בגוגל: חיפוש `site:free-ai.co.il` לא החזיר שום עמוד.
@@ -50,6 +50,7 @@
 | מה זה קלוד / claude ai / קלוד בעברית / קלוד איך מתחילים / האם קלוד בחינם | /article-what-is-claude |
 | מה זה וייב קודינג / vibe coding מה זה / וייב קודינג קלוד / וייב קודינג בעברית | /article-vibe-coding |
 | קלוד קוד או קרסר / קלוד קוד או קודקס / מה ההבדל בין קודקס לקלוד קוד / מה זה קרסר | /article-claude-code-vs-codex-cursor |
+| קלוד קוד לא עובד / קלוד לא עובד / שגיאות בקלוד קוד (Overloaded, מגבלה, התחברות) | /article-claude-code-not-working |
 | מה זה פרומפט / פרומפט מה זה / איך כותבים פרומפט טוב / איך לכתוב פרומפט נכון / פרומפט בעברית | /article-what-is-prompt (פרומפט לבניית אתר בקלוד קוד נשאר ב-/guide-18) |
 
 ## נתוני Google Keyword Planner (ישראל, 2026-11-18)
@@ -92,7 +93,7 @@
 | מה זה ואיך מתחילים | מה זה קלוד קוד, איך קלוד קוד עובד, איך להתחיל, איך לעבוד עם קלוד קוד | /article-what-is-claude-code (פורסם 2026-11-18) |
 | השוואות | קלוד קוד או קודקס, קלוד קוד או קרסר, מה זה קרסר, מה זה קודקס | /article-claude-code-vs-codex-cursor (פורסם 2026-11-28); קלוד מול קלוד קוד נשאר ב-/guide-2 |
 | ללמוד בעברית | קורס קלוד קוד בעברית, קורס חינמי, למתחילים, מומלץ, האם קלוד קוד עובד בעברית | /course + שאלות נפוצות בדף הבית |
-| תקלות | קלוד קוד לא עובד | מאמר חדש: "קלוד קוד לא עובד? פתרונות" |
+| תקלות | קלוד קוד לא עובד, קלוד לא עובד, למה קלוד לא עובד לי, claude code error 529 | /article-claude-code-not-working (פורסם 2026-11-29) |
 | וייב קודינג | מה זה וייב קודינג, קורס וייב קודינג, בעברית, וייב קודינג קלוד | /article-vibe-coding (פורסם 2026-11-25) |
 | סקילים | סקילים קלוד, מה זה skills קלוד, סקילים מומלצים לקלוד, רשימת סקילים, איך מוסיפים סקילים | /guide-14 (מה זה) + /article-claude-skills (רשימה, פורסם 2026-11-25) + /skills |
 
@@ -104,8 +105,8 @@
 5. ~~**מה זה קלוד (Claude) ואיך מתחילים, בעברית.**~~ **פורסם 2026-11-26:** https://free-ai.co.il/article-what-is-claude (בריף: `docs/seo/brief-what-is-claude.md`). קישורים נכנסים: /guide-2, /guide-3, עמוד המאמרים.
 6. ~~**פרומפט: מה זה ואיך כותבים פרומפט טוב לקלוד.**~~ **פורסם 2026-11-27:** https://free-ai.co.il/article-what-is-prompt (בריף: `docs/seo/brief-what-is-prompt.md`). קישורים נכנסים: /guide-18, /article-what-is-claude (צעד "כותבים בקשה ראשונה"), עמוד המאמרים.
 7. ~~**קלוד קוד, קודקס או קרסר: מה ההבדל ומה מתאים למי שלא מתכנת.**~~ **פורסם 2026-11-28:** https://free-ai.co.il/article-claude-code-vs-codex-cursor (בריף: `docs/seo/brief-claude-code-vs-codex-cursor.md`). קישורים נכנסים: /article-what-is-claude-code (אחרי "איפה עובדים"), /article-claude-code-price, עמוד המאמרים.
-8. **הבא בתור: קלוד קוד לא עובד? הבעיות הנפוצות ואיך פותרים אותן.**
-9. **מה זה MCP, בעברית פשוטה.**
+8. ~~**קלוד קוד לא עובד? הבעיות הנפוצות ואיך פותרים אותן.**~~ **פורסם 2026-11-29:** https://free-ai.co.il/article-claude-code-not-working (בריף: `docs/seo/brief-claude-code-not-working.md`). קישורים נכנסים: /guide-4, /guide-11, /article-what-is-claude-code, עמוד המאמרים.
+9. **הבא בתור: מה זה MCP, בעברית פשוטה.**
 
 ## עובדות שנבדקו (מקור רשמי)
 - 2026-11-18, https://claude.com/pricing: Free בלי קלוד קוד; Pro 20$ לחודש בתשלום חודשי (17$ בשנתי); Max 100$; Ultra 200$. כולם חוץ מ-Free כוללים קלוד קוד.
@@ -126,6 +127,8 @@
 - 2026-11-27, https://claude.com/resources/articles/best-practices-for-prompt-engineering: להתחיל מדוגמה אחת; רשות להגיד "לא יודע"; הפרומפט הראשון כמעט אף פעם לא מושלם.
 
 - 2026-11-28, https://code.claude.com/docs/en/vs-code: יש כפתור "Install for Cursor", והתוסף מותקן גם בעורכים אחרים שמבוססים על VS Code. https://code.claude.com/docs/en/overview: האפליקציה למחשב דורשת מנוי בתשלום. https://claude.com/pricing: Pro 20$ (17$ בשנתי), Max 100$, Ultra 200$, Free בלי קלוד קוד.
+
+- 2026-11-29, https://code.claude.com/docs/en/troubleshooting: `/doctor` בודק התקנה והגדרות ומציע תיקונים; `claude doctor` כשלא נפתח; `/feedback` לדיווח; `/compact` כשהעבודה כבדה. https://code.claude.com/docs/en/errors: הודעת מגבלה מציינת שעת איפוס; `/usage`; באפליקציה Auto-continue when limits reset; 529 Overloaded הוא עומס זמני ולא נספר במכסה; status.claude.com. https://code.claude.com/docs/en/troubleshoot-install: `/logout` ו-`/login`, שעון המחשב, Git for Windows או PowerShell.
 
 ## מקורות המחקר
 - https://www.mako.co.il/nexter-guide/Article-26bc2c1c2fa6c91026.htm
