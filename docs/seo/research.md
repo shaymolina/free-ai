@@ -40,7 +40,8 @@
 | בחירת מודל בקלוד (Opus / Sonnet / Haiku) | /guide-9 |
 | קלוד קוד מחיר / כמה עולה קלוד קוד / קלוד קוד בחינם / מחירון | /article-claude-code-price |
 | מגבלות שימוש בקלוד / כמה נשאר מהמנוי | /guide-11 |
-| מה זה MCP / קונקטורים בקלוד | /guide-13 |
+| מה זה MCP / mcp קלוד / claude mcp / mcp server / mcp מול סקיל | /article-what-is-mcp |
+| קונקטורים בקלוד (איפה לוחצים) | /guide-13, /guide-17 |
 | מה זה סקילים בקלוד / Claude Skills | /guide-14, /skills |
 | סקילים מומלצים לקלוד / רשימת סקילים / claude skills | /article-claude-skills |
 | פלאגינים לקלוד קוד | /guide-15 |
@@ -95,6 +96,7 @@
 | ללמוד בעברית | קורס קלוד קוד בעברית, קורס חינמי, למתחילים, מומלץ, האם קלוד קוד עובד בעברית | /course + שאלות נפוצות בדף הבית |
 | תקלות | קלוד קוד לא עובד, קלוד לא עובד, למה קלוד לא עובד לי, claude code error 529 | /article-claude-code-not-working (פורסם 2026-11-29) |
 | וייב קודינג | מה זה וייב קודינג, קורס וייב קודינג, בעברית, וייב קודינג קלוד | /article-vibe-coding (פורסם 2026-11-25) |
+| MCP | מה זה mcp, מה זה mcp server, mcp קלוד, claude mcp vs skills, claude mcp how to add | /article-what-is-mcp (פורסם 2026-11-29) |
 | סקילים | סקילים קלוד, מה זה skills קלוד, סקילים מומלצים לקלוד, רשימת סקילים, איך מוסיפים סקילים | /guide-14 (מה זה) + /article-claude-skills (רשימה, פורסם 2026-11-25) + /skills |
 
 ## תור המאמרים (לפי סדר עדיפות, מעודכן לפי הנתונים)
@@ -106,7 +108,8 @@
 6. ~~**פרומפט: מה זה ואיך כותבים פרומפט טוב לקלוד.**~~ **פורסם 2026-11-27:** https://free-ai.co.il/article-what-is-prompt (בריף: `docs/seo/brief-what-is-prompt.md`). קישורים נכנסים: /guide-18, /article-what-is-claude (צעד "כותבים בקשה ראשונה"), עמוד המאמרים.
 7. ~~**קלוד קוד, קודקס או קרסר: מה ההבדל ומה מתאים למי שלא מתכנת.**~~ **פורסם 2026-11-28:** https://free-ai.co.il/article-claude-code-vs-codex-cursor (בריף: `docs/seo/brief-claude-code-vs-codex-cursor.md`). קישורים נכנסים: /article-what-is-claude-code (אחרי "איפה עובדים"), /article-claude-code-price, עמוד המאמרים.
 8. ~~**קלוד קוד לא עובד? הבעיות הנפוצות ואיך פותרים אותן.**~~ **פורסם 2026-11-29:** https://free-ai.co.il/article-claude-code-not-working (בריף: `docs/seo/brief-claude-code-not-working.md`). קישורים נכנסים: /guide-4, /guide-11, /article-what-is-claude-code, עמוד המאמרים.
-9. **הבא בתור: מה זה MCP, בעברית פשוטה.**
+9. ~~**מה זה MCP, בעברית פשוטה.**~~ **פורסם 2026-11-29:** https://free-ai.co.il/article-what-is-mcp (בריף: `docs/seo/brief-what-is-mcp.md`). קישורים נכנסים: /guide-13, /article-claude-skills (שאלה על סקיל מול MCP), עמוד המאמרים.
+10. **הבא בתור: איך מעלים אתר לאוויר עם קלוד קוד (בחינם).** צריך לבדוק קודם ב-longtail את "איך מעלים אתר לאוויר", "אחסון אתר בחינם", "github pages", ולוודא שלא מתחרה ב-/guide-20 (מעלים לאוויר).
 
 ## עובדות שנבדקו (מקור רשמי)
 - 2026-11-18, https://claude.com/pricing: Free בלי קלוד קוד; Pro 20$ לחודש בתשלום חודשי (17$ בשנתי); Max 100$; Ultra 200$. כולם חוץ מ-Free כוללים קלוד קוד.
@@ -129,6 +132,8 @@
 - 2026-11-28, https://code.claude.com/docs/en/vs-code: יש כפתור "Install for Cursor", והתוסף מותקן גם בעורכים אחרים שמבוססים על VS Code. https://code.claude.com/docs/en/overview: האפליקציה למחשב דורשת מנוי בתשלום. https://claude.com/pricing: Pro 20$ (17$ בשנתי), Max 100$, Ultra 200$, Free בלי קלוד קוד.
 
 - 2026-11-29, https://code.claude.com/docs/en/troubleshooting: `/doctor` בודק התקנה והגדרות ומציע תיקונים; `claude doctor` כשלא נפתח; `/feedback` לדיווח; `/compact` כשהעבודה כבדה. https://code.claude.com/docs/en/errors: הודעת מגבלה מציינת שעת איפוס; `/usage`; באפליקציה Auto-continue when limits reset; 529 Overloaded הוא עומס זמני ולא נספר במכסה; status.claude.com. https://code.claude.com/docs/en/troubleshoot-install: `/logout` ו-`/login`, שעון המחשב, Git for Windows או PowerShell.
+
+- 2026-11-29, https://www.anthropic.com/news/model-context-protocol: MCP פורסם כקוד פתוח ב-25 בנובמבר 2024. https://claude.com/resources/articles/what-is-model-context-protocol: "USB-C for LLMs"; בקלוד שרתי MCP מוכנים נקראים Connectors. https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp: קונקטורים מותאמים בכל התוכניות, ב-Free רק אחד; Customize > Connectors. https://code.claude.com/docs/en/mcp: `/mcp`, `claude mcp add`; לחבר רק שרתים שסומכים עליהם.
 
 ## מקורות המחקר
 - https://www.mako.co.il/nexter-guide/Article-26bc2c1c2fa6c91026.htm

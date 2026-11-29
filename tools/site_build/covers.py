@@ -189,6 +189,7 @@ ART = {
     "article-what-is-prompt": dict(bg="linear-gradient(160deg,#F2E8DC,#E3CDB6)", pattern="sweep", stroke="#9A3B22", op=(.15, .55, .2)),
     "article-claude-code-vs-codex-cursor": dict(bg="linear-gradient(160deg,#1F1F1F,#3A2418)", pattern="hourglass", stroke="#D97757", op=(.2, .7, .25)),
     "article-claude-code-not-working": dict(bg="linear-gradient(160deg,#5C1E0F,#1F1F1F)", pattern="s", stroke="#FF9F8A", op=(.15, .65, .2)),
+    "article-what-is-mcp": dict(bg="linear-gradient(160deg,#E6BB35,#C2603F)", pattern="field", stroke="#3A1608", op=(.2, .5, .2), n=40, width=.9),
     "skill-security": dict(bg="linear-gradient(160deg,#103B2C,#071E16)", pattern="s", op=(.1, .75, .2)),
     "skill-site-speed": dict(bg="linear-gradient(150deg,#FF2D55,#E83EC2 55%,#7C6CF2)", pattern="hourglass", op=(.6, .25, .6)),
     # קורסים
