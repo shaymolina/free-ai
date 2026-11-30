@@ -1,5 +1,5 @@
 # מחקר SEO – Free AI
-עודכן: 2026-11-29. מתעדכן על ידי סוכן ה-SEO (`.claude/agents/seo.md`).
+עודכן: 2026-11-30. מתעדכן על ידי סוכן ה-SEO (`.claude/agents/seo.md`).
 
 ## מצב נוכחי
 - האתר עוד לא מופיע בגוגל: חיפוש `site:free-ai.co.il` לא החזיר שום עמוד.
@@ -52,6 +52,7 @@
 | מה זה וייב קודינג / vibe coding מה זה / וייב קודינג קלוד / וייב קודינג בעברית | /article-vibe-coding |
 | קלוד קוד או קרסר / קלוד קוד או קודקס / מה ההבדל בין קודקס לקלוד קוד / מה זה קרסר | /article-claude-code-vs-codex-cursor |
 | קלוד קוד לא עובד / קלוד לא עובד / שגיאות בקלוד קוד (Overloaded, מגבלה, התחברות) | /article-claude-code-not-working |
+| איך מעלים אתר לאוויר / איך להעלות אתר לאינטרנט בחינם / כמה עולה להעלות אתר / מה זה github pages | /article-website-online (המסלול עם 4CODE צעד אחרי צעד נשאר ב-/guide-20) |
 | מה זה פרומפט / פרומפט מה זה / איך כותבים פרומפט טוב / איך לכתוב פרומפט נכון / פרומפט בעברית | /article-what-is-prompt (פרומפט לבניית אתר בקלוד קוד נשאר ב-/guide-18) |
 
 ## נתוני Google Keyword Planner (ישראל, 2026-11-18)
@@ -109,7 +110,12 @@
 7. ~~**קלוד קוד, קודקס או קרסר: מה ההבדל ומה מתאים למי שלא מתכנת.**~~ **פורסם 2026-11-28:** https://free-ai.co.il/article-claude-code-vs-codex-cursor (בריף: `docs/seo/brief-claude-code-vs-codex-cursor.md`). קישורים נכנסים: /article-what-is-claude-code (אחרי "איפה עובדים"), /article-claude-code-price, עמוד המאמרים.
 8. ~~**קלוד קוד לא עובד? הבעיות הנפוצות ואיך פותרים אותן.**~~ **פורסם 2026-11-29:** https://free-ai.co.il/article-claude-code-not-working (בריף: `docs/seo/brief-claude-code-not-working.md`). קישורים נכנסים: /guide-4, /guide-11, /article-what-is-claude-code, עמוד המאמרים.
 9. ~~**מה זה MCP, בעברית פשוטה.**~~ **פורסם 2026-11-29:** https://free-ai.co.il/article-what-is-mcp (בריף: `docs/seo/brief-what-is-mcp.md`). קישורים נכנסים: /guide-13, /article-claude-skills (שאלה על סקיל מול MCP), עמוד המאמרים.
-10. **הבא בתור: איך מעלים אתר לאוויר עם קלוד קוד (בחינם).** צריך לבדוק קודם ב-longtail את "איך מעלים אתר לאוויר", "אחסון אתר בחינם", "github pages", ולוודא שלא מתחרה ב-/guide-20 (מעלים לאוויר).
+10. ~~**איך מעלים אתר לאוויר עם קלוד קוד (בחינם).**~~ **פורסם 2026-11-30:** https://free-ai.co.il/article-website-online (בריף: `docs/seo/brief-website-online.md`). קישורים נכנסים: /guide-20, /guide-24, עמוד המאמרים.
+11. **הבא בתור: מה ההבדל בין קלוד קוד לקלוד Cowork.** מה-longtail (2026-11-30): "מה ההבדל בין קלוד קוד לקלוד קוורק", "לקלוד קו וורק". לבדוק עובדות על Cowork ב-support.claude.com, ולוודא שלא מתחרה ב-/guide-2 (קלוד מול קלוד קוד).
+12. **קלוד קוד דוגמאות: 10 דברים שאפשר לבנות בלי לדעת לתכנת.** ("קלוד קוד דוגמאות", "איך לעבוד עם קלוד קוד")
+13. **קלוד קוד טיפים למתחילים.** ("קלוד קוד טיפים", "קלוד קוד איך משתמשים")
+14. **קלוד קוד או Base44: מה ההבדל.** ("מה ההבדל בין קלוד קוד לבייס 44"). אולי כמקטע ב-/article-claude-code-vs-codex-cursor במקום מאמר נפרד.
+15. **קלוד קוד אונליין: לעבוד מהדפדפן בלי להתקין.** ("קלוד קוד אונליין"). לוודא שלא מתחרה ב-/guide-4.
 
 ## עובדות שנבדקו (מקור רשמי)
 - 2026-11-18, https://claude.com/pricing: Free בלי קלוד קוד; Pro 20$ לחודש בתשלום חודשי (17$ בשנתי); Max 100$; Ultra 200$. כולם חוץ מ-Free כוללים קלוד קוד.
@@ -134,6 +140,8 @@
 - 2026-11-29, https://code.claude.com/docs/en/troubleshooting: `/doctor` בודק התקנה והגדרות ומציע תיקונים; `claude doctor` כשלא נפתח; `/feedback` לדיווח; `/compact` כשהעבודה כבדה. https://code.claude.com/docs/en/errors: הודעת מגבלה מציינת שעת איפוס; `/usage`; באפליקציה Auto-continue when limits reset; 529 Overloaded הוא עומס זמני ולא נספר במכסה; status.claude.com. https://code.claude.com/docs/en/troubleshoot-install: `/logout` ו-`/login`, שעון המחשב, Git for Windows או PowerShell.
 
 - 2026-11-29, https://www.anthropic.com/news/model-context-protocol: MCP פורסם כקוד פתוח ב-25 בנובמבר 2024. https://claude.com/resources/articles/what-is-model-context-protocol: "USB-C for LLMs"; בקלוד שרתי MCP מוכנים נקראים Connectors. https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp: קונקטורים מותאמים בכל התוכניות, ב-Free רק אחד; Customize > Connectors. https://code.claude.com/docs/en/mcp: `/mcp`, `claude mcp add`; לחבר רק שרתים שסומכים עליהם.
+
+- 2026-11-30, https://support.claude.com/en/articles/9547008-share-artifacts: משתפים Artifact בכפתור Share ← Who has access ← Anyone with the link (בישנים: Publish), גם ב-Free; ברוב המקרים נפתח בלי חשבון; אי אפשר לשנות שיתוף באפליקציות לטלפון. https://code.claude.com/docs/en/artifacts: Artifact הוא דף אחד בלי backend. https://claude.com/marketplace/plugins/vercel: תוסף Vercel לקלוד קוד, הפקודה `/deploy`.
 
 ## מקורות המחקר
 - https://www.mako.co.il/nexter-guide/Article-26bc2c1c2fa6c91026.htm

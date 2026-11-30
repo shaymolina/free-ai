@@ -808,3 +808,14 @@ body { font-size: 14.5px; }
 .mc-do { animation-delay: 1.9s; }
 @media (max-width: 520px) { .ill-mc .ill-msg { display: none; } .mc-hub { gap: 10px; padding: 10px 12px; } .mc-core { padding: 10px 8px; } .mc-row { font-size: 12.5px; gap: 7px; } .mc-row small { display: none; } }
 @media (prefers-reduced-motion: reduce) { .mc-hub, .mc-row, .mc-do { animation: none; } }
+.ill-lv { gap: 10px; }
+.lv-log { background: var(--bg); border-radius: var(--r-md); box-shadow: var(--shadow-float), inset 0 0 0 1px var(--line-2); padding: 6px 14px; display: grid; }
+.lv-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13.5px; font-weight: 600; color: var(--ink); min-width: 0; animation: ill-up .5s both; }
+.lv-row + .lv-row { border-top: 1px solid var(--line-2); }
+.lv-row:nth-child(1) { animation-delay: .5s; } .lv-row:nth-child(2) { animation-delay: .9s; } .lv-row:nth-child(3) { animation-delay: 1.3s; }
+.lv-row em { flex: none; font-style: normal; font-size: 11px; font-weight: 700; color: var(--brand); background: var(--brand-soft); border-radius: var(--r-xs); width: 20px; height: 20px; display: grid; place-items: center; }
+.lv-row span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lv-row b { flex: none; color: var(--brand); font-size: 13px; }
+.lv-do { animation-delay: 1.7s; }
+@media (max-width: 520px) { .ill-lv .ill-msg { display: none; } .lv-row { font-size: 12.5px; } .lv-do span { font-size: 12.5px; } }
+@media (prefers-reduced-motion: reduce) { .lv-row, .lv-do { animation: none; } }
