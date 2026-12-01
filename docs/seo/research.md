@@ -113,8 +113,8 @@
 9. ~~**מה זה MCP, בעברית פשוטה.**~~ **פורסם 2026-11-29:** https://free-ai.co.il/article-what-is-mcp (בריף: `docs/seo/brief-what-is-mcp.md`). קישורים נכנסים: /guide-13, /article-claude-skills (שאלה על סקיל מול MCP), עמוד המאמרים.
 10. ~~**איך מעלים אתר לאוויר עם קלוד קוד (בחינם).**~~ **פורסם 2026-11-30:** https://free-ai.co.il/article-website-online (בריף: `docs/seo/brief-website-online.md`). קישורים נכנסים: /guide-20, /guide-24, עמוד המאמרים.
 11. ~~**מה ההבדל בין קלוד קוד לקלוד Cowork.**~~ **פורסם 2026-12-01:** https://free-ai.co.il/article-claude-code-vs-cowork (בריף: `docs/seo/brief-claude-code-vs-cowork.md`). קישורים נכנסים: /guide-2, /article-what-is-claude (מקטע "מה עושים איתו"), /article-what-is-claude-code ("איפה עובדים"), עמוד המאמרים.
-12. **הבא בתור: קלוד קוד דוגמאות: 10 דברים שאפשר לבנות בלי לדעת לתכנת.** ("קלוד קוד דוגמאות", "איך לעבוד עם קלוד קוד")
-13. **קלוד קוד טיפים למתחילים.** ("קלוד קוד טיפים", "קלוד קוד איך משתמשים")
+12. ~~**קלוד קוד דוגמאות: 10 דברים שאפשר לבנות בלי לדעת לתכנת.**~~ **פורסם 2026-12-01:** https://free-ai.co.il/article-claude-code-examples (בריף: `docs/seo/brief-claude-code-examples.md`). קישורים נכנסים: /article-what-is-claude-code (מקטע הדוגמאות), /article-vibe-coding ("מה אפשר לבנות"), /guide-18, עמוד המאמרים.
+13. **הבא בתור: קלוד קוד טיפים למתחילים.** ("קלוד קוד טיפים", "קלוד קוד איך משתמשים")
 14. **קלוד קוד או Base44: מה ההבדל.** ("מה ההבדל בין קלוד קוד לבייס 44"). אולי כמקטע ב-/article-claude-code-vs-codex-cursor במקום מאמר נפרד.
 15. **קלוד קוד אונליין: לעבוד מהדפדפן בלי להתקין.** ("קלוד קוד אונליין"). לוודא שלא מתחרה ב-/guide-4.
 
@@ -145,6 +145,8 @@
 - 2026-11-30, https://support.claude.com/en/articles/9547008-share-artifacts: משתפים Artifact בכפתור Share ← Who has access ← Anyone with the link (בישנים: Publish), גם ב-Free; ברוב המקרים נפתח בלי חשבון; אי אפשר לשנות שיתוף באפליקציות לטלפון. https://code.claude.com/docs/en/artifacts: Artifact הוא דף אחד בלי backend. https://claude.com/marketplace/plugins/vercel: תוסף Vercel לקלוד קוד, הפקודה `/deploy`.
 
 - 2026-12-01, https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork: Cowork בנוי על אותה ארכיטקטורה של קלוד קוד, בלי טרמינל; רק במנויים בתשלום (Pro, Max, Ultra, Team, Enterprise); קבצים מקומיים רק בתיקיות שחוברו; רץ בסביבה מבודדת בשרתי Anthropic; /schedule; אישור לפני מחיקה סופית. https://claude.com/product/cowork: Cowork גומר מכסה מהר יותר מצ'אט; תוספים עובדים בצ'אט, בקלוד קוד וב-Cowork. https://claude.com/resources/articles/cowork-is-now-claude: מ-16 בספטמבר 2026 Cowork והצ'אט מתאחדים (Pro/Max/Ultra, Enterprise 23.10, Team 12.11, Free בהמשך).
+
+- 2026-12-01, https://claude.com/blog/how-anthropic-teams-use-claude-code: עורכי דין ב-Anthropic בנו מערכת "phone tree" שמפנה לעורך הדין הנכון; השיווק מעבד CSV של מאות מודעות ומייצר גרסאות חדשות; אנשי דאטה בונים אפליקציות React בלי לדעת TypeScript. https://support.claude.com/en/articles/14553517-claude-code-common-developer-use-cases: 10 שימושים נפוצים, כולם למפתחים.
 
 ## מקורות המחקר
 - https://www.mako.co.il/nexter-guide/Article-26bc2c1c2fa6c91026.htm
