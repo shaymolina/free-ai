@@ -191,6 +191,7 @@ ART = {
     "article-claude-code-not-working": dict(bg="linear-gradient(160deg,#5C1E0F,#1F1F1F)", pattern="s", stroke="#FF9F8A", op=(.15, .65, .2)),
     "article-what-is-mcp": dict(bg="linear-gradient(160deg,#E6BB35,#C2603F)", pattern="field", stroke="#3A1608", op=(.2, .5, .2), n=40, width=.9),
     "article-website-online": dict(bg="linear-gradient(160deg,#2E5E4E,#12291F)", pattern="sweep", stroke="#FFD9C7", op=(.12, .65, .2)),
+    "article-claude-code-vs-cowork": dict(bg="linear-gradient(160deg,#3A2418,#C2603F)", pattern="field", stroke="#FFD9C7", op=(.15, .6, .2), n=36, width=.9),
     "skill-security": dict(bg="linear-gradient(160deg,#103B2C,#071E16)", pattern="s", op=(.1, .75, .2)),
     "skill-site-speed": dict(bg="linear-gradient(150deg,#FF2D55,#E83EC2 55%,#7C6CF2)", pattern="hourglass", op=(.6, .25, .6)),
     # קורסים
