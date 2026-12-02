@@ -117,6 +117,7 @@
 13. ~~**קלוד קוד טיפים למתחילים.**~~ **פורסם 2026-12-02:** https://free-ai.co.il/article-claude-code-tips (בריף: `docs/seo/brief-claude-code-tips.md`). קישורים נכנסים: /article-claude-code-examples, /article-vibe-coding, /guide-18, עמוד המאמרים.
 14. **הבא בתור: קלוד קוד או Base44: מה ההבדל.** ("מה ההבדל בין קלוד קוד לבייס 44"). אולי כמקטע ב-/article-claude-code-vs-codex-cursor במקום מאמר נפרד.
 15. **קלוד קוד אונליין: לעבוד מהדפדפן בלי להתקין.** ("קלוד קוד אונליין"). לוודא שלא מתחרה ב-/guide-4.
+16. ~~**Whisper: תמלול שיחה או הקלטה בחינם ובעברית.**~~ **פורסם 2026-12-02:** https://free-ai.co.il/article-whisper ("whisper", "תמלול שיחה", "תמלול הקלטה לטקסט"). קישורים נכנסים: עמוד המאמרים.
 
 ## עובדות שנבדקו (מקור רשמי)
 - 2026-11-18, https://claude.com/pricing: Free בלי קלוד קוד; Pro 20$ לחודש בתשלום חודשי (17$ בשנתי); Max 100$; Ultra 200$. כולם חוץ מ-Free כוללים קלוד קוד.
@@ -157,3 +158,5 @@
 - https://www.flane.co.il/course/masterclass-asecc
 - https://previsible.io/seo-ai-news/google-published-its-first-guide-to-ai-search-optimization/
 - https://www.digitalthriveai.com/en-ca/resources/seo/google-says-normal-seo-works-for-ranking-in-ai-overviews-and-llms-txt-wont-be-used/
+
+- 2026-12-02, Whisper: קוד פתוח של OpenAI (github.com/openai/whisper); whisper-1 ב-API עולה 0.006$ לדקה; ivrit.ai מפרסמת מודלים עבריים (ivrit-ai/whisper-large-v3-turbo-ct2); Buzz אפליקציה חינמית ל-Windows/Mac שמריצה Whisper מקומית.
