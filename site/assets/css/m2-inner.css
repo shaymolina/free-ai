@@ -360,3 +360,8 @@ footer:has(> .f-bigword) > :not(.f-bigword) { position: relative; z-index: 1; }
 }
 /* כל האנגלית בפונט של האתר, גם קוד */
 code, kbd, samp, pre { font-family: 'Kobi', ui-monospace, Menlo, Consolas, monospace; }
+/* אייקון הפלטפורמה (Claude / Lovable) בפינה השמאלית העליונה של כרטיס תמונה. נוסף מ-platform_badge.py */
+.ac .pf, .hc-card .pf { position: absolute; top: 16px; left: 16px; z-index: 3; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.pf img { width: 20px; height: 20px; display: block; }
+.ac.is-soon .pf, .hc-card.is-soon .pf { filter: grayscale(1); opacity: .85; }
+@media (max-width: 39.99rem) { .ac .pf, .hc-card .pf { top: 10px; left: 10px; width: 30px; height: 30px; border-radius: 8px; } .pf img { width: 17px; height: 17px; } }
