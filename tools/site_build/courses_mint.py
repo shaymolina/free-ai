@@ -23,7 +23,7 @@ COURSES = [
 GUIDES = [
     {"page": "guide-1.html", "name": "מדריך Claude Code", "desc": "24 פרקים קצרים, מהחשבון הראשון ועד אתר באוויר.",
      "status": "24 פרקים", "img": "guide-claude-code", "kind": "מדריך כתוב"},
-    {"page": "video-editor-1.html", "name": "עורך סרטונים בקלוד קוד", "desc": "8 פרקים: בונים עורך שחותך, מוסיף כתוביות ומוציא סרטון מוכן לרילס.",
+    {"page": "video-editor-1.html", "name": "מדריך עריכת סרטונים ב-Claude", "desc": "8 פרקים: בונים עורך שחותך, מוסיף כתוביות ומוציא סרטון מוכן לרילס.",
      "status": "8 פרקים", "img": "guide-video-editor", "kind": "מדריך כתוב"},
     {"page": None, "name": "מדריך Lovable", "desc": "",
      "status": "בקרוב", "img": "guide-lovable", "kind": "מדריך כתוב", "soon": True},
@@ -163,7 +163,7 @@ def build_guides():
     </main>"""
     html = home2.inner_page(
         "מדריכי AI בחינם ובעברית: Claude Code ו-Lovable | Free AI",
-        "מדריכים כתובים בעברית לכלי AI, בחינם ובלי ידע קודם: מדריך Claude Code ב-24 פרקים, בניית עורך סרטונים בקלוד קוד, ומדריך Lovable שעולה בקרוב.",
+        "מדריכים כתובים בעברית לכלי AI, בחינם ובלי ידע קודם: מדריך Claude Code ב-24 פרקים, מדריך עריכת סרטונים ב-Claude, ומדריך Lovable שעולה בקרוב.",
         "", "מדריכים",
         "מדריכים כתובים בעברית, פרק אחרי פרק, עם צילומי מסך. בחינם, ובלי ידע קודם.",
         guides_visual(), main, btn1=("guide-1.html", "למדריך Claude Code", None), btn2=("#guides", "לכל המדריכים", "book"), legacy_v=CSS_VERSION)
