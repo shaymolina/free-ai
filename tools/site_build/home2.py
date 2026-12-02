@@ -582,17 +582,21 @@ def inner_page(title, desc, chip, h1, lead, visual, main_html, btn2=("articles.h
     box["aria-label"] = h1; box["class"] = [c for c in box["class"] if not c.startswith("aspect-")] + ["m2-vis-box"]
     for img in box.find_all("img")[1:]:
         img.decompose()
-    if live:  # תצוגה חיה של עמוד באתר, כמו המדריך בדף הבית
+    if live:  # תצוגה חיה של עמוד באתר, כמו המדריך בדף הבית. רשימה = כמה עמודים שמתחלפים בפייד כל 5 שניות
+        pages = [live] if isinstance(live, str) else list(live)
         box["class"] = [c for c in box["class"] if c != "m2-vis-box"] + ["aspect-[1080/656]"]
+        frames = "".join(f'<iframe class="m2-live{" is-on" if i == 0 else ""}" data-src="{u}" title="{h1}" tabindex="-1" aria-hidden="true" scrolling="no"></iframe>'
+                         for i, u in enumerate(pages))
         box.find("img").replace_with(frag(
-            f'<iframe class="m2-live" data-src="{live}" title="{h1}" tabindex="-1" aria-hidden="true" scrolling="no"></iframe>'
-            '<span class="m2-live-fade" aria-hidden="true"></span>'
-            '<script>(function(){var f=document.querySelector(".m2-live");if(!f)return;var W=1200;'
-            'function fit(){var w=f.parentNode.clientWidth;f.style.transform="scale("+(w/W)+")"}'
+            frames + '<span class="m2-live-fade" aria-hidden="true"></span>'
+            + ('<style>.m2-live{opacity:0;transition:opacity .9s ease}.m2-live.is-on{opacity:1}</style>' if len(pages) > 1 else '')
+            + '<script>(function(){var fs=[].slice.call(document.querySelectorAll(".m2-live"));if(!fs.length)return;var W=1200;'
+            'function fit(){fs.forEach(function(f){f.style.transform="scale("+(f.parentNode.clientWidth/W)+")"})}'
             'fit();addEventListener("resize",fit);'
-        'function go(){f.src=f.dataset.src}if(document.readyState==="complete")setTimeout(go,300);else addEventListener("load",function(){setTimeout(go,300)});'
-            'f.addEventListener("load",function(){try{var d=f.contentDocument;d.documentElement.style.overflow="hidden";d.documentElement.classList.remove("dark");'
-            'd.querySelectorAll("a,button,input").forEach(function(e){e.tabIndex=-1})}catch(e){}})})()</script>'))
+            'function go(){fs.forEach(function(f){f.src=f.dataset.src})}if(document.readyState==="complete")setTimeout(go,300);else addEventListener("load",function(){setTimeout(go,300)});'
+            'fs.forEach(function(f){f.addEventListener("load",function(){try{var d=f.contentDocument;d.documentElement.style.overflow="hidden";d.documentElement.classList.remove("dark");'
+            'd.querySelectorAll("a,button,input").forEach(function(e){e.tabIndex=-1})}catch(e){}})});'
+            'if(fs.length>1){var i=0;setInterval(function(){fs[i].classList.remove("is-on");i=(i+1)%fs.length;fs[i].classList.add("is-on")},5000)}})()</script>'))
     else:
         box.find("img").replace_with(frag(f'<div class="m2-vis">{visual}</div>'))
     m.name = "div"; m["class"] = ["overflow-x-clip", "m2-top"]
