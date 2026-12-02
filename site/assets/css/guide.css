@@ -515,10 +515,10 @@ a.ch:hover { background: var(--nav-hover); color: var(--foreground); }
 /* המדריך: משקלים קלים יותר, כמו בקורס (בקשת בעל האתר) */
 .guide-page:not(.lv-page) .ds-brand { font-weight: 600; }
 .guide-page:not(.lv-page) .ds-top h1, .guide-page:not(.lv-page) .lesson h1 { font-weight: 500; }
-.guide-page:not(.lv-page) :is(.ftext h3, .when-col h3, .sec > .card-head h3, .tipcard b, .gtbl th, .key-box a) { font-weight: 500; }
+.guide-page:not(.lv-page) :is(.when-col h3, .sec > .card-head h3, .tipcard b, .gtbl th, .key-box a) { font-weight: 500; }
 .guide-page:not(.lv-page) :is(.lesson-end span, .lesson-intro) { font-weight: 500; }
 .guide-page:not(.lv-page) .btn, .guide-page:not(.lv-page) .btn-2 { font-weight: 400; }
-.guide-page:not(.lv-page) :is(.row small, .ftext p, .ds-top .lead, .lesson .lead, .more-link, .pcard-t, .pcard-head span) { font-weight: 300; }
+.guide-page:not(.lv-page) :is(.row small, .ds-top .lead, .lesson .lead, .more-link, .pcard-t, .pcard-head span) { font-weight: 300; }
 
 /* תפריט הצד: הלוגו באותו מרחק מלמעלה כמו מימין */
 @media (min-width: 992px) { .lv-brand { padding-top: 9px; } }
@@ -556,3 +556,11 @@ a.ch:hover { background: var(--nav-hover); color: var(--foreground); }
   .vc-s { padding: 0; font-size: 15px; color: var(--muted-foreground); }
   .vc-btn { width: 100%; margin-inline-start: 32px; width: calc(100% - 32px); }
 }
+/* בתוך מסך מפוצל (תמונה + הסבר) הכותרת וההסבר אחד מתחת לשני */
+.split .vc-tx { flex-direction: column; align-items: flex-start; gap: 4px; }
+.split .vc-t { flex: none; padding: 0; border: 0; }
+.split .vc-s { padding: 0; color: var(--muted-foreground); }
+/* שלבים עם צילום מסך: כותרת מודגשת והסבר ברור, כמו בכרטיסיות */
+.guide-page:not(.lv-page) .ftext h3 { font-size: 16px; font-weight: 700; color: var(--foreground); }
+.guide-page:not(.lv-page) .ftext p { font-size: 15px; font-weight: 400; color: var(--foreground); margin-top: 4px; }
+@media (max-width: 700px) { .guide-page:not(.lv-page) .ftext h3 { font-size: 17px; } }

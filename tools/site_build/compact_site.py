@@ -8,7 +8,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "86"
+CSS_VERSION = "88"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -282,13 +282,42 @@ def rows_html(rows):
     return "".join(out) if len(out) == 1 else f'<div class="rows-stack">{"".join(out)}</div>'
 
 
+def vc_list(items):
+    """שורות: מספר, כותרת מודגשת, קו מפריד, והסבר. אם יש פרומפט, כפתור העתקה בסוף השורה."""
+    import html as _h
+    out = []
+    for k, it in enumerate(items, 1):
+        t, sub = it[0], it[1]
+        prompt = it[2] if len(it) > 2 else None
+        btn = (f'<button type="button" class="btn btn-primary vc-btn pcopy">העתקת הפרומפט</button>'
+               f'<template class="vc-p">{_h.escape(prompt)}</template>') if prompt else ""
+        s_ = f'<span class="vc-s">{sub}</span>' if sub else ""
+        out.append(f'<li class="vc-i"><span class="vc-n">{k}</span><div class="vc-tx"><b class="vc-t">{t}</b>{s_}</div>{btn}</li>')
+    return f'<ol class="vc">{"".join(out)}</ol>'
+
+
+def vrows(rows):
+    """כמו rows_html: (None, "כותרת") פותח קבוצה חדשה עם כותרת מעליה."""
+    groups, cur = [], [None, []]
+    for r in rows:
+        if r[0] is None:
+            if cur[1] or cur[0]:
+                groups.append(cur)
+            cur = [r[1], []]
+        else:
+            cur[1].append(r)
+    groups.append(cur)
+    out = [f'<section class="sec"><div class="card-head"><h3>{t}</h3></div>{vc_list(i)}</section>' if t else vc_list(i) for t, i in groups if i]
+    return "".join(out) if len(out) == 1 else f'<div class="rows-stack">{"".join(out)}</div>'
+
+
 def tip(text):
     return f'<div class="tipcard">{_ico(ICO["info"])}<b>טיפ</b><span>{text}</span></div>'
 
 
 def split(img, alt, rows):
     """תמונה ולידה ההסברים, עם קו באמצע שאפשר לגרור ימינה ושמאלה."""
-    return f'''<div class="split">{rows_html(rows)}<div class="split-bar" role="separator" aria-label="גרירה לשינוי הגודל" tabindex="0"></div><div class="fshot map"><img src="{img}" alt="{alt}"></div></div>'''
+    return f'''<div class="split">{vrows(rows)}<div class="split-bar" role="separator" aria-label="גרירה לשינוי הגודל" tabindex="0"></div><div class="fshot map"><img src="{img}" alt="{alt}"></div></div>'''
 
 
 GUIDE_TITLE = {  # כותרת לגוגל לפי מה שאנשים מחפשים (השם בעמוד נשאר כמו שהוא)
@@ -332,7 +361,7 @@ GUIDE_PAGE = """<!DOCTYPE html>
 
 def build_chapter(n, lead, rows, note, extra="", flow="", top=""):
     name, mins = CHAPTERS[n - 1]
-    rows_block = rows_html(rows)
+    rows_block = vrows(rows)
     nxt = f' data-next="guide-{n + 1}"' if (n + 1) in READY else ""
     last = n == len(CHAPTERS)
     if last:
@@ -810,7 +839,7 @@ build_chapter(
      ("בקשה חלשה", "\"תבנה לי אתר\""),
      ("בקשה טובה", "\"תבנה דף נחיתה לנגר. בראש תמונות עבודות וכותרת, אחריהן השירותים: פרגולות, גדרות ושולחנות. בסוף טופס יצירת קשר. צבעים חמים של עץ.\"")],
     "לא צריך מילים טכניות. מסבירים כמו לבן אדם",
-    top=rows_html([("מה בונים", "סוג הדבר: דף נחיתה, אתר תדמית, מערכת לניהול לקוחות"),
+    top=vrows([("מה בונים", "סוג הדבר: דף נחיתה, אתר תדמית, מערכת לניהול לקוחות"),
      ("בשביל מי", "העסק, מה הוא עושה ומי הלקוחות שלו"),
      ("מה צריך להופיע", "שירותים, תמונות, טלפון, טופס יצירת קשר"),
      ("איך זה נראה", "צבעים, סגנון ותחושה, למשל חם, נקי, יוקרתי")])
@@ -951,35 +980,6 @@ def vg_sidebar(current):
             </div>
             <div class="ds-profile"><span class="avatar">{_ico(ICO["user"])}</span><span class="who"><b>אורח</b><small id="guide-count-2"></small></span></div>
         </aside>'''
-
-
-def vc_list(items):
-    """שורות: מספר, כותרת מודגשת, קו מפריד, והסבר. אם יש פרומפט, כפתור העתקה בסוף השורה."""
-    import html as _h
-    out = []
-    for k, it in enumerate(items, 1):
-        t, sub = it[0], it[1]
-        prompt = it[2] if len(it) > 2 else None
-        btn = (f'<button type="button" class="btn btn-primary vc-btn pcopy">העתקת הפרומפט</button>'
-               f'<template class="vc-p">{_h.escape(prompt)}</template>') if prompt else ""
-        s_ = f'<span class="vc-s">{sub}</span>' if sub else ""
-        out.append(f'<li class="vc-i"><span class="vc-n">{k}</span><div class="vc-tx"><b class="vc-t">{t}</b>{s_}</div>{btn}</li>')
-    return f'<ol class="vc">{"".join(out)}</ol>'
-
-
-def vrows(rows):
-    """כמו rows_html: (None, "כותרת") פותח קבוצה חדשה עם כותרת מעליה."""
-    groups, cur = [], [None, []]
-    for r in rows:
-        if r[0] is None:
-            if cur[1] or cur[0]:
-                groups.append(cur)
-            cur = [r[1], []]
-        else:
-            cur[1].append(r)
-    groups.append(cur)
-    out = [f'<section class="sec"><div class="card-head"><h3>{t}</h3></div>{vc_list(i)}</section>' if t else vc_list(i) for t, i in groups if i]
-    return "".join(out) if len(out) == 1 else f'<div class="rows-stack">{"".join(out)}</div>'
 
 
 def vflow(steps):
