@@ -8,7 +8,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "89"
+CSS_VERSION = "90"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -320,6 +320,61 @@ def split(img, alt, rows):
     return f'''<div class="split">{vrows(rows)}<div class="split-bar" role="separator" aria-label="גרירה לשינוי הגודל" tabindex="0"></div><div class="fshot map"><img src="{img}" alt="{alt}"></div></div>'''
 
 
+
+# כפתור "קראו עוד" במדריכים: במקום שורת קישור, כפתור עם טקסט שמתאים לשאלה, ולחיצה פותחת חלון קופץ
+MORE_LABEL = {
+    "לא בטוחים מה זה בכלל?": "קראו מה זה קלוד קוד",
+    "רוצים את התמונה המלאה?": "קראו מה זה קלוד קוד",
+    "עוד לא הכרתם את קלוד?": "קראו מה זה קלוד",
+    "שמעתם על Cowork?": "קראו מה ההבדל בין קלוד קוד ל-Cowork",
+    "מה אפשר לבקש ממנו כבר עכשיו?": "קראו מה אפשר לבקש מקלוד",
+    "אין לשונית Code או שמופיעה שגיאה?": "קראו איך פותרים תקלות נפוצות",
+    "רוצים יותר עבודה בחודש?": "קראו כמה עולה כל מנוי",
+    "מופיעה הודעת שגיאה אחרת?": "קראו מה אומרות ההודעות של קלוד קוד",
+    "מה עומד מאחורי החיבורים?": "קראו מה זה MCP",
+    "אילו מיומנויות כדאי להוסיף?": "קראו אילו סקילים כדאי להתקין",
+    "לא יודעים במה להתחיל?": "קראו אילו סקילים כדאי להתקין",
+    "סקילים מוכנים בחינם ובעברית:": "לכל הסקילים שלנו, בחינם",
+    "לשיטה הזאת קוראים וייב קודינג:": "קראו מה זה וייב קודינג",
+    "רוצים להבין מה זה פרומפט בכלל?": "קראו מה זה פרומפט",
+    "צריכים רעיון?": "קראו 10 רעיונות למה לבנות",
+    "מה קורה פה בעצם?": "קראו מה זה וייב קודינג",
+    "רוצים לראות עוד דרכים, גם בחינם?": "קראו עוד דרכים להעלות אתר",
+    "רק דף אחד לשתף, או שירות אחסון אחר?": "קראו 3 דרכים להעלות אתר",
+    "רוצים עוד?": "לכל המאמרים",
+    "מה זה סקיל בכלל?": "קראו מה זה סקיל",
+}
+
+
+def more_buttons(html):
+    def rep(m):
+        q, href, title = m.group(1).strip(), m.group(2), m.group(3)
+        label = MORE_LABEL.get(q, "קראו: " + title)
+        return f'<button type="button" class="btn btn-2 more-btn" data-src="{href}">{label}</button>'
+    out = re.sub(r'<p class="more-link">([^<]*)<a href="([^"]+)">([^<]+)</a></p>', rep, html)
+    return re.sub(r'((?:<button type="button" class="btn btn-2 more-btn"[^>]*>[^<]*</button>\s*)+)', r'<div class="more-btns">\1</div>', out)
+
+
+MORE_JS = """<script>
+(function(){
+  var HIDE='header.gh,footer.sf,.sf,#a11y-toolbar,[class*=a11y],.ds-side,.ds-overlay,.ds-burger,.ds-actions,.lesson-end,#ag{display:none!important}html,body{background:#fff}';
+  function close(){var m=document.querySelector('.more-modal');if(m)m.remove();document.documentElement.style.overflow='';}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.more-btn');if(!b)return;
+    var m=document.createElement('div');m.className='more-modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+    m.innerHTML='<div class="more-box"><div class="more-head"><b></b><a target="_blank" rel="noopener">פתיחה בעמוד מלא</a><button type="button" class="more-x" aria-label="סגירה">✕</button></div><iframe title=""></iframe></div>';
+    m.querySelector('b').textContent=b.textContent;m.querySelector('a').href=b.dataset.src;
+    var f=m.querySelector('iframe');f.title=b.textContent;
+    f.addEventListener('load',function(){try{var d=f.contentDocument,st=d.createElement('style');st.textContent=HIDE;d.head.appendChild(st);}catch(err){}});
+    f.src=b.dataset.src;
+    m.addEventListener('click',function(ev){if(ev.target===m||ev.target.closest('.more-x'))close();});
+    document.body.appendChild(m);document.documentElement.style.overflow='hidden';m.querySelector('.more-x').focus();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>"""
+
+
 GUIDE_TITLE = {  # כותרת לגוגל לפי מה שאנשים מחפשים (השם בעמוד נשאר כמו שהוא)
     2: "מה ההבדל בין קלוד לקלוד קוד? מתי משתמשים בכל אחד",  # "מה זה קלוד קוד" שייך למאמר
     4: "התקנת קלוד קוד והורדה למחשב (Windows ו-Mac)",
@@ -386,11 +441,12 @@ def build_chapter(n, lead, rows, note, extra="", flow="", top=""):
             </main>
         </div>
     </div>'''
+    body = more_buttons(body)
     html = clean(GUIDE_PAGE.format(
         title=f"{GUIDE_TITLE.get(n, name + ' – המדריך לקלוד קוד')} | Free AI",
         desc=f"פרק {n} במדריך לקלוד קוד למי שלא מתכנת: {lead or GUIDE_DESC.get(n, name)}",
         theme=THEME_HEAD, v=CSS_VERSION, body=body,
-        script=GUIDE_JS % {"total": len(CHAPTERS), "current": n}))
+        script=GUIDE_JS % {"total": len(CHAPTERS), "current": n} + MORE_JS))
     (SITE / f"guide-{n}.html").write_text(html)
     print(f"guide-{n}.html done")
 
@@ -1019,11 +1075,12 @@ def build_vg_chapter(n, lead, rows, note, flow="", extra="", top=""):
             </main>
         </div>
     </div>'''
+    body = more_buttons(body)
     html = clean(GUIDE_PAGE.format(
         title=f"{VG_TITLE.get(n, name + ' – מדריך עריכת סרטונים ב-Claude')} | Free AI",
         desc=f"פרק {n} במדריך עריכת סרטונים ב-Claude, למי שלא מתכנת: {lead}",
         theme=THEME_HEAD, v=CSS_VERSION, body=body,
-        script=VG_JS % {"total": total, "current": n} + PCOPY_JS))
+        script=VG_JS % {"total": total, "current": n} + PCOPY_JS + MORE_JS))
     (SITE / f"video-editor-{n}.html").write_text(html)
     print(f"video-editor-{n}.html done")
 
