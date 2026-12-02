@@ -1243,7 +1243,7 @@ LG_CHAPTERS = [  # (שם, דקות קריאה)
     ("העברת פרויקט ללקוח", 3), ("העלאה לשרת חיצוני", 3),
 ]
 LG_GROUPS = [("מכירים את Lovable", 1, 4), ("מתכננים", 5, 7), ("בונים", 8, 12), ("מחברים", 13, 17), ("עולים לאוויר", 18, 23)]
-LG_READY = {1, 2, 3, 4, 5, 6, 7, 8, 9}
+LG_READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}
 LG_JS = (GUIDE_JS.replace("'freeai-guide-done'", "'freeai-lovable-guide-done'").replace("'guide-' + CURRENT", "'lovable-guide-' + CURRENT")
          .replace("freeai-side-y", "freeai-lside-y"))
 LG_TITLE = {
@@ -1256,6 +1256,7 @@ LG_TITLE = {
     7: "איך כותבים פרומפט ל-Lovable: 4 שיטות וטעויות שעולות קרדיטים",
     8: "בונים מערכת ב-Lovable מאפס: דוגמה מלאה, מהרעיון ועד מערכת עובדת",
     9: "איך מעצבים אתר ב-Lovable: אתרי השראה, קוד מוכן ועריכה בלי קרדיטים",
+    10: "אתר שזז בגלילה ב-Lovable: אנימציה בסגנון אפל, צעד אחרי צעד",
 }
 
 
@@ -1643,6 +1644,45 @@ build_lg_chapter(
         ("לגלות צבע ופונט מאתר אחר", "תוסף לכרום שדוגם צבע (Color Picker) או פונט (WhatFont). מעתיקים את הקוד ושולחים ל-Lovable"),
     ])),
     extra=lg_video(10, "צפו בשיעור הראשון") .replace('</div>', '', 1) + lg_video(11, "צפו בשיעור השני").replace('\n                <div class="more-btns">', '', 1),
+)
+
+
+build_lg_chapter(
+    10, "אתר שבו המוצר נפתח לחלקים כשגוללים, כמו באתרים של אפל. בונים אותו מסרטון שהופך לתמונות.",
+    [("איך זה עובד", "סרטון הוא הרבה תמונות שרצות מהר, כמו ספר דפדוף. מפרקים סרטון ל-240 תמונות, והגלילה מדפדפת ביניהן"),
+     ("מתי כן", "אתר תדמית, תיק עבודות או השקה של מוצר. שם אפקט \"וואו\" שווה את זה"),
+     ("מתי לא", "חנות ואתר מכירה. 240 תמונות זה כבד, ובטלפון עם אינטרנט איטי זה יכול לקחת 10-20 שניות")],
+    "בפרק הבא מכירים את Supabase, המקום שבו נשמר כל המידע",
+    flow=lg_sec("ארבעה כלים, אחד אחרי השני", vc_list([
+        ("Google Whisk", "יוצרים שתי תמונות: המוצר שלם, והמוצר מפורק לחלקים"),
+        ("Google Flow", "הופך את שתי התמונות לסרטון שבו המוצר נפתח"),
+        ("ezgif.com", "מפרק את הסרטון לתמונות (Video to PNG)"),
+        ("imagecompressor.com", "מקטין את המשקל של כל התמונות, בלי לפגוע באיכות. מ-400 מגה לבערך 70"),
+        ("Supabase", "שם שומרים את התמונות, ו-Lovable לוקח אותן משם"),
+    ]))
+    + lg_sec("שלב 1: שתי תמונות ב-Google Whisk", vc_list([
+        ("המוצר שלם", "ב-labs.google/fx/tools/whisk. מחליפים את [PRODUCT] בשם המוצר, באנגלית", 'Ultra-high-quality product shot of [PRODUCT].\nPure solid black background (uniform, no gradients), clean studio environment.\nHyper-realistic 3D render with premium materials and realistic textures.\nSoft, controlled studio lighting with subtle reflections.\nSharp focus on the product, shallow depth of field.\nCinematic 4K quality, luxury tech aesthetic.\nCentered composition, minimalist modern style.\nNo text, no logos.'),
+        ("המוצר מפורק", "אותו דבר, עם הפרומפט השני. אם יצא מוזר, מנסים שוב", 'Ultra-high-quality exploded view of [PRODUCT].\nPure solid black background, clean studio environment.\nDisassemble into real, existing components only — no new parts, no invented geometry.\nSeparate components clearly while preserving exact position, orientation, and proportions.\nReveal both outer and inner parts. Fully opened, not partially disassembled.\nHyper-realistic 3D render, premium materials, soft studio lighting.\nCinematic 4K quality, minimalist modern composition. No text, no logos.'),
+    ]))
+    + lg_sec("שלב 2: סרטון ב-Google Flow", vc_list([
+        ("בוחרים תמונת התחלה ותמונת סוף", "ב-labs.google/fx/tools/flow, סרטון אחד לרוחב"),
+        ("מדביקים את הפרומפט", "", 'STRICT mechanical exploded view of the SAME product.\nDisassemble ONLY into real, existing physical components\n(outer shell, internal structure, modules, connectors, fasteners, internal parts).\n\nEach component must be separated from its exact original position\nand arranged in a clean vertical stack (Z-axis), with even spacing.\n\nAll parts perfectly aligned, same direction, exact proportions and real materials.\nNO new parts. NO duplicates. NO invented geometry. NO stylization.\nLooks like a real engineering exploded diagram.\nKeep the exact original background unchanged.'),
+        ("אם אין למוצר חלקים פנימיים", "מוסיפים בסוף גם את השורה הזאת, כדי שלא ימציא חלקים", 'Only include components that are physically visible or logically expected inside the real product.\nDo NOT generate abstract layers, symbolic parts, or duplicated segments.'),
+    ]) + flow([("ככה זה נראה", "המבורגר שנפתח לשכבות. מורידים את הסרטון.", LG + "ch10-flow.jpg")]))
+    + lg_sec("שלב 3: מפרקים ומקטינים", vc_list([
+        ("מפרקים לתמונות", "ב-ezgif.com, Video to PNG, בקצב 30 תמונות לשנייה. יוצאות בערך 240"),
+        ("מקטינים", "גוררים את כולן ל-imagecompressor.com ומורידים בחזרה"),
+    ]))
+    + lg_sec("שלב 4: מעלים ל-Supabase", split("assets/images/guide/" + LG + "ch10-bucket.jpg", "העלאת התמונות לתיקייה ב-Supabase", [
+        ("Storage (אחסון)", "בתפריט של Supabase. כאן שומרים קבצים"),
+        ("תיקייה ציבורית", "New bucket (תיקייה חדשה), נותנים שם ומסמנים Public, כדי שהאתר יוכל להציג אותן"),
+        ("Upload files", "מעלים את כל התמונות. לוקח כמה דקות")]))
+    + lg_sec("שלב 5: הבקשה ל-Lovable", vc_list([
+        ("שולחים את הפרומפט", "בפרויקט חדש, מחוברים ל-Supabase. בשורה FIRST image url מדביקים את הקישור של התמונה הראשונה מ-Supabase", 'Create a scroll-driven animation using an image sequence\nof a product disassembling (exploded view).\n\nCORE IDEA:\nAs the user scrolls, the animation plays frame-by-frame,\nrecreating a smooth mechanical disassembly.\n\nIMAGE SEQUENCE:\n- Use images named: frame-001 → frame-XXX\n- Load all frames dynamically in correct order\n- Located in folder: FRAME\n- FIRST image url: [ ADD HERE ]\n\nCRITICAL BEHAVIOR:\n- Scroll controls animation progress (0 → 1 maps to frame index)\n- Scrolling down = forward, up = backward\n\nRENDERING:\n- Use HTML5 Canvas (NOT <img>)\n- Preload all images into an array\n- drawImage + requestAnimationFrame for smooth 60fps'),
+        ("מבקשים לייפות", "", "תוריד את כל הרקעים הלבנים, תעשה את הדף כהה, ובזמן הגלילה תציג כותרות וחצים לחלקים של המוצר."),
+        ("מקטינים עוד, שהדף ייטען מהר", "", 'Compress the photo to WebP at ~1600px wide and re-upload to a new bucket so the page loads much faster.'),
+    ]) + flow([("התוצאה", "בכל גלילה ההמבורגר נפתח עוד שכבה, וליד כל שכבה מופיע השם שלה.", LG + "ch10-result.jpg")])),
+    extra=lg_video(23, "צפו בשיעור מהקורס"),
 )
 
 
