@@ -5,7 +5,7 @@
 """
 import sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 OUT = Path(__file__).resolve().parents[2] / "site/assets/images/guide/lovable"
 BRAND = (217, 119, 87)
@@ -46,6 +46,11 @@ SHOTS = {
     "ch5-stitch": (6, 540, (0, 80, 1600, 836), [
         (1, (1271, 689, 1587, 807), (1240, 748)), (2, (494, 120, 762, 659), (800, 640)),
         (3, (134, 84, 221, 111), (262, 112))]),
+    "ch6-cloud": (7, 466, (0, 82, 1600, 832), [
+        (1, (1080, 645, 1166, 665), (1200, 690)), (2, (832, 586, 1241, 613), (800, 600))]),
+    "ch6-admin": (7, 774, (0, 82, 1600, 832), [
+        (1, (118, 186, 458, 242), (100, 214)), (2, (505, 225, 1359, 525), (1390, 300))],
+        [(128, 195, 302, 216), (64, 392, 208, 412)]),
 }
 
 
@@ -58,8 +63,10 @@ def badge(d, cx, cy, n, r=17):
 
 
 def build(frames, name):
-    lesson, sec, crop, marks = SHOTS[name]
+    lesson, sec, crop, marks, *rest = SHOTS[name]
     im = Image.open(Path(frames) / f"L{lesson}" / f"{sec:04d}.jpg").convert("RGB")
+    for box in (rest[0] if rest else []):  # מטשטשים פרטים אישיים, כמו כתובת מייל
+        im.paste(im.crop(box).filter(ImageFilter.GaussianBlur(8)), box[:2])
     d = ImageDraw.Draw(im)
     k = max(1, (crop[2] - crop[0]) / 1100)  # בתמונה רחבה המספרים גדלים, כדי שיהיו קריאים גם כשהיא מוקטנת
     for n, box, pos in marks:

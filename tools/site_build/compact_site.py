@@ -1243,7 +1243,7 @@ LG_CHAPTERS = [  # (שם, דקות קריאה)
     ("העברת פרויקט ללקוח", 3), ("העלאה לשרת חיצוני", 3),
 ]
 LG_GROUPS = [("מכירים את Lovable", 1, 4), ("מתכננים", 5, 7), ("בונים", 8, 12), ("מחברים", 13, 17), ("עולים לאוויר", 18, 23)]
-LG_READY = {1, 2, 3, 4, 5}
+LG_READY = {1, 2, 3, 4, 5, 6}
 LG_JS = (GUIDE_JS.replace("'freeai-guide-done'", "'freeai-lovable-guide-done'").replace("'guide-' + CURRENT", "'lovable-guide-' + CURRENT")
          .replace("freeai-side-y", "freeai-lside-y"))
 LG_TITLE = {
@@ -1252,6 +1252,7 @@ LG_TITLE = {
     3: "מילון מושגים ל-Lovable: API, דומיין, דאטה בייס ועוד, בעברית פשוטה",
     4: "תבניות Lovable: איך מעתיקים אתר מוכן ומתחילים ממנו",
     5: "אפיון מערכת לפני Lovable: 3 שאלות שחוסכות קרדיטים",
+    6: "הפרומפט הראשון ב-Lovable: איך מקבלים 80% מהמערכת מבקשה אחת",
 }
 
 
@@ -1504,6 +1505,32 @@ build_lg_chapter(
         ("תקלות במשרד", "", "אני בונה מערכת לדיווח על תקלות במשרד. המרכיבים: תקלות (סוג, דחיפות, סטטוס: בטיפול או תוקן), חדרים (מספר חדר וקומה), אנשי תחזוקה. סוגי המשתמשים: עובד מדווח על תקלה חדשה. איש תחזוקה רואה את רשימת התקלות ומסמן כשסיים."),
     ])),
     extra=lg_video(6, "צפו בשיעור מהקורס"),
+)
+
+
+build_lg_chapter(
+    6, "לא כותבים את הבקשה הראשונה לבד. ChatGPT כותב אותה בשבילכם, ומקבלים 80% מהמערכת בבקשה אחת.",
+    [("מה כולם עושים", "\"תבנה לי אפליקציה לניהול זמן\". Lovable מנחש, ומבזבזים קרדיטים על תיקונים"),
+     ("מה אנחנו עושים", "מסמך אפיון (PRD): כמו התוכנית של האדריכל לפני שבונים בית. מי הלקוחות, מה הבעיה, אילו טבלאות ומי רואה מה"),
+     ("מי כותב אותו", "ChatGPT. אתם רק מדביקים את התשובות מפרק 5 ואת שם האתר")],
+    "בפרק הבא לומדים לדבר עם Lovable אחרי הבקשה הראשונה",
+    flow=lg_sec("שלב אחרי שלב", vc_list([
+        ("שולחים ל-ChatGPT את הפרומפט", "מחליפים את שני הסוגריים בתשובות שלכם ובשם האתר", 'Build me a professional, detailed, and structured prompt for Lovable.dev based on the following Product Requirement Document (PRD) info:\\nThe Project: [כאן מדביקים את התשובות לשלוש השאלות מפרק 5]\\nProject Name: [שם האתר]\\nYour task: Generate a master-prompt for Lovable that covers:\\n-Product Vision: A clear explanation of what this app solves.\\n-Database Schema: Detailed tables and relationships (Supabase structures).\\n-User Journeys: Step-by-step flow for each user type.\\n-Key Features: Specific functionality for the MVP.\\n-UI/UX Guidance: Clean, modern design instructions'),
+        ("מבקשים גם עיצוב", "באותה שיחה כותבים: \"עכשיו תכתוב לי פרומפט ל-Google Stitch שיעצב את כל המסכים\". מדביקים ב-Stitch ומורידים את התמונה"),
+        ("מדביקים ב-Lovable", "את מה ש-ChatGPT כתב, ובסוף: \"האתר בעברית, מימין לשמאל (RTL)\". גוררים פנימה את התמונה ושולחים"),
+    ]))
+    + lg_sec("כש-Lovable מבקש מקום לשמור מידע", split("assets/images/guide/" + LG + "ch6-cloud.jpg", "Lovable מבקש לחבר ענן או Supabase", [
+        ("מחברים Supabase", "הקישור Connect it here. יוצרים פרויקט חדש ב-Supabase ומאשרים. יש על זה פרק"),
+        ("לא Lovable Cloud", "הכפתור הכחול נועל אתכם אצל Lovable. מדלגים עליו")]))
+    + tip("אחרי החיבור Lovable שוכח את הבקשה. מדביקים אותה שוב עם התמונה. כשהוא מבקש אישור לשנות את הדאטה בייס, בוחרים Always allow (תמיד לאשר).")
+    + lg_sec("בודקים שהמערכת עובדת", split("assets/images/guide/" + LG + "ch6-admin.jpg", "הפיכת משתמש למנהל ולוח הבקרה של המנהל", [
+        ("הופכים את עצמכם למנהל", "נרשמים באתר, וכותבים ל-Lovable: \"תהפוך את המשתמש עם המייל שלי למנהל (admin)\""),
+        ("לוח הבקרה של המנהל", "נכנסים שוב ורואים הכל: כמה כלבים, אילו הזמנות מחכות לאישור")]))
+    + lg_sec("שומרים את המסמך במוח של הפרויקט", vc_list([
+        ("פותחים את Knowledge", "הפלוס ליד תיבת הכתיבה, ואז Knowledge"),
+        ("מדביקים ושומרים", "את כל מה ש-ChatGPT כתב, ולוחצים Save. מעכשיו Lovable קורא את זה לפני כל בקשה"),
+    ])),
+    extra=lg_video(7, "צפו בשיעור מהקורס"),
 )
 
 
