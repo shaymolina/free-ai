@@ -2350,7 +2350,20 @@ def _write_article(name, title, desc, mins, body, seo_title, lead, visual, date)
     print(f"{name} done")
 
 
+_HE_MONTHS = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"]
+
+
+def _date_key(d):
+    """'2 בדצמבר 2026' -> (2026, 12, 2). בלי תאריך: הכי ישן."""
+    m = re.match(r'(\d+) ב(\S+) (\d{4})', d or "")
+    return (int(m.group(3)), _HE_MONTHS.index(m.group(2)) + 1, int(m.group(1))) if m and m.group(2) in _HE_MONTHS else (0, 0, 0)
+
+
 def build_articles_index():
+    # הכי חדש למעלה. באותו תאריך: מה שנכתב אחרון בקובץ הזה ראשון
+    import home2
+    order = {a[0]: i for i, a in enumerate(ARTICLES)}
+    ARTICLES.sort(key=lambda a: (_date_key(home2.ARTICLE_DATES.get(a[0])), order[a[0]]), reverse=True)
     for _a in _ART_PENDING:
         _write_article(*_a)
     import home_mint
@@ -3563,6 +3576,7 @@ build_article(
             ])}</div>''',
     lead="מגדירים פעם אחת, ומאז כל לילה כל הפרויקטים שלכם נשמרים לבד בתיקייה בגוגל דרייב.",
     visual=ILL_BACKUP,
+    date="26 בנובמבר 2026",
 )
 
 

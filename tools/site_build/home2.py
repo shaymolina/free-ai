@@ -668,4 +668,5 @@ def articles_visual(articles):
     items.append(("assets/images/home2/post-2.webp", "מהאתר", "המדריך הכתוב, פרק אחרי פרק", "מדריך"))
     one = "".join(f'<div class="toc-it"><img src="{i}" alt=""><div><small>{t}</small><b>{h}</b></div><em>{m}</em></div>' for i, t, h, m in items)
     reps = max(2, 6 // len(items))
-    return f'<div class="toc"><div class="toc-track">{one * reps}{one * reps}</div></div>'
+    dur = round(3.5 * len(items) * reps)  # בערך 3.5 שניות לכל שורה, בלי קשר לכמה מאמרים יש
+    return f'<div class="toc"><div class="toc-track" style="animation-duration:{dur}s">{one * reps}{one * reps}</div></div>'

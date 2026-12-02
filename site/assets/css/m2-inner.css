@@ -363,6 +363,7 @@ code, kbd, samp, pre { font-family: 'Kobi', ui-monospace, Menlo, Consolas, monos
 /* אייקון הפלטפורמה (Claude / Lovable) בפינה השמאלית התחתונה של כרטיס תמונה. נוסף מ-platform_badge.py */
 .ac .pf, .hc-card .pf { position: absolute; bottom: 22px; left: 22px; z-index: 3; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
 .pf img { width: 18px; height: 18px; display: block; }
+.ac .pf[class*="pf-"], .hc-card .pf[class*="pf-"] { width: auto; display: flex; gap: 8px; padding: 0 6px; direction: ltr; }
 .ac.is-soon .pf, .hc-card.is-soon .pf { filter: grayscale(1); opacity: .85; }
 @media (max-width: 39.99rem) { .ac .pf, .hc-card .pf { bottom: 12px; left: 12px; width: 26px; height: 26px; border-radius: 7px; } .pf img { width: 15px; height: 15px; } }
-@media (max-width: 39.99rem) { .ac:has(.pf) .ac-b { padding-left: 46px; } }
+@media (max-width: 39.99rem) { .ac:has(.pf) .ac-b { padding-left: 46px; } .ac:has(.pf-2) .ac-b { padding-left: 70px; } .ac:has(.pf-3) .ac-b { padding-left: 94px; } .ac .pf[class*="pf-"] { gap: 6px; padding: 0 5px; } }
