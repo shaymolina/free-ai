@@ -56,7 +56,7 @@ FOOTER_RE = re.compile(r"<footer\b[^>]*>.*?</footer>", re.S)
 
 def apply(path, html=None):
     s = open(path).read()
-    if os.path.basename(path).startswith(("guide-", "lovable-")):  # במדריך ובקורס Lovable אין פוטר
+    if os.path.basename(path).startswith(("guide-", "lovable-", "video-editor-")):  # במדריך ובקורס Lovable אין פוטר
         s = re.sub(re.escape(START) + ".*?" + re.escape(END), "", s, flags=re.S)
         open(path, "w").write(FOOTER_RE.sub("", s))
         return

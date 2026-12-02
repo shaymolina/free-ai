@@ -538,3 +538,11 @@ a.ch:hover { background: var(--nav-hover); color: var(--foreground); }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(lesson), ::view-transition-new(lesson) { animation: none; }
 }
+
+/* מדריך עורך הסרטונים: שלב בלי צד שני, וכרטיס בקשה להעתקה */
+.fstep.solo { grid-template-columns: minmax(0, 1fr); }
+.pcard { border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--muted); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.pcard-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pcard-head span { font-size: 13px; color: var(--muted-foreground); }
+.pcard-t { font-size: 15px; line-height: 1.6; color: var(--foreground); margin: 0; }
+.pcard-t, .pcard-head span { font-family: var(--font-sans, "Kobi"), sans-serif; }

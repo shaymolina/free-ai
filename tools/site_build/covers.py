@@ -197,6 +197,7 @@ ART = {
     # קורסים
     "course-lovable": dict(bg="linear-gradient(150deg,#FF6A3D,#F2387C 55%,#7A5CF0)", pattern="sweep", op=(.15, .7, .25)),
     "guide-claude-code": dict(bg="linear-gradient(160deg,#C8553A,#5C1E0F)", pattern="field", stroke="#FFE7D6", op=(.15, .5, .15), n=40, width=.9),
+    "guide-video-editor": dict(bg="linear-gradient(160deg,#1F1F1F,#C8553A)", pattern="sweep", stroke="#FFE7D6", op=(.15, .6, .2)),
     "guide-lovable": dict(bg="linear-gradient(150deg,#7A5CF0,#F2387C 60%,#FF6A3D)", pattern="hourglass", op=(.5, .25, .5)),
     "course-claude-code": dict(bg="linear-gradient(160deg,#D97757,#9A3B22)", pattern="fan", stroke="#FFE7D6", op=(.1, .6, .2)),
 }

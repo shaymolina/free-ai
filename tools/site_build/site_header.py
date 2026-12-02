@@ -27,7 +27,7 @@ def _v(files=("css/site-header.css", "js/site-header.js")):
 
 def _active(slug):
     if slug.startswith("course"): return "courses"
-    if slug.startswith("guide"): return "guides"
+    if slug.startswith(("guide", "video-editor-")): return "guides"
     if slug.startswith("lovable-"): return "courses"
     if slug.startswith("skill"): return "skills"
     if slug.startswith("article"): return "articles"
@@ -131,7 +131,7 @@ def _cut(s, open_re):
 
 def apply(path):
     slug = os.path.basename(path)[:-5]
-    if slug.startswith(("guide-", "lovable-")): return False  # למדריך ולקורס Lovable יש מסך משלהם
+    if slug.startswith(("guide-", "lovable-", "video-editor-")): return False  # למדריך ולקורס Lovable יש מסך משלהם
     s = open(path).read()
     s = re.sub(re.escape(START) + ".*?" + re.escape(END), "", s, flags=re.S)
     for pat in (r'<header[^>]*\bid="top"', r'<header[^>]*\bid="top-m"', r'<header class="tf-header[^"]*"', r'<header class="c-header[^"]*"'):

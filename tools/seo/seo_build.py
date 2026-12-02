@@ -62,8 +62,8 @@ def schema(s, title, desc, url, mod, faqs=()):
         graph += [org, {"@type": "WebSite", "@id": BASE + "/#site", "name": SITE_NAME, "url": BASE + "/",
                         "inLanguage": "he", "publisher": {"@id": BASE + "/#org"}}]
     crumbs = [{"@type": "ListItem", "position": 1, "name": "דף הבית", "item": BASE + "/"}]
-    if s.startswith("guide-"):
-        crumbs.append({"@type": "ListItem", "position": 2, "name": "המדריך", "item": BASE + "/guide-1"})
+    if s.startswith(("guide-", "video-editor-")):
+        crumbs.append({"@type": "ListItem", "position": 2, "name": "המדריך", "item": BASE + ("/video-editor-1" if s.startswith("video-") else "/guide-1")})
         graph.append({"@type": "TechArticle", "headline": title.split(" – ")[0], "description": desc,
                       "inLanguage": "he", "url": url, "dateModified": mod, "isAccessibleForFree": True,
                       "author": {"@id": BASE + "/#org"}, "publisher": org, "image": OG_IMAGE})
@@ -112,7 +112,7 @@ def block(s, html, mod):
              f'<link rel="canonical" href="{url}">',
              '<meta name="robots" content="noindex, follow">' if s in NOINDEX else
              '<meta name="robots" content="index, follow, max-image-preview:large">',
-             f'<meta property="og:type" content="{"article" if s.startswith(("guide-", "article-")) else "website"}">',
+             f'<meta property="og:type" content="{"article" if s.startswith(("guide-", "article-", "video-editor-")) else "website"}">',
              f'<meta property="og:site_name" content="{SITE_NAME}">',
              '<meta property="og:locale" content="he_IL">',
              f'<meta property="og:title" content="{esc(title)}">',
