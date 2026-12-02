@@ -591,7 +591,7 @@ def build_lovable():
         html = html.replace('<body class="guide-page">', '<body class="guide-page lv-page">', 1)
         (SITE / f"lovable-{n}.html").write_text(html)
     for old in SITE.glob("lovable-*.html"):  # שיעורים שירדו מהרשימה
-        if int(old.stem.split("-")[1]) > total:
+        if old.stem.split("-")[1].isdigit() and int(old.stem.split("-")[1]) > total:
             old.unlink()
     print(f"lovable-1..{total}.html done")
 
