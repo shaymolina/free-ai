@@ -8,7 +8,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "93"
+CSS_VERSION = "94"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -293,10 +293,10 @@ def vc_list(items):
                '<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>')
         btn = (f'<button type="button" class="vc-eye" aria-label="הצגת הפרומפט" aria-expanded="false">{eye}</button>'
                f'<button type="button" class="btn btn-primary vc-btn pcopy">העתקת הפרומפט</button>'
-               f'<template class="vc-p">{_h.escape(prompt)}</template>'
-               f'<div class="vc-pv"><div><p>{_h.escape(prompt)}</p></div></div>') if prompt else ""
+               f'<template class="vc-p">{_h.escape(prompt)}</template>') if prompt else ""
+        pv = f'<div class="vc-pv"><div><p>{_h.escape(prompt)}</p></div></div>' if prompt else ""
         s_ = f'<span class="vc-s">{sub}</span>' if sub else ""
-        out.append(f'<li class="vc-i"><span class="vc-n">{k}</span><div class="vc-tx"><b class="vc-t">{t}</b>{s_}</div>{btn}</li>')
+        out.append(f'<li class="vc-i"><span class="vc-n">{k}</span><div class="vc-tx"><b class="vc-t">{t}</b>{s_}{pv}</div>{btn}</li>')
     return f'<ol class="vc">{"".join(out)}</ol>'
 
 
