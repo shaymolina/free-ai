@@ -564,3 +564,15 @@ a.ch:hover { background: var(--nav-hover); color: var(--foreground); }
 .guide-page:not(.lv-page) .ftext h3 { font-size: 16px; font-weight: 700; color: var(--foreground); }
 .guide-page:not(.lv-page) .ftext p { font-size: 15px; font-weight: 400; color: var(--foreground); margin-top: 4px; }
 @media (max-width: 700px) { .guide-page:not(.lv-page) .ftext h3 { font-size: 17px; } }
+/* תפריט הצד במדריכים: כותרות קבוצה בולד מלא וקטנות יותר, שמות הפרקים קטנים יותר */
+.guide-page .ds-side .ds-group-title { font-size: 13px; font-weight: 800; }
+.guide-page .ds-side .ch { font-size: 13px; min-height: 30px; }
+.guide-page .ds-side .ch .num { font-size: 11px; }
+.lv-bt b { white-space: nowrap; }
+/* ההסבר מתחת לכותרת: קטן וקל יותר מהכותרת */
+.vc-s { font-size: 14px; font-weight: 300; }
+.guide-page:not(.lv-page) .ftext p { font-size: 14px; font-weight: 300; }
+@media (max-width: 700px) {
+  .vc-s, .guide-page:not(.lv-page) .ftext p { font-size: 14px; }
+  .guide-page .ds-side .ch { font-size: 14px; }
+}

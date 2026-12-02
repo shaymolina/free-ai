@@ -8,7 +8,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "88"
+CSS_VERSION = "89"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -973,7 +973,7 @@ def vg_sidebar(current):
         groups.append(f'<div class="ds-group"><div class="ds-group-title">{title}</div><ol class="chs">{"".join(items)}</ol></div>')
     return f'''<aside class="ds-side" id="ds-side">
             <div class="lv-brand"><a href="index.html" class="lv-logo" aria-label="Free AI, לדף הבית"><img src="assets/images/logo/favicon.svg" alt="" width="32" height="32"></a>
-                <div class="lv-bt"><b>מדריך עריכת סרטונים ב-Claude</b><small id="guide-count"></small></div></div>
+                <div class="lv-bt"><b>מדריך עריכת סרטונים</b><small id="guide-count"></small></div></div>
             <div class="lv-bprog"><i id="guide-fill"></i></div>
             <div class="ds-scroll">
                 {"".join(groups)}
