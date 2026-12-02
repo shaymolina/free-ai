@@ -3,12 +3,13 @@
 כרגע: דף הבית (index.html) והמדריך (guide-N.html).
 הרצה: cd tools/site_build && python3 compact_site.py
 """
+import json
 import re
 from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "94"
+CSS_VERSION = "95"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -370,7 +371,8 @@ MORE_JS = """<script>
     m.querySelector('b').textContent=b.textContent;m.querySelector('a').href=b.dataset.src;
     var f=m.querySelector('iframe');f.title=b.textContent;
     f.addEventListener('load',function(){try{var d=f.contentDocument,st=d.createElement('style');st.textContent=HIDE;d.head.appendChild(st);}catch(err){}});
-    f.src=b.dataset.src;
+    if(b.dataset.yt){m.querySelector('.more-box').classList.add('is-video');f.allow='autoplay; fullscreen; encrypted-media';f.allowFullscreen=true;f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&hl=iw'+(b.dataset.t?'&start='+b.dataset.t:'');}
+    else f.src=b.dataset.src;
     m.addEventListener('click',function(ev){if(ev.target===m||ev.target.closest('.more-x'))close();});
     document.body.appendChild(m);document.documentElement.style.overflow='hidden';m.querySelector('.more-x').focus();
   });
@@ -1225,6 +1227,120 @@ build_vg_chapter(
         ("צופים בקובץ הסופי", "פותחים אותו בתיקייה וצופים פעם אחת עד הסוף"),
     ]),
     extra=tip("מצאתם טעות רק בקובץ הסופי? מבקשים תיקון, וקלוד ירשום אותה ב-mistakes.md וירנדר שוב. משהו נראה שבור, כמו כתוביות הפוכות או קול שלא תואם? מצלמים מסך ושולחים לקלוד."),
+)
+
+
+# =====================================================================
+# מדריך Lovable (lovable-guide-N.html): הקורס ביוטיוב, כתוב כמדריך לפי נושאים.
+# בכל פרק כפתור שפותח את השיעור המתאים מהקורס בחלון קופץ.
+# =====================================================================
+LG_CHAPTERS = [  # (שם, דקות קריאה)
+    ("מה זה Lovable", 2), ("פותחים חשבון ומכירים את המסך", 4), ("המושגים שחשוב להכיר", 4), ("תבניות", 2),
+    ("מתכננים לפני שבונים", 3), ("הפרומפט הראשון", 3), ("איך מדברים עם Lovable", 3),
+    ("בונים מערכת", 4), ("עיצוב", 4), ("דאטה בייס (Supabase)", 3), ("מערכת ניהול", 3),
+    ("מסלולי חינם ופרו", 2), ("תשלומים", 3), ("התחברות עם Google", 2), ("טופס לידים למייל", 2),
+    ("חיבור דומיין", 2), ("הפינישים האחרונים", 2), ("Google Analytics", 2), ("Cloudflare", 2),
+    ("העברת פרויקט ללקוח", 3), ("העלאה לשרת חיצוני", 3),
+]
+LG_GROUPS = [("מכירים את Lovable", 1, 4), ("מתכננים", 5, 7), ("בונים", 8, 11), ("מחברים", 12, 15), ("עולים לאוויר", 16, 21)]
+LG_READY = {1}
+LG_JS = (GUIDE_JS.replace("'freeai-guide-done'", "'freeai-lovable-guide-done'").replace("'guide-' + CURRENT", "'lovable-guide-' + CURRENT")
+         .replace("freeai-side-y", "freeai-lside-y"))
+LG_TITLE = {
+    1: "מדריך Lovable בעברית: מה זה Lovable ומה אפשר לבנות איתו",
+}
+
+
+def lg_sidebar(current):
+    groups = []
+    for title, a, b in LG_GROUPS:
+        items = []
+        for i in range(a, b + 1):
+            name = LG_CHAPTERS[i - 1][0]
+            if i not in LG_READY:
+                items.append(f'<li><span class="ch is-soon" data-ch="{i}"><span class="num">{i}</span><span class="nm">{name}</span><small class="soon">בקרוב</small></span></li>')
+                continue
+            cls = "ch" + (" is-on" if i == current else "")
+            cur = ' aria-current="page"' if i == current else ""
+            items.append(f'<li><a href="lovable-guide-{i}.html" class="{cls}" data-ch="{i}"{cur}><span class="num">{i}</span><span class="nm">{name}</span>{_ico(ICO["check"], "dot")}</a></li>')
+        groups.append(f'<div class="ds-group"><div class="ds-group-title">{title}</div><ol class="chs">{"".join(items)}</ol></div>')
+    return f'''<aside class="ds-side" id="ds-side">
+            <div class="lv-brand"><a href="index.html" class="lv-logo" aria-label="Free AI, לדף הבית"><img src="assets/images/logo/favicon.svg" alt="" width="32" height="32"></a>
+                <div class="lv-bt"><b>מדריך Lovable</b><small id="guide-count"></small></div></div>
+            <div class="lv-bprog"><i id="guide-fill"></i></div>
+            <div class="ds-scroll">
+                {"".join(groups)}
+            </div>
+            <div class="ds-profile"><span class="avatar">{_ico(ICO["user"])}</span><span class="who"><b>אורח</b><small id="guide-count-2"></small></span></div>
+        </aside>'''
+
+
+def lg_video(lesson, label, start=0):
+    """כפתור שפותח שיעור מהקורס (lovable-N) בחלון קופץ, ישר לדקה הנכונה."""
+    yt = LOVABLE_YT[lesson]
+    t = f' data-t="{start}"' if start else ""
+    return f'\n                <div class="more-btns"><button type="button" class="btn btn-2 more-btn vid-btn" data-src="lovable-{lesson}.html" data-yt="{yt}"{t}>{_ico(ICO["play"])}<span>{label}</span></button></div>'
+
+
+def build_lg_chapter(n, lead, rows, note, flow="", extra="", top=""):
+    name, mins = LG_CHAPTERS[n - 1]
+    total = len(LG_CHAPTERS)
+    nxt_ready = n + 1 in LG_READY
+    nxt = f' data-next="lovable-guide-{n + 1}"' if nxt_ready else ""
+    body = f'''<div class="ds-app">
+        {lg_sidebar(n)}
+        <div class="ds-overlay" onclick="document.body.classList.remove('side-open')"></div>
+        <div class="ds-main">
+            <header class="ds-top has-head">
+                <button type="button" class="icon-btn ds-burger" aria-label="תפריט" onclick="document.body.classList.toggle('side-open')">{_ico(ICO["menu"])}</button>
+                <span class="ds-vsep"></span>
+                <div class="page-head"><h1>{name}</h1>{f'<span class="hsep" aria-hidden="true"></span><p class="lead">{lead}</p>' if lead else ''}</div>
+                <div class="ds-actions top-menu"><button type="button" class="icon-btn" id="top-menu-btn" aria-label="תפריט האתר" aria-expanded="false" aria-controls="top-menu">{_ico(ICO["lines"])}</button>
+                    <div class="menu-pop" id="top-menu" hidden>{site_menu()}</div></div>
+            </header>
+            <main class="ds-content">
+                <article class="lesson">
+                    {top}{vrows(rows)}{flow}{extra}
+                    <div class="lesson-end"><span>{note}</span><div class="end-btns">{f'<a href="lovable-guide-{n - 1}.html" class="btn btn-2">→ הפרק הקודם</a>' if n > 1 else ''}<button type="button" class="btn btn-primary" id="guide-done"{nxt}>{"סיימתי, לפרק הבא ←" if nxt_ready else "סיימתי ✓"}</button></div></div>
+                </article>
+                {FOOTER}
+            </main>
+        </div>
+    </div>'''
+    html = clean(GUIDE_PAGE.format(
+        title=f"{LG_TITLE.get(n, name + ' – מדריך Lovable בעברית')} | Free AI",
+        desc=f"פרק {n} במדריך Lovable בעברית, למי שלא מתכנת: {lead}",
+        theme=THEME_HEAD, v=CSS_VERSION, body=body,
+        script=LG_JS % {"total": total, "current": n} + MORE_JS))
+    (SITE / f"lovable-guide-{n}.html").write_text(html)
+    print(f"lovable-guide-{n}.html done")
+
+
+LOVABLE_YT = {}
+for _m in json.loads((SITE.parent / "tools/site_build/lovable_course.json").read_text()):
+    for _l in _m["lessons"]:
+        LOVABLE_YT[len(LOVABLE_YT) + 1] = _l["youtube"]
+
+
+build_lg_chapter(
+    1, "כותבים בצ'אט מה רוצים, ו-Lovable בונה את האתר או המערכת. בלי לדעת קוד.",
+    [("מה זה", "תוכנה שבונה אתרים ומערכות עם AI. מסבירים לה במילים, והיא כותבת את הקוד"),
+     ("למי זה", "למי שיש לו רעיון לאתר או לאפליקציה, ואין לו מתכנת"),
+     ("איך זה עובד", "שיחה. כותבים \"תבנה לי דף נחיתה לסטודיו לפילאטיס\", ורואים אותו נבנה"),
+     (None, "מה אפשר לבנות"),
+     ("אתרים", "אתר תדמית, דף נחיתה, בלוג, קטלוג"),
+     ("מכירה", "חנות דיגיטלית, וגם קורס דיגיטלי כמו האתר הזה"),
+     ("כלים", "מחשבונים, טפסים ותהליכים שרצים לבד"),
+     ("מערכות", "מערכת עם משתמשים, ולוח בקרה (דשבורד) עם נתונים"),
+     (None, "אז מה צריך ללמוד?"),
+     ("לבקש זה קל", "כל אחד יכול לכתוב לצ'אט מה הוא רוצה"),
+     ("לבנות נכון זה מה שלומדים כאן", "לתכנן, לנסח, לעצב, לחבר תשלומים ודומיין, ולהעלות לאוויר")],
+    "בפרק הבא פותחים חשבון ב-Lovable",
+    flow='\n                <section class="sec"><div class="card-head"><h3>איך כדאי לעבור על המדריך</h3></div>' + vc_list([
+        ("פעם ראשונה: רק לקרוא", "בלי לפתוח את Lovable. אם משהו לא ברור, ממשיכים. זה מתבהר בהמשך"),
+        ("פעם שנייה: ליד המחשב", "המדריך במסך אחד, Lovable במסך שני, ועושים כל שלב יחד"),
+    ]) + '</section>',
+    extra=lg_video(1, "צפו בשיעור מהקורס"),
 )
 
 
