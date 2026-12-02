@@ -1,4 +1,4 @@
-"""אייקון הפלטפורמה (Claude / Lovable) בפינה השמאלית העליונה של כל כרטיס תמונה (.ac, .hc-card).
+"""אייקון הפלטפורמה (Claude / Lovable) בפינה השמאלית התחתונה של כל כרטיס תמונה (.ac, .hc-card).
 רץ אוטומטית מ-tools/seo/seo_build.py על כל העמודים. העיצוב: .pf ב-m2-inner.css."""
 import glob, os, re
 

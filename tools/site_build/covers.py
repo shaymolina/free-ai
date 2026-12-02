@@ -192,6 +192,9 @@ ART = {
     "article-what-is-mcp": dict(bg="linear-gradient(160deg,#E6BB35,#C2603F)", pattern="field", stroke="#3A1608", op=(.2, .5, .2), n=40, width=.9),
     "article-website-online": dict(bg="linear-gradient(160deg,#2E5E4E,#12291F)", pattern="sweep", stroke="#FFD9C7", op=(.12, .65, .2)),
     "article-claude-code-vs-cowork": dict(bg="linear-gradient(160deg,#3A2418,#C2603F)", pattern="field", stroke="#FFD9C7", op=(.15, .6, .2), n=36, width=.9),
+    "article-what-is-claude": dict(bg="linear-gradient(160deg,#D97757,#5C1E0F)", pattern="fan", stroke="#FFE7D6", op=(.1, .6, .2)),
+    "article-claude-code-examples": dict(bg="linear-gradient(160deg,#2B4C7E,#C2603F)", pattern="s", stroke="#FFE7D6", op=(.15, .6, .2)),
+    "article-claude-code-tips": dict(bg="linear-gradient(160deg,#E6BB35,#9A3B22)", pattern="sweep", stroke="#3A1608", op=(.15, .55, .2)),
     "skill-security": dict(bg="linear-gradient(160deg,#103B2C,#071E16)", pattern="s", op=(.1, .75, .2)),
     "skill-site-speed": dict(bg="linear-gradient(150deg,#FF2D55,#E83EC2 55%,#7C6CF2)", pattern="hourglass", op=(.6, .25, .6)),
     # קורסים
@@ -234,10 +237,22 @@ def build(only=None):
         print(f"cover {name}.webp")
 
 
+# סגנונות אוטומטיים לעמוד שאין לו רשומה ב-ART: רק רקע וחוטים, בלי אייקונים.
+AUTO = [dict(bg="linear-gradient(160deg,#C8553A,#2A0C05)", pattern="fan", stroke="#FFE7D6", op=(.1, .6, .2)),
+        dict(bg="linear-gradient(160deg,#2E5E4E,#12291F)", pattern="s", stroke="#FFD9C7", op=(.12, .65, .2)),
+        dict(bg="linear-gradient(160deg,#E6BB35,#C2603F)", pattern="sweep", stroke="#3A1608", op=(.15, .55, .2)),
+        dict(bg="linear-gradient(160deg,#2B4C7E,#132544)", pattern="field", stroke="#BFD6FF", op=(.1, .55, .2), n=40, width=.9)]
+
+
 def cover(href):
-    """הנתיב לתמונת השער של מאמר (או None אם אין)."""
+    """הנתיב לתמונת השער. אם אין תמונה, נוצרת אחת אוטומטית (רקע וחוטים), כדי שלא ייכנסו תמונות עם אייקונים."""
     name = href.removesuffix(".html")
-    return f"assets/images/articles/{name}.webp?v=4" if (OUT / f"{name}.webp").exists() else None
+    if not (OUT / f"{name}.webp").exists():
+        if name not in COVERS:
+            import zlib
+            COVERS[name] = art(**AUTO[zlib.crc32(name.encode()) % len(AUTO)])
+        build([name])
+    return f"assets/images/articles/{name}.webp?v=4"
 
 
 if __name__ == "__main__":
