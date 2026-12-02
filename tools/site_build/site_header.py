@@ -27,7 +27,7 @@ def _v(files=("css/site-header.css", "js/site-header.js")):
 
 def _active(slug):
     if slug.startswith("course"): return "courses"
-    if slug.startswith(("guide", "video-editor-")): return "guides"
+    if slug.startswith(("guide", "video-editor-", "lovable-guide-")): return "guides"
     if slug.startswith("lovable-"): return "courses"
     if slug.startswith("skill"): return "skills"
     if slug.startswith("article"): return "articles"

@@ -25,8 +25,8 @@ GUIDES = [
      "status": "24 פרקים", "img": "guide-claude-code", "kind": "מדריך כתוב"},
     {"page": "video-editor-1.html", "name": "מדריך עריכת סרטונים ב-Claude", "desc": "8 פרקים: בונים עורך שחותך, מוסיף כתוביות ומוציא סרטון מוכן לרילס.",
      "status": "8 פרקים", "img": "guide-video-editor", "kind": "מדריך כתוב"},
-    {"page": None, "name": "מדריך Lovable", "desc": "",
-     "status": "בקרוב", "img": "guide-lovable", "kind": "מדריך כתוב", "soon": True},
+    {"page": "lovable-guide-1.html", "name": "מדריך Lovable", "desc": "23 פרקים: מהחשבון הראשון ועד מערכת עם תשלומים, דומיין ושרת משלכם.",
+     "status": "23 פרקים", "img": "guide-lovable", "kind": "מדריך כתוב"},
 ]
 
 SOON_CSS = "<style>.ac.is-soon img{filter:grayscale(1) brightness(.85)}.ac.is-soon{cursor:default}</style>"
@@ -143,7 +143,7 @@ def build_claude():
 def guides_visual():
     """שני המדריכים בכרטיסים, כמו האיור בעמוד הקורסים. Lovable אפור עם "בקרוב"."""
     return home2.courses_cards_html([("guide-1.html", "guide-claude-code", "מדריך Claude Code", "24 פרקים", "on"),
-                                     (None, "guide-lovable", "מדריך Lovable", "בקרוב", "soon")])
+                                     ("lovable-guide-1.html", "guide-lovable", "מדריך Lovable", "23 פרקים", "on")])
 
 
 def build_guides():
