@@ -611,3 +611,11 @@ a.ch:hover { background: var(--nav-hover); color: var(--foreground); }
 
 /* כמה בלוקים באותו מקטע (רשימה, ואחריה תמונה עם הסברים): רווח ביניהם, כמו בין הרשימה לתמונה */
 .sec > :not(.card-head) + * { margin-top: 12px; }
+/* פרומפט באנגלית עם מילים בעברית: כל שורה מקבלת את הכיוון שלה */
+.vc-pv p { unicode-bidi: plaintext; text-align: start; }
+/* כרטיס עם הסבר וגם פרומפט: הפרומפט נפתח בשורה משלו מתחת, ברוחב מלא */
+.vc-tx:has(.vc-s ~ .vc-pv) { flex-wrap: wrap; }
+.vc-tx:has(.vc-s ~ .vc-pv) .vc-s { flex: 1 1 0; min-width: 0; }
+.vc-s ~ .vc-pv { flex: 1 1 100%; }
+.vc-s ~ .vc-pv p { padding-inline-start: 0; }
+.vc-i.is-open .vc-s ~ .vc-pv p { padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--border); }
