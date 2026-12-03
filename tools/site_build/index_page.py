@@ -5,7 +5,7 @@ from pathlib import Path
 from common import apply_common, replace_section
 
 ROOT = Path(__file__).resolve().parents[2]
-html = (ROOT / "aigocy-about/index.html").read_text()
+html = (ROOT / "template-source/index.html").read_text()
 
 html = apply_common(
     html,
@@ -63,7 +63,7 @@ html = html.replace('<span class="number" data-speed="1500" data-to="120" data-i
                     '<span class="number" data-speed="1500" data-to="8" data-inviewport="yes">8</span>')
 html = html.replace("Good AI feels obvious—because the hard work is hidden.", "Claude הוא הכלי הכי חזק שיש היום. צריך רק לדעת מה לבקש.")
 html = html.replace('<div class="name text-body-3 fw-semibold">Ava Collins</div>', '<div class="name text-body-3 fw-semibold">שי</div>')
-html = html.replace("<div class=\"sub text-body-3\">Aigocy’s Design Lead</div>", '<div class="sub text-body-3">המייסד של Free AI</div>')
+html = html.replace("<div class=\"sub text-body-3\">Free AI’s Design Lead</div>", '<div class="sub text-body-3">המייסד של Free AI</div>')
 
 # ---------- Partner → הכלים שלומדים ----------
 tools = ["Claude", "Projects", "Artifacts", "Skills", "Claude Code", "MCP", "Desktop", "Mobile"]
