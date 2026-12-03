@@ -115,8 +115,8 @@
 11. ~~**מה ההבדל בין קלוד קוד לקלוד Cowork.**~~ **פורסם 2026-12-01:** https://free-ai.co.il/article-claude-code-vs-cowork (בריף: `docs/seo/brief-claude-code-vs-cowork.md`). קישורים נכנסים: /guide-2, /article-what-is-claude (מקטע "מה עושים איתו"), /article-what-is-claude-code ("איפה עובדים"), עמוד המאמרים.
 12. ~~**קלוד קוד דוגמאות: 10 דברים שאפשר לבנות בלי לדעת לתכנת.**~~ **פורסם 2026-12-01:** https://free-ai.co.il/article-claude-code-examples (בריף: `docs/seo/brief-claude-code-examples.md`). קישורים נכנסים: /article-what-is-claude-code (מקטע הדוגמאות), /article-vibe-coding ("מה אפשר לבנות"), /guide-18, עמוד המאמרים.
 13. ~~**קלוד קוד טיפים למתחילים.**~~ **פורסם 2026-12-02:** https://free-ai.co.il/article-claude-code-tips (בריף: `docs/seo/brief-claude-code-tips.md`). קישורים נכנסים: /article-claude-code-examples, /article-vibe-coding, /guide-18, עמוד המאמרים.
-14. **הבא בתור: קלוד קוד או Base44: מה ההבדל.** ("מה ההבדל בין קלוד קוד לבייס 44"). אולי כמקטע ב-/article-claude-code-vs-codex-cursor במקום מאמר נפרד.
-15. **קלוד קוד אונליין: לעבוד מהדפדפן בלי להתקין.** ("קלוד קוד אונליין"). לוודא שלא מתחרה ב-/guide-4.
+14. ~~**קלוד קוד או Base44: מה ההבדל.**~~ **פורסם 2026-12-03:** https://free-ai.co.il/article-claude-code-vs-base44 (בריף: `docs/seo/brief-claude-code-vs-base44.md`). קישורים נכנסים: /article-claude-code-vs-codex-cursor, /article-vibe-coding, עמוד המאמרים.
+15. **הבא בתור: קלוד קוד אונליין: לעבוד מהדפדפן בלי להתקין.** ("קלוד קוד אונליין"). לוודא שלא מתחרה ב-/guide-4.
 16. ~~**Whisper: תמלול שיחה או הקלטה בחינם ובעברית.**~~ **פורסם 2026-12-02:** https://free-ai.co.il/article-whisper ("whisper", "תמלול שיחה", "תמלול הקלטה לטקסט"). קישורים נכנסים: עמוד המאמרים.
 
 ## עובדות שנבדקו (מקור רשמי)
@@ -140,6 +140,8 @@
 - 2026-11-28, https://code.claude.com/docs/en/vs-code: יש כפתור "Install for Cursor", והתוסף מותקן גם בעורכים אחרים שמבוססים על VS Code. https://code.claude.com/docs/en/overview: האפליקציה למחשב דורשת מנוי בתשלום. https://claude.com/pricing: Pro 20$ (17$ בשנתי), Max 100$, Ultra 200$, Free בלי קלוד קוד.
 
 - 2026-11-29, https://code.claude.com/docs/en/troubleshooting: `/doctor` בודק התקנה והגדרות ומציע תיקונים; `claude doctor` כשלא נפתח; `/feedback` לדיווח; `/compact` כשהעבודה כבדה. https://code.claude.com/docs/en/errors: הודעת מגבלה מציינת שעת איפוס; `/usage`; באפליקציה Auto-continue when limits reset; 529 Overloaded הוא עומס זמני ולא נספר במכסה; status.claude.com. https://code.claude.com/docs/en/troubleshoot-install: `/logout` ו-`/login`, שעון המחשב, Git for Windows או PowerShell.
+
+- 2026-12-03, https://claude.com/pricing: Pro 20$ (17$ שנתי), Max 100$, Ultra 200$, Free בלי קלוד קוד. https://code.claude.com/docs/en/overview: קלוד קוד בטרמינל, IDE, אפליקציה ודפדפן. Base44 (docs.base44.com): בנייה בצ'אט, קרדיטים, דומיין ותשלומים; בלי מחירים.
 
 - 2026-12-02, https://code.claude.com/docs/en/best-practices ו-/common-workflows: בקשה ספציפית חוסכת סבב תיקונים; Esc עוצר ושומר; /rewind או Esc פעמיים מחזיר; /clear בין משימות; Shift+Tab ל-plan mode; /init יוצר CLAUDE.md; claude --continue ו-/resume.
 

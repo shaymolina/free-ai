@@ -195,6 +195,7 @@ ART = {
     "article-what-is-claude": dict(bg="linear-gradient(160deg,#D97757,#5C1E0F)", pattern="fan", stroke="#FFE7D6", op=(.1, .6, .2)),
     "article-claude-code-examples": dict(bg="linear-gradient(160deg,#2B4C7E,#C2603F)", pattern="s", stroke="#FFE7D6", op=(.15, .6, .2)),
     "article-whisper": dict(bg="linear-gradient(160deg,#1E6F7A,#0B2B33)", pattern="hourglass", stroke="#CFF3F0", op=(.15, .6, .2)),
+    "article-claude-code-vs-base44": dict(bg="linear-gradient(160deg,#C2603F,#2B1810)", pattern="fan", stroke="#FFE7D6", op=(.12, .6, .2)),
     "article-claude-code-tips": dict(bg="linear-gradient(160deg,#E6BB35,#9A3B22)", pattern="sweep", stroke="#3A1608", op=(.15, .55, .2)),
     "skill-security": dict(bg="linear-gradient(160deg,#103B2C,#071E16)", pattern="s", op=(.1, .75, .2)),
     "skill-site-speed": dict(bg="linear-gradient(150deg,#FF2D55,#E83EC2 55%,#7C6CF2)", pattern="hourglass", op=(.6, .25, .6)),

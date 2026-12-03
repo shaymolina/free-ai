@@ -875,3 +875,16 @@ body { font-size: 14.5px; }
 @media (max-width: 520px) { .wh-file b { display: none; } .wh-row { padding: 9px 10px; gap: 8px; } .wh-row span { font-size: 12.5px; } }
 @media (prefers-reduced-motion: reduce) { .wh-row, .wh-do { animation: none; } }
 .code-box.he pre { direction: rtl; text-align: right; font-family: var(--font-body); font-size: 14px; line-height: 1.7; }
+
+.ill-b4 { gap: 10px; }
+.b4-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.b4-card { background: var(--bg); border-radius: var(--r-md); box-shadow: var(--shadow-float), inset 0 0 0 1px var(--line-2); padding: 12px 14px 6px; min-width: 0; animation: ill-up .6s cubic-bezier(.2,.8,.2,1) both .4s; }
+.b4-card + .b4-card { animation-delay: .8s; }
+.b4-card b { display: block; font-size: 16px; font-weight: 800; color: var(--brand-strong); }
+.b4-card small { display: block; font-size: 11.5px; color: var(--soft); margin-bottom: 4px; }
+.b4-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0; font-size: 13px; font-weight: 600; color: var(--ink); min-width: 0; border-top: 1px solid var(--line-2); }
+.b4-row span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.b4-row em { flex: none; font-style: normal; color: var(--brand); font-weight: 700; }
+.b4-do { animation-delay: 1.4s; }
+@media (max-width: 520px) { .b4-card { padding: 10px 10px 4px; } .b4-row { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .b4-card, .b4-do { animation: none; } }
