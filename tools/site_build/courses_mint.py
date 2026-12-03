@@ -166,7 +166,8 @@ def build_guides():
         "מדריכים כתובים בעברית לכלי AI, בחינם ובלי ידע קודם: מדריך Claude Code ב-24 פרקים, מדריך עריכת סרטונים ב-Claude, ומדריך Lovable שעולה בקרוב.",
         "", "מדריכים",
         "מדריכים כתובים בעברית, פרק אחרי פרק, עם צילומי מסך. בחינם, ובלי ידע קודם.",
-        guides_visual(), main, btn1=("guide-1.html", "למדריך Claude Code", None), btn2=("#guides", "לכל המדריכים", "book"), legacy_v=CSS_VERSION)
+        guides_visual(), main, btn1=("guide-1.html", "למדריך Claude Code", None), btn2=("#guides", "לכל המדריכים", "book"), legacy_v=CSS_VERSION,
+        live=["guide-1.html", "lovable-guide-1.html"])
     open(os.path.join(SITE, "guides.html"), "w").write(html)
     print("guides.html done")
 
