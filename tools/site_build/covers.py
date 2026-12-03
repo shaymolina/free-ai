@@ -194,6 +194,7 @@ ART = {
     "article-claude-code-vs-cowork": dict(bg="linear-gradient(160deg,#3A2418,#C2603F)", pattern="field", stroke="#FFD9C7", op=(.15, .6, .2), n=36, width=.9),
     "article-what-is-claude": dict(bg="linear-gradient(160deg,#D97757,#5C1E0F)", pattern="fan", stroke="#FFE7D6", op=(.1, .6, .2)),
     "article-claude-code-examples": dict(bg="linear-gradient(160deg,#2B4C7E,#C2603F)", pattern="s", stroke="#FFE7D6", op=(.15, .6, .2)),
+    "article-whisper": dict(bg="linear-gradient(160deg,#1E6F7A,#0B2B33)", pattern="hourglass", stroke="#CFF3F0", op=(.15, .6, .2)),
     "article-claude-code-tips": dict(bg="linear-gradient(160deg,#E6BB35,#9A3B22)", pattern="sweep", stroke="#3A1608", op=(.15, .55, .2)),
     "skill-security": dict(bg="linear-gradient(160deg,#103B2C,#071E16)", pattern="s", op=(.1, .75, .2)),
     "skill-site-speed": dict(bg="linear-gradient(150deg,#FF2D55,#E83EC2 55%,#7C6CF2)", pattern="hourglass", op=(.6, .25, .6)),
@@ -244,6 +245,9 @@ AUTO = [dict(bg="linear-gradient(160deg,#C8553A,#2A0C05)", pattern="fan", stroke
         dict(bg="linear-gradient(160deg,#2B4C7E,#132544)", pattern="field", stroke="#BFD6FF", op=(.1, .55, .2), n=40, width=.9)]
 
 
+VER = {"article-whisper": 5}  # גרסה לשער שהוחלף, כדי שהדפדפן לא יציג את הישן
+
+
 def cover(href):
     """הנתיב לתמונת השער. אם אין תמונה, נוצרת אחת אוטומטית (רקע וחוטים), כדי שלא ייכנסו תמונות עם אייקונים."""
     name = href.removesuffix(".html")
@@ -252,7 +256,7 @@ def cover(href):
             import zlib
             COVERS[name] = art(**AUTO[zlib.crc32(name.encode()) % len(AUTO)])
         build([name])
-    return f"assets/images/articles/{name}.webp?v=4"
+    return f"assets/images/articles/{name}.webp?v={VER.get(name, 4)}"
 
 
 if __name__ == "__main__":
