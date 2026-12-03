@@ -116,7 +116,8 @@
 12. ~~**קלוד קוד דוגמאות: 10 דברים שאפשר לבנות בלי לדעת לתכנת.**~~ **פורסם 2026-12-01:** https://free-ai.co.il/article-claude-code-examples (בריף: `docs/seo/brief-claude-code-examples.md`). קישורים נכנסים: /article-what-is-claude-code (מקטע הדוגמאות), /article-vibe-coding ("מה אפשר לבנות"), /guide-18, עמוד המאמרים.
 13. ~~**קלוד קוד טיפים למתחילים.**~~ **פורסם 2026-12-02:** https://free-ai.co.il/article-claude-code-tips (בריף: `docs/seo/brief-claude-code-tips.md`). קישורים נכנסים: /article-claude-code-examples, /article-vibe-coding, /guide-18, עמוד המאמרים.
 14. ~~**קלוד קוד או Base44: מה ההבדל.**~~ **פורסם 2026-12-03:** https://free-ai.co.il/article-claude-code-vs-base44 (בריף: `docs/seo/brief-claude-code-vs-base44.md`). קישורים נכנסים: /article-claude-code-vs-codex-cursor, /article-vibe-coding, עמוד המאמרים.
-15. **הבא בתור: קלוד קוד אונליין: לעבוד מהדפדפן בלי להתקין.** ("קלוד קוד אונליין"). לוודא שלא מתחרה ב-/guide-4.
+15. ~~**קלוד קוד אונליין: לעבוד מהדפדפן בלי להתקין.**~~ **פורסם 2026-12-03:** https://free-ai.co.il/article-claude-code-online (בריף: `docs/seo/brief-claude-code-online.md`). קישורים נכנסים: /article-what-is-claude-code, /article-claude-code-vs-base44, עמוד המאמרים.
+17. **הבא בתור: להחליט נושא חדש** (התור ריק; להריץ longtail.py על "וייב קודינג", "claude skills" ו"MCP" ולהוסיף 5 נושאים).
 16. ~~**Whisper: תמלול שיחה או הקלטה בחינם ובעברית.**~~ **פורסם 2026-12-02:** https://free-ai.co.il/article-whisper ("whisper", "תמלול שיחה", "תמלול הקלטה לטקסט"). קישורים נכנסים: עמוד המאמרים.
 
 ## עובדות שנבדקו (מקור רשמי)
@@ -162,3 +163,5 @@
 - https://www.digitalthriveai.com/en-ca/resources/seo/google-says-normal-seo-works-for-ranking-in-ai-overviews-and-llms-txt-wont-be-used/
 
 - 2026-12-02, Whisper: קוד פתוח של OpenAI (github.com/openai/whisper); whisper-1 ב-API עולה 0.006$ לדקה; ivrit.ai מפרסמת מודלים עבריים (ivrit-ai/whisper-large-v3-turbo-ct2); Buzz אפליקציה חינמית ל-Windows/Mac שמריצה Whisper מקומית.
+
+- 2026-12-03, https://code.claude.com/docs/en/web-quickstart: ענן ב-Pro, Max, Ultra, Team; claude.ai/code; GitHub; ממשיך לרוץ אחרי סגירת הלשונית; נספר במכסה בלי חיוב נפרד על ה-VM.
