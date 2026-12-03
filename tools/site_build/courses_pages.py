@@ -141,7 +141,7 @@ COMMON_CSS = '''        .accordion-faq_item.style-1 .accordion-title { gap: 16px
 # course.html – פרקי הקורס
 # =====================================================================
 def build_service():
-    html = (ROOT / "aigocy-about/service.html").read_text()
+    html = (ROOT / "template-source/service.html").read_text()
     html = apply_common(html, "course.html", "קורס קלוד קוד (Claude Code) מאפס – בחינם ובעברית | Free AI",
                         "קורס קלוד קוד (Claude Code) בעברית ובחינם, למי שלא יודע לתכנת: 8 שיעורי וידאו קצרים, מהשאלה הראשונה ועד אתר שבניתם בעצמכם.")
 
@@ -233,7 +233,7 @@ def build_service():
 # course-lessons.html – רשימת השיעורים
 # =====================================================================
 def build_single():
-    html = (ROOT / "aigocy-about/service-single.html").read_text()
+    html = (ROOT / "template-source/service-single.html").read_text()
     html = apply_common(html, "course.html", "Claude מאפס – הקורס המלא | Free AI",
                         "קורס Claude מאפס בעברית ובחינם: 8 שיעורים קצרים, מהשאלה הראשונה ועד אתר שבניתם עם Claude Code ועובד באוויר.")
 
