@@ -608,3 +608,6 @@ a.ch:hover { background: var(--nav-hover); color: var(--foreground); }
 .ch.is-soon .soon { margin-inline-start: auto; font-size: 12px; font-weight: 400; white-space: nowrap; }
 @media (max-width: 700px) { .more-box.is-video { height: auto; margin: auto 0; } }
 .vc-pv p { white-space: pre-line; }
+
+/* כמה בלוקים באותו מקטע (רשימה, ואחריה תמונה עם הסברים): רווח ביניהם, כמו בין הרשימה לתמונה */
+.sec > :not(.card-head) + * { margin-top: 12px; }
