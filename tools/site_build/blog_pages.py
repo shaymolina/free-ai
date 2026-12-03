@@ -5,7 +5,7 @@ from pathlib import Path
 from common import apply_common
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "aigocy-about"
+SRC = ROOT / "template-source"
 OUT = ROOT / "site"
 DATE = "14 בנובמבר 2026"
 
