@@ -619,4 +619,8 @@ a.ch:hover { background: var(--nav-hover); color: var(--foreground); }
 .vc-s ~ .vc-pv { flex: 1 1 100%; }
 .vc-s ~ .vc-pv p { padding-inline-start: 0; }
 .vc-i.is-open .vc-s ~ .vc-pv p { padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--border); }
-.lg-intro { font-size: 1.25rem; line-height: 1.55; font-weight: 600; color: var(--ink); margin: 0 0 12px; }
+.lg-intro-wrap { display: flex; align-items: flex-start; gap: 32px; margin-bottom: 8px; }
+html body p.lg-intro { flex: 1; margin: 0; font-size: 1.6rem; line-height: 1.45; font-weight: 700; color: var(--foreground, var(--ink)); letter-spacing: -.01em; }
+html body p.lg-aside { flex: 0 0 220px; margin: 6px 0 0; font-size: .95rem; line-height: 1.6; color: var(--muted-foreground); }
+html body p.lg-aside b { color: var(--foreground, var(--ink)); font-weight: 600; }
+@media (max-width: 767.98px) { .lg-intro-wrap { flex-direction: column; gap: 10px; } html body p.lg-intro { font-size: 1.3rem; } html body p.lg-aside { flex: none; margin: 0; } }
