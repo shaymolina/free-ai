@@ -619,3 +619,4 @@ a.ch:hover { background: var(--nav-hover); color: var(--foreground); }
 .vc-s ~ .vc-pv { flex: 1 1 100%; }
 .vc-s ~ .vc-pv p { padding-inline-start: 0; }
 .vc-i.is-open .vc-s ~ .vc-pv p { padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--border); }
+.lg-intro { font-size: 1.25rem; line-height: 1.55; font-weight: 600; color: var(--ink); margin: 0 0 12px; }
