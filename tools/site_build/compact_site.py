@@ -1304,7 +1304,12 @@ def lg_video(lesson, label, start=0):
     return f'\n                <div class="more-btns"><button type="button" class="btn btn-2 more-btn vid-btn" data-src="lovable-{lesson}.html" data-yt="{yt}"{t}>{_ico(ICO["play"])}<span>{label}</span></button></div>'
 
 
-def build_lg_chapter(n, lead, rows, note, flow="", extra="", top="", head_lead=True):
+def build_lg_chapter(n, lead, rows, note, flow="", extra="", top="", head_lead=True, lead_title=False):
+    """lead_title: המשפט הראשי מופיע ככותרת הראשונה בעמוד (מעל השורות), ולא בהדר."""
+    if lead_title:
+        head_lead = False
+        top = f'<section class="sec sec-lead"><div class="card-head"><h3>{lead}</h3></div>{vc_list(rows)}</section>' + top
+        rows = []
     name, mins = LG_CHAPTERS[n - 1]
     total = len(LG_CHAPTERS)
     nxt_ready = n + 1 in LG_READY
@@ -1765,13 +1770,12 @@ build_lg_chapter(
 
 build_lg_chapter(
     11, "לפני שמחברים תשלום, מחליטים מה בחינם ומה בתשלום. נותנים לאנשים לנסות בחינם, ומבקשים לשלם רק כשהם כבר משתמשים במערכת.",
-    [(None, "לפני שמחברים תשלום, מחליטים מה בחינם ומה בתשלום. נותנים לאנשים לנסות בחינם, ומבקשים לשלם רק כשהם כבר משתמשים במערכת."),
-     ("לשלם מהיום הראשון", "הכי פשוט לבנות, אבל רוב האנשים לא ישלמו על מערכת שהם עוד לא ניסו"),
+    [("לשלם מהיום הראשון", "הכי פשוט לבנות, אבל רוב האנשים לא ישלמו על מערכת שהם עוד לא ניסו"),
      ("ניסיון אחד בחינם", "משתמשים במערכת פעם אחת בחינם, ומהפעם השנייה משלמים"),
      ("חינם עד גבול", "כל המערכת פתוחה, אבל עם הגבלה על הכמות, למשל עד 3 אירועים. מי שרוצה יותר משלם"),
      ("מה אנחנו בוחרים", "חינם עד גבול. מי שכבר התרגל למערכת ונעזר בה, ישלם כמה עשרות שקלים כדי להמשיך")],
     "בפרק הבא מחברים תשלומים למערכת",
-    head_lead=False,
+    lead_title=True,
     flow=lg_sec("שלב אחרי שלב", vc_list([
         ("מעדכנים את Knowledge", "מדביקים ב-Knowledge (בפלוס ליד תיבת הכתיבה) את מסמך האפיון מפרק 7. כך Lovable זוכר את התוכנית, ושינוי גדול לא ישבור את מה שכבר עובד"),
         ("מבקשים עמוד חבילות", "", "תבנה עמוד שמציג את החבילות באתר: חבילה חינמית עד 3 אירועים, וחבילת פרו בתשלום ללא הגבלת אירועים."),

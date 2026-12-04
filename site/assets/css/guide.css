@@ -653,3 +653,5 @@ html body p.lg-intro-sub { margin: 10px 0 0; font-size: 1.05rem; line-height: 1.
   .guide-page:not(.lv-page) .vc-s { min-width: 0; max-width: 100%; }
   .guide-page:not(.lv-page) .gtbl-wrap { max-width: 100%; overflow-x: auto; }
 }
+html body.guide-page .sec.sec-lead.sec-lead > .card-head h3 { font-size: 18px; font-weight: 700; }
+@media (max-width: 767.98px) { html body.guide-page .sec.sec-lead.sec-lead > .card-head h3 { font-size: 24px; } }
