@@ -420,8 +420,20 @@ GUIDE_PAGE = """<!DOCTYPE html>
 """
 
 
+def lead_sec(lead, rows):
+    """המשפט הראשי של הפרק, ככותרת הראשונה בעמוד. אם השורות בלי כותרות קבוצה, הן נכנסות מתחתיו."""
+    if not lead:
+        return "", rows
+    h = f'<section class="sec sec-lead"><div class="card-head"><h3>{lead}</h3></div>'
+    if rows and all(r[0] is not None for r in rows):
+        return h + vc_list(rows) + '</section>', []
+    return h + '</section>', rows
+
+
 def build_chapter(n, lead, rows, note, extra="", flow="", top=""):
     name, mins = CHAPTERS[n - 1]
+    _lh, rows = lead_sec(lead, rows)
+    top = _lh + top
     rows_block = vrows(rows)
     nxt = f' data-next="guide-{n + 1}"' if (n + 1) in READY else ""
     last = n == len(CHAPTERS)
@@ -434,7 +446,7 @@ def build_chapter(n, lead, rows, note, extra="", flow="", top=""):
             <header class="ds-top has-head">
                 <button type="button" class="icon-btn ds-burger" aria-label="תפריט" onclick="document.body.classList.toggle('side-open')">{_ico(ICO["menu"])}</button>
                 <span class="ds-vsep"></span>
-                <div class="page-head"><h1>{name}</h1>{f'<span class="hsep" aria-hidden="true"></span><p class="lead">{lead}</p>' if lead else ''}</div>
+                <div class="page-head"><h1>{name}</h1></div>
                 <div class="ds-actions top-menu"><button type="button" class="icon-btn" id="top-menu-btn" aria-label="תפריט האתר" aria-expanded="false" aria-controls="top-menu">{_ico(ICO["lines"])}</button>
                     <div class="menu-pop" id="top-menu" hidden>{site_menu()}</div></div>
             </header>
@@ -1061,6 +1073,8 @@ VG_TITLE = {
 
 def build_vg_chapter(n, lead, rows, note, flow="", extra="", top=""):
     name, mins = VG_CHAPTERS[n - 1]
+    _lh, rows = lead_sec(lead, rows)
+    top = _lh + top
     total = len(VG_CHAPTERS)
     last = n == total
     nxt = ' data-next="guides.html"' if last else f' data-next="video-editor-{n + 1}"'
@@ -1071,7 +1085,7 @@ def build_vg_chapter(n, lead, rows, note, flow="", extra="", top=""):
             <header class="ds-top has-head">
                 <button type="button" class="icon-btn ds-burger" aria-label="תפריט" onclick="document.body.classList.toggle('side-open')">{_ico(ICO["menu"])}</button>
                 <span class="ds-vsep"></span>
-                <div class="page-head"><h1>{name}</h1>{f'<span class="hsep" aria-hidden="true"></span><p class="lead">{lead}</p>' if lead else ''}</div>
+                <div class="page-head"><h1>{name}</h1></div>
                 <div class="ds-actions top-menu"><button type="button" class="icon-btn" id="top-menu-btn" aria-label="תפריט האתר" aria-expanded="false" aria-controls="top-menu">{_ico(ICO["lines"])}</button>
                     <div class="menu-pop" id="top-menu" hidden>{site_menu()}</div></div>
             </header>
@@ -1304,12 +1318,11 @@ def lg_video(lesson, label, start=0):
     return f'\n                <div class="more-btns"><button type="button" class="btn btn-2 more-btn vid-btn" data-src="lovable-{lesson}.html" data-yt="{yt}"{t}>{_ico(ICO["play"])}<span>{label}</span></button></div>'
 
 
-def build_lg_chapter(n, lead, rows, note, flow="", extra="", top="", head_lead=True, lead_title=False):
-    """lead_title: המשפט הראשי מופיע ככותרת הראשונה בעמוד (מעל השורות), ולא בהדר."""
-    if lead_title:
-        head_lead = False
-        top = f'<section class="sec sec-lead"><div class="card-head"><h3>{lead}</h3></div>{vc_list(rows)}</section>' + top
-        rows = []
+def build_lg_chapter(n, lead, rows, note, flow="", extra="", top="", head_lead=True):
+    """head_lead=False: לפרק יש פתיחה משלו ב-top, ולכן המשפט הראשי לא מוצג שוב."""
+    if head_lead:
+        _lh, rows = lead_sec(lead, rows)
+        top = _lh + top
     name, mins = LG_CHAPTERS[n - 1]
     total = len(LG_CHAPTERS)
     nxt_ready = n + 1 in LG_READY
@@ -1321,7 +1334,7 @@ def build_lg_chapter(n, lead, rows, note, flow="", extra="", top="", head_lead=T
             <header class="ds-top has-head">
                 <button type="button" class="icon-btn ds-burger" aria-label="תפריט" onclick="document.body.classList.toggle('side-open')">{_ico(ICO["menu"])}</button>
                 <span class="ds-vsep"></span>
-                <div class="page-head"><h1>{name}</h1>{f'<span class="hsep" aria-hidden="true"></span><p class="lead">{lead}</p>' if lead and head_lead else ''}</div>
+                <div class="page-head"><h1>{name}</h1></div>
                 <div class="ds-actions top-menu"><button type="button" class="icon-btn" id="top-menu-btn" aria-label="תפריט האתר" aria-expanded="false" aria-controls="top-menu">{_ico(ICO["lines"])}</button>
                     <div class="menu-pop" id="top-menu" hidden>{site_menu()}</div></div>
             </header>
@@ -1775,7 +1788,6 @@ build_lg_chapter(
      ("חינם עד גבול", "כל המערכת פתוחה, אבל עם הגבלה על הכמות, למשל עד 3 אירועים. מי שרוצה יותר משלם"),
      ("מה אנחנו בוחרים", "חינם עד גבול. מי שכבר התרגל למערכת ונעזר בה, ישלם כמה עשרות שקלים כדי להמשיך")],
     "בפרק הבא מחברים תשלומים למערכת",
-    lead_title=True,
     flow=lg_sec("שלב אחרי שלב", vc_list([
         ("מעדכנים את Knowledge", "מדביקים ב-Knowledge (בפלוס ליד תיבת הכתיבה) את מסמך האפיון מפרק 7. כך Lovable זוכר את התוכנית, ושינוי גדול לא ישבור את מה שכבר עובד"),
         ("מבקשים עמוד חבילות", "", "תבנה עמוד שמציג את החבילות באתר: חבילה חינמית עד 3 אירועים, וחבילת פרו בתשלום ללא הגבלת אירועים."),
