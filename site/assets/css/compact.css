@@ -901,3 +901,18 @@ body { font-size: 14.5px; }
 .on-do { animation-delay: 1.4s; }
 @media (max-width: 520px) { .on-row { padding: 9px 10px; gap: 8px; } .on-row span { font-size: 12.5px; } }
 @media (prefers-reduced-motion: reduce) { .on-row, .on-do { animation: none; } }
+
+.ill-cm { gap: 10px; }
+.cm-file { background: var(--bg); border-radius: var(--r-md); box-shadow: var(--shadow-float), inset 0 0 0 1px var(--line-2); padding: 12px 14px; min-width: 0; }
+.cm-name { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.cm-name code { font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--brand-strong); direction: ltr; }
+.cm-name small { font-size: 11.5px; color: var(--soft); }
+.cm-file ol { margin: 0; padding: 0 18px 0 0; font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.7; }
+.cm-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cm-day { background: var(--bg); border-radius: var(--r-md); box-shadow: var(--shadow-float), inset 0 0 0 1px var(--line-2); padding: 10px 12px; min-width: 0; animation: ill-up .6s cubic-bezier(.2,.8,.2,1) both .5s; }
+.cm-day + .cm-day { animation-delay: .9s; }
+.cm-day small { display: block; font-size: 11.5px; color: var(--soft); }
+.cm-day span { display: block; font-size: 13px; font-weight: 700; color: var(--ink); }
+.cm-do { animation-delay: 1.4s; }
+@media (max-width: 520px) { .cm-file ol { font-size: 12px; } .cm-day span { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .cm-day, .cm-do { animation: none; } }
