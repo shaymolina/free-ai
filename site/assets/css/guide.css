@@ -627,3 +627,29 @@ html body p.lg-aside b { color: var(--foreground, var(--ink)); font-weight: 600;
 .lg-intro-block { margin-bottom: 8px; max-width: 760px; }
 html body p.lg-intro-sub { margin: 10px 0 0; font-size: 1.05rem; line-height: 1.65; color: var(--foreground, var(--ink)); }
 @media (max-width: 767.98px) { html body p.lg-intro-sub { font-size: 1rem; } }
+/* מדריכים בטלפון: טקסט קריאה 16px, וכל השאר מותאם אליו */
+@media (max-width: 700px) {
+  .guide-page:not(.lv-page) .lesson { font-size: 16px; line-height: 1.65; }
+  .guide-page:not(.lv-page) .vc-s,
+  .guide-page:not(.lv-page) .ftext p,
+  .guide-page:not(.lv-page) .vc-pv p,
+  .guide-page:not(.lv-page) .gtbl,
+  .guide-page:not(.lv-page) .lesson .lead,
+  html body.guide-page:not(.lv-page) p.lg-aside,
+  html body.guide-page:not(.lv-page) p.lg-intro-sub { font-size: 16px; font-weight: 400; line-height: 1.65; }
+  html body.guide-page:not(.lv-page) p.lg-intro { font-size: 23px; line-height: 1.4; }
+  .guide-page:not(.lv-page) .sec > .card-head h3 { font-size: 21px; font-weight: 700; line-height: 1.35; }
+  .guide-page:not(.lv-page) .sec > .card-head { padding: 0 4px 12px; }
+  .guide-page:not(.lv-page) .ftext h3 { font-size: 19px; line-height: 1.4; }
+  .guide-page:not(.lv-page) .ftext p { margin-top: 6px; }
+  .guide-page:not(.lv-page) .vc-t { font-size: 18px; line-height: 1.4; }
+  .guide-page:not(.lv-page) .vc-n { font-size: 15px; padding-top: 3px; }
+  .guide-page:not(.lv-page) .vc-i { padding: 18px 16px; }
+  .guide-page:not(.lv-page) .vc-tx { gap: 6px; }
+  .guide-page:not(.lv-page) .go-btn { font-size: 14px; }
+  .guide-page:not(.lv-page) .vc-btn, .guide-page:not(.lv-page) .more-btn { font-size: 15px; min-height: 42px; }
+  .guide-page:not(.lv-page) .lesson-end > span { font-size: 16px; }
+  .guide-page:not(.lv-page) .gtbl th, .guide-page:not(.lv-page) .gtbl td { padding: 9px 10px; }
+  .guide-page:not(.lv-page) .vc-s { min-width: 0; max-width: 100%; }
+  .guide-page:not(.lv-page) .gtbl-wrap { max-width: 100%; overflow-x: auto; }
+}
