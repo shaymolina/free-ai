@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "106"
+CSS_VERSION = "107"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -1848,17 +1848,41 @@ build_lg_chapter(
     [("מה צריך", "שני קודים שגוגל נותן: Client ID ו-Client Secret. מדביקים אותם ב-Supabase, וכך הוא יכול לעבוד מול גוגל"),
      ("כמה זמן", "בערך 10 דקות, פעם אחת לכל אתר")],
     "בפרק הבא שולחים את הטופס של האתר למייל",
-    flow=lg_sec("שלב אחרי שלב", vc_list([
-        ("מבקשים את הכפתור", "", "אני רוצה לאפשר התחברות עם Google באתר."),
-        ("מדליקים את גוגל ב-Supabase", "נכנסים ב-Supabase ל-Authentication, ואז ל-Sign In / Providers, ובוחרים Google. משאירים את החלון פתוח, כי נחזור אליו"),
-        ("פותחים פרויקט בגוגל", "נכנסים ל-⟦go:console.cloud.google.com⟧ ויוצרים פרויקט חדש, עם שם האתר והמייל שלכם"),
-        ("יוצרים מפתח (OAuth client ID)", "ממלאים את שתי הכתובות כמו בצילום למטה, ולוחצים Create"),
-        ("מדביקים ב-Supabase", "מעתיקים את Client ID ואת Client Secret שגוגל נתן, מדביקים בחלון שהשארתם פתוח ב-Supabase, ושומרים"),
-        ("מעדכנים את כתובת האתר", "ב-Supabase נכנסים ל-URL Configuration, ומשנים את Site URL לכתובת של האתר שלכם"),
-    ]) + split("assets/images/guide/" + LG + "ch16-google.jpg", "יצירת מפתח התחברות בגוגל", [
+    flow=lg_sec("שלב 1: Lovable בונה את הכפתור", split("assets/images/guide/" + LG + "ch13-button.jpg", "Lovable בנה כפתור התחברות עם Google", [
+        ("כותבים ל-Lovable", "", "אני רוצה לאפשר התחברות עם Google באתר."),
+        ("הכפתור מוכן", "Lovable מוסיף לעמוד ההתחברות כפתור \"התחבר עם Google\". הוא עוד לא עובד, כי גוגל ו-Supabase עוד לא מכירים זה את זה")]))
+    + lg_sec("שלב 2: מדליקים את גוגל ב-Supabase", split("assets/images/guide/" + LG + "ch13-providers.jpg", "רשימת דרכי ההתחברות ב-Supabase", [
+        ("Authentication", "נכנסים לפרויקט ב-⟦go:supabase.com⟧, ולוחצים בתפריט על Authentication"),
+        ("Sign In / Providers", "זו הרשימה של כל הדרכים להתחבר לאתר"),
+        ("Google", "גוללים למטה ולוחצים על Google")])
+      + split("assets/images/guide/" + LG + "ch13-toggle.jpg", "הדלקת התחברות עם Google ב-Supabase", [
+        ("מדליקים", "לוחצים על המתג Enable Sign in with Google, עד שהוא ירוק"),
+        ("מעתיקים את Callback URL", "לוחצים Copy ליד הכתובת, ושומרים אותה בצד. משאירים את החלון פתוח, כי נחזור אליו")]))
+    + lg_sec("שלב 3: פותחים פרויקט בגוגל", split("assets/images/guide/" + LG + "ch13-gproject.jpg", "פרויקט חדש ב-Google Cloud", [
+        ("פרויקט חדש", "נכנסים ל-⟦go:console.cloud.google.com⟧ עם חשבון הגוגל שלכם. לוחצים על שם הפרויקט למעלה, ואז New project, ונותנים לו את שם האתר"),
+        ("OAuth consent screen", "בתפריט APIs & Services לוחצים על OAuth consent screen. זה המסך שהגולש רואה כשהוא מתחבר עם גוגל")]))
+    + lg_sec("שלב 4: מגדירים את מסך ההתחברות של גוגל", split("assets/images/guide/" + LG + "ch13-getstarted.jpg", "Get started ב-Google Auth Platform", [
+        ("Get started", "לוחצים על הכפתור הכחול")])
+      + split("assets/images/guide/" + LG + "ch13-config.jpg", "ארבעת שלבי ההגדרה בגוגל", [
+        ("App Information", "שם האתר, והמייל שלכם"),
+        ("Audience", "בוחרים External, האפשרות השנייה, כדי שכל אחד יוכל להתחבר"),
+        ("Contact Information", "שוב המייל שלכם"),
+        ("Finish", "מסמנים שמסכימים, ולוחצים Create")]))
+    + lg_sec("שלב 5: יוצרים מפתח בגוגל", split("assets/images/guide/" + LG + "ch13-client.jpg", "יצירת מפתח OAuth בגוגל", [
+        ("Clients", "בתפריט משמאל לוחצים Clients, ואז Create client"),
+        ("Application type", "בוחרים Web application"),
+        ("Name", "כותבים את שם האתר")])
+      + split("assets/images/guide/" + LG + "ch16-google.jpg", "הכתובות במפתח של גוגל", [
         ("הכתובת של האתר", "בשדה Authorized JavaScript origins כותבים את הכתובת של האתר, למשל https://bob.co.il"),
-        ("כתובת החזרה", "בשדה Authorized redirect URIs מדביקים את Callback URL, שמופיעה בחלון של גוגל ב-Supabase"),
-        ("יוצרים", "לוחצים Create. לפעמים עוברות כמה שעות עד שההתחברות מתחילה לעבוד")]))
+        ("כתובת החזרה", "בשדה Authorized redirect URIs מדביקים את Callback URL שהעתקתם בשלב 2"),
+        ("יוצרים", "לוחצים Create. גוגל מציג שני קודים: Client ID ו-Client Secret")]))
+    + lg_sec("שלב 6: מדביקים את הקודים ב-Supabase", split("assets/images/guide/" + LG + "ch13-keys.jpg", "הדבקת הקודים מגוגל ב-Supabase", [
+        ("Client IDs", "חוזרים לחלון של Supabase שהשארתם פתוח, ומדביקים כאן את Client ID"),
+        ("Client Secret", "מדביקים כאן את Client Secret"),
+        ("Save", "לוחצים Save. ליד Google ברשימה יופיע Enabled")]))
+    + lg_sec("שלב 7: מעדכנים את כתובת האתר", split("assets/images/guide/" + LG + "ch13-url.jpg", "URL Configuration ב-Supabase", [
+        ("Authentication", "ב-Supabase נשארים ב-Authentication"),
+        ("URL Configuration", "משנים את Site URL לכתובת של האתר שלכם, ולוחצים Save. לפעמים עוברות כמה שעות עד שההתחברות מתחילה לעבוד")]))
     + lg_sec("מוסיפים פרופיל", vc_list([
         ("עמוד פרופיל", "", "תיצור עמוד פרופיל אישי בדשבורד, עם כל הפרטים שאפשר לקבל מגוגל, ושדה לטלפון."),
     ])),
