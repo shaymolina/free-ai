@@ -624,7 +624,7 @@ html body p.lg-intro { flex: 1; margin: 0; font-size: 1.6rem; line-height: 1.45;
 html body p.lg-aside { flex: 0 0 220px; margin: 6px 0 0; font-size: .95rem; line-height: 1.6; color: var(--muted-foreground); }
 html body p.lg-aside b { color: var(--foreground, var(--ink)); font-weight: 600; }
 @media (max-width: 767.98px) { .lg-intro-wrap { flex-direction: column; gap: 10px; } html body p.lg-intro { font-size: 1.3rem; } html body p.lg-aside { flex: none; margin: 0; } }
-.lg-intro-block { margin-bottom: 8px; max-width: 760px; }
+.lg-intro-block { margin-bottom: 8px; }
 html body p.lg-intro-sub { margin: 10px 0 0; font-size: 1.05rem; line-height: 1.65; color: var(--foreground, var(--ink)); }
 @media (max-width: 767.98px) { html body p.lg-intro-sub { font-size: 1rem; } }
 /* מדריכים בטלפון: טקסט קריאה 16px, וכל השאר מותאם אליו */

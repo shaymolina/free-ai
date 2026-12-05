@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "111"
+CSS_VERSION = "112"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -1769,7 +1769,6 @@ build_lg_chapter(
         ("Google Flow", "כלי של גוגל ליצירת סרטונים. הופך את שתי התמונות לסרטון שבו המוצר נפתח"),
         ("EZGIF", "מפרק את הסרטון לתמונות (Video to PNG) ⟦go:ezgif.com⟧"),
         ("Image Compressor", "מקטין את המשקל של התמונות בלי לפגוע באיכות, כדי שהאתר ייטען מהר. בערך מ-400 מגה ל-70 ⟦go:imagecompressor.com⟧"),
-        ("Supabase", "שם שומרים את התמונות, ו-Lovable לוקח אותן משם"),
     ]))
     + lg_sec("שלב 1: שתי תמונות ב-Google Whisk", vc_list([
         ("המוצר שלם", "נכנסים ל-Whisk: ⟦go:labs.google/fx/tools/whisk⟧. מעתיקים את הפרומפט, ומחליפים את [PRODUCT] בשם המוצר באנגלית", 'Ultra-high-quality product shot of [PRODUCT].\nPure solid black background (uniform, no gradients), clean studio environment.\nHyper-realistic 3D render with premium materials and realistic textures.\nSoft, controlled studio lighting with subtle reflections.\nSharp focus on the product, shallow depth of field.\nCinematic 4K quality, luxury tech aesthetic.\nCentered composition, minimalist modern style.\nNo text, no logos.'),
