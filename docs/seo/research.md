@@ -118,7 +118,8 @@
 14. ~~**קלוד קוד או Base44: מה ההבדל.**~~ **פורסם 2026-12-03:** https://free-ai.co.il/article-claude-code-vs-base44 (בריף: `docs/seo/brief-claude-code-vs-base44.md`). קישורים נכנסים: /article-claude-code-vs-codex-cursor, /article-vibe-coding, עמוד המאמרים.
 15. ~~**קלוד קוד אונליין: לעבוד מהדפדפן בלי להתקין.**~~ **פורסם 2026-12-03:** https://free-ai.co.il/article-claude-code-online (בריף: `docs/seo/brief-claude-code-online.md`). קישורים נכנסים: /article-what-is-claude-code, /article-claude-code-vs-base44, עמוד המאמרים.
 16. ~~**מה זה CLAUDE.md.**~~ **פורסם 2026-12-04:** https://free-ai.co.il/article-claude-md ("claude md מה זה", "claude code memory"). קישורים נכנסים: /article-claude-code-tips (טיפ 7), שאלות נפוצות בדף הבית, עמוד המאמרים.
-17. **הבא בתור (נושאים מ-longtail 2026-12-04):** (א) claude code hooks למי שלא מתכנת; (ב) קלוד קוד נגד קלוד בצ'אט ואפליקציית שולחן עבודה; (ג) זיכרון בקלוד (memory) ומתי לנקות שיחה; (ד) subagents בעברית; (ה) /init ו-CLAUDE.md לפרויקט קיים.
+17. ~~**Hooks בקלוד קוד למי שלא מתכנת.**~~ **פורסם 2026-12-05:** https://free-ai.co.il/article-claude-code-hooks (בריף: `docs/seo/brief-claude-code-hooks.md`; "claude code hooks", 34 ביטויים באנגלית, 0 בעברית). קישורים נכנסים: /article-claude-md, /article-claude-code-examples, עמוד המאמרים.
+18. **הבא בתור (מ-longtail 2026-12-04):** (ב) קלוד קוד נגד קלוד בצ'אט ואפליקציית שולחן עבודה; (ג) זיכרון בקלוד (memory) ומתי לנקות שיחה; (ד) subagents בעברית; (ה) /init ו-CLAUDE.md לפרויקט קיים.
 16. ~~**Whisper: תמלול שיחה או הקלטה בחינם ובעברית.**~~ **פורסם 2026-12-02:** https://free-ai.co.il/article-whisper ("whisper", "תמלול שיחה", "תמלול הקלטה לטקסט"). קישורים נכנסים: עמוד המאמרים.
 
 ## עובדות שנבדקו (מקור רשמי)
@@ -168,3 +169,5 @@
 - 2026-12-03, https://code.claude.com/docs/en/web-quickstart: ענן ב-Pro, Max, Ultra, Team; claude.ai/code; GitHub; ממשיך לרוץ אחרי סגירת הלשונית; נספר במכסה בלי חיוב נפרד על ה-VM.
 
 - 2026-12-04, https://code.claude.com/docs/en/memory: CLAUDE.md נקרא בתחילת כל שיחה; /init יוצר טיוטה; מומלץ עד 200 שורות; מיקומים: ./CLAUDE.md, ~/.claude/CLAUDE.md, CLAUDE.local.md; /context בודק טעינה; זיכרון אוטומטי פעיל כברירת מחדל ונערך ב-/memory; שניהם הקשר ולא אכיפה (לאכיפה: hook).
+
+- 2026-12-05, https://code.claude.com/docs/en/hooks-guide: hooks הם פקודות שקלוד קוד מריץ בנקודות קבועות במחזור החיים, שליטה דטרמיניסטית; מוגדרים ב-settings.json (‎~/.claude או .claude בפרויקט); /hooks מציג מה מוגדר; Notification, PostToolUse, PreToolUse (exit 2 חוסם), SessionStart עם compact.
