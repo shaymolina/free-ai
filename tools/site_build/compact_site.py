@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "108"
+CSS_VERSION = "109"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -1034,7 +1034,7 @@ PCOPY_JS = """<script>
 document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('.pcopy');
   var w=e.target.closest&&e.target.closest('.vc-swap');
-  if(w){var sp=w.closest('.split'),im=sp&&sp.querySelector('.fshot img');if(!im)return;if(!im.dataset.orig)im.dataset.orig=im.getAttribute('src');var on=w.getAttribute('aria-pressed')!=='true';sp.querySelectorAll('.vc-swap').forEach(function(x){x.setAttribute('aria-pressed','false');x.closest('.vc-i').classList.remove('is-open')});if(on){w.setAttribute('aria-pressed','true');w.closest('.vc-i').classList.add('is-open');im.src=w.dataset.img}else{im.src=im.dataset.orig}return;}
+  if(w){var sp=w.closest('.split'),im=sp&&sp.querySelector('.fshot img');if(!im)return;if(!im.dataset.orig)im.dataset.orig=im.getAttribute('src');var on=w.getAttribute('aria-pressed')!=='true';sp.querySelectorAll('.vc-swap').forEach(function(x){x.setAttribute('aria-pressed','false');x.closest('.vc-i').classList.remove('is-open')});var to=on?w.dataset.img:im.dataset.orig;if(on){w.setAttribute('aria-pressed','true');w.closest('.vc-i').classList.add('is-open')}im.classList.add('is-swap');setTimeout(function(){var n=new Image();n.onload=n.onerror=function(){im.src=to;requestAnimationFrame(function(){im.classList.remove('is-swap')})};n.src=to},180);return;}
   var y=e.target.closest&&e.target.closest('.vc-eye');
   if(y){var li=y.closest('.vc-i'),o=li.classList.toggle('is-open');y.setAttribute('aria-expanded',o);y.setAttribute('aria-label',o?'הסתרת הפרומפט':'הצגת הפרומפט');return;}
   if(!b)return;var t=b.parentNode.querySelector('template.vc-p');

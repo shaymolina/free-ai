@@ -656,3 +656,6 @@ html body p.lg-intro-sub { margin: 10px 0 0; font-size: 1.05rem; line-height: 1.
 html body.guide-page .sec.sec-lead.sec-lead > .card-head h3 { font-size: 18px; font-weight: 700; }
 @media (max-width: 767.98px) { html body.guide-page .sec.sec-lead.sec-lead > .card-head h3 { font-size: 24px; } }
 .vc-swap[aria-pressed="true"] { color: var(--primary); background: var(--secondary); }
+.split .fshot img { transition: opacity .18s ease, transform .18s ease; }
+.split .fshot img.is-swap { opacity: 0; transform: scale(.985); }
+@media (prefers-reduced-motion: reduce) { .split .fshot img { transition: none; } }
