@@ -512,6 +512,10 @@ def lovable_sidebar(chapters, current):
     for c in chapters:
         items = []
         for l in c["lessons"]:
+            if l.get("bonus"):  # פרק בונוס: בלי מספר, כדי לא לשנות את המספור
+                on = current == l["slug"]
+                items.append(f'<li><a href="{l["slug"]}.html" class="ch ch-bonus{" is-on" if on else ""}" data-ch="0"{' aria-current="page"' if on else ""}><span class="num"></span><span class="nm">{l["title"]}</span></a></li>')
+                continue
             n += 1
             cls = "ch" + (" is-on" if n == current else "")
             cur = ' aria-current="page"' if n == current else ""
@@ -569,15 +573,29 @@ document.addEventListener('click',function(e){
 
 def build_lovable():
     chapters, lessons = lovable_lessons()
-    total = len(lessons)
+    pages, n = [], 0  # כל עמוד: (שם קובץ, מספר שיעור או None לבונוס, השיעור)
+    for l in lessons:
+        if l.get("bonus"):
+            pages.append((l["slug"], None, l))
+        else:
+            n += 1
+            pages.append((f"lovable-{n}", n, l))
+    total = n
     menu = site_menu().replace('href="guide-1.html" class="menu-item on"', 'href="guide-1.html" class="menu-item"').replace('href="courses.html" class="menu-item"', 'href="courses.html" class="menu-item on"')
-    for n, l in enumerate(lessons, 1):
-        name, last = l["title"], n == total
+    for i, (slug, n, l) in enumerate(pages):
+        bonus = n is None
+        name, last = l["title"], i == len(pages) - 1
         mins = max(1, round((l["seconds"] or 0) / 60))
         desc = "".join(f"<p>{p.strip()}</p>" for p in l["description"].split("\n") if p.strip())
-        nxt = f' data-next="lovable-{n + 1}"' if not last else ' data-next="courses.html"'
+        nxt_slug = pages[i + 1][0] if not last else "courses.html"
+        nxt = f' data-next="{nxt_slug}"'
+        prev = pages[i - 1][0] if i else None
+        meta = (f'{LV_ICO["clock"]}<span>{mins} דקות</span><i>·</i><span>שיעור {n} מתוך {total}</span>' if not bonus
+                else '<span>פרק בונוס</span>')
+        done_btn = (f'<button type="button" class="btn btn-primary" id="guide-done"{nxt}><span>{"סיימתי" if last else "לשיעור הבא"}</span>{LV_ICO["check"] if last else LV_ICO["next"]}</button>' if not bonus
+                    else f'<a class="btn btn-primary" href="{nxt_slug}{"" if nxt_slug.endswith(".html") else ".html"}"><span>לשיעור הבא</span>{LV_ICO["next"]}</a>')
         body = f'''<div class="ds-app">
-        {lovable_sidebar(chapters, n)}
+        {lovable_sidebar(chapters, slug if bonus else n)}
         <div class="ds-overlay" onclick="document.body.classList.remove('side-open')"></div>
         <div class="ds-main">
             <header class="ds-top has-head">
@@ -592,14 +610,14 @@ def build_lovable():
                     <div class="lv-stage">{lovable_video(name, l.get("youtube"))}</div>
                     <aside class="lv-panel">
                         <div class="lv-top">
-                            <div class="lv-meta">{LV_ICO["clock"]}<span>{mins} דקות</span><i>·</i><span>שיעור {n} מתוך {total}</span></div>
-                            <div class="lv-pos"><i style="width:{round(n / total * 100)}%"></i></div>
+                            <div class="lv-meta">{meta}</div>
+                            {'' if bonus else f'<div class="lv-pos"><i style="width:{round(n / total * 100)}%"></i></div>'}
                         </div>
                         <div class="lv-desc">{desc}</div>
                         {lovable_extras(l["links"])}
                         <div class="lv-foot">
-                            <button type="button" class="btn btn-primary" id="guide-done"{nxt}><span>{"סיימתי" if last else "לשיעור הבא"}</span>{LV_ICO["check"] if last else LV_ICO["next"]}</button>
-                            {f'<a href="lovable-{n - 1}.html" class="lv-prev">{LV_ICO["prev"]}<span>הקודם</span></a>' if n > 1 else ''}
+                            {done_btn}
+                            {f'<a href="{prev}.html" class="lv-prev">{LV_ICO["prev"]}<span>הקודם</span></a>' if prev else ''}
                         </div>
                     </aside>
                 </article>
@@ -609,11 +627,11 @@ def build_lovable():
         short = l["description"].split("\n")[0].strip()
         html = clean(GUIDE_PAGE.format(
             title=f"{name} – קורס Lovable בחינם ובעברית | Free AI",
-            desc=f"שיעור {n} בקורס Lovable בחינם ובעברית: {short}"[:160].replace('"', "'"),
+            desc=(f"שיעור {n} בקורס Lovable בחינם ובעברית: {short}" if not bonus else f"פרק בונוס בקורס Lovable בחינם ובעברית: {short}")[:160].replace('"', "'"),
             theme=THEME_HEAD, v=CSS_VERSION, body=body,
-            script=LOVABLE_JS % {"total": total, "current": n} + LCOPY_JS))
+            script=LOVABLE_JS % {"total": total, "current": n or 0} + LCOPY_JS))
         html = html.replace('<body class="guide-page">', '<body class="guide-page lv-page">', 1)
-        (SITE / f"lovable-{n}.html").write_text(html)
+        (SITE / f"{slug}.html").write_text(html)
     for old in SITE.glob("lovable-*.html"):  # שיעורים שירדו מהרשימה
         if old.stem.split("-")[1].isdigit() and int(old.stem.split("-")[1]) > total:
             old.unlink()
@@ -1274,6 +1292,7 @@ LG_CHAPTERS = [  # (שם, דקות קריאה) – השמות בדיוק כמו 
 ]
 LG_GROUPS = [("מכירים את Lovable", 1, 5), ("מתכננים", 6, 8), ("בונים", 9, 10), ("מחברים", 11, 14), ("עולים לאוויר", 15, 20), ("בונוס", 21, 23)]
 LG_READY = set(range(1, 24))
+LG_BONUS = {9: ("lovable-guide-bonus-credits", "פרק בונוס: חיסכון בקרדיטים", "fqKcSc48ChI")}  # פרק בונוס לפני פרק 9, בלי מספר
 LG_JS = (GUIDE_JS.replace("'freeai-guide-done'", "'freeai-lovable-guide-done'").replace("'guide-' + CURRENT", "'lovable-guide-' + CURRENT")
          .replace("freeai-side-y", "freeai-lside-y"))
 LG_TITLE = {
@@ -1308,6 +1327,10 @@ def lg_sidebar(current):
     for title, a, b in LG_GROUPS:
         items = []
         for i in range(a, b + 1):
+            if i in LG_BONUS:
+                bs, bn, _ = LG_BONUS[i]
+                on = current == bs
+                items.append(f'<li><a href="{bs}.html" class="ch ch-bonus{" is-on" if on else ""}" data-ch="0"{' aria-current="page"' if on else ""}><span class="num"></span><span class="nm">{bn}</span></a></li>')
             name = LG_CHAPTERS[i - 1][0]
             if i not in LG_READY:
                 items.append(f'<li><span class="ch is-soon" data-ch="{i}"><span class="num">{i}</span><span class="nm">{name}</span><small class="soon">בקרוב</small></span></li>')
@@ -1342,7 +1365,7 @@ def build_lg_chapter(n, lead, rows, note, flow="", extra="", top="", head_lead=T
     name, mins = LG_CHAPTERS[n - 1]
     total = len(LG_CHAPTERS)
     nxt_ready = n + 1 in LG_READY
-    nxt = f' data-next="lovable-guide-{n + 1}"' if nxt_ready else (' data-next="guides.html"' if n == total else "")
+    nxt = f' data-next="{LG_BONUS[n + 1][0]}"' if n + 1 in LG_BONUS else f' data-next="lovable-guide-{n + 1}"' if nxt_ready else (' data-next="guides.html"' if n == total else "")
     body = f'''<div class="ds-app">
         {lg_sidebar(n)}
         <div class="ds-overlay" onclick="document.body.classList.remove('side-open')"></div>
@@ -1357,7 +1380,7 @@ def build_lg_chapter(n, lead, rows, note, flow="", extra="", top="", head_lead=T
             <main class="ds-content">
                 <article class="lesson">
                     {top}{vrows(rows)}{flow}{extra}
-                    <div class="lesson-end"><span>{note}</span><div class="end-btns">{f'<a href="lovable-guide-{n - 1}.html" class="btn btn-2">→ הפרק הקודם</a>' if n > 1 else ''}<button type="button" class="btn btn-primary" id="guide-done"{nxt}>{"סיימתי, לפרק הבא ←" if nxt_ready else ("סיימתי, לכל המדריכים ←" if n == total else "סיימתי ✓")}</button></div></div>
+                    <div class="lesson-end"><span>{note}</span><div class="end-btns">{f'<a href="{LG_BONUS[n][0] if n in LG_BONUS else f"lovable-guide-{n - 1}"}.html" class="btn btn-2">→ הפרק הקודם</a>' if n > 1 else ''}<button type="button" class="btn btn-primary" id="guide-done"{nxt}>{"סיימתי, לפרק הבא ←" if nxt_ready else ("סיימתי, לכל המדריכים ←" if n == total else "סיימתי ✓")}</button></div></div>
                 </article>
                 {FOOTER}
             </main>
@@ -1372,10 +1395,48 @@ def build_lg_chapter(n, lead, rows, note, flow="", extra="", top="", head_lead=T
     print(f"lovable-guide-{n}.html done")
 
 
+def build_lg_bonus(before, lead):
+    slug, name, yt = LG_BONUS[before]
+    total = len(LG_CHAPTERS)
+    video = (f'<section class="sec"><div class="lvid"><iframe src="https://www.youtube-nocookie.com/embed/{yt}?rel=0&modestbranding=1" title="{name}" '
+             'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></section>')
+    body = f'''<div class="ds-app">
+        {lg_sidebar(slug)}
+        <div class="ds-overlay" onclick="document.body.classList.remove('side-open')"></div>
+        <div class="ds-main">
+            <header class="ds-top has-head">
+                <button type="button" class="icon-btn ds-burger" aria-label="תפריט" onclick="document.body.classList.toggle('side-open')">{_ico(ICO["menu"])}</button>
+                <span class="ds-vsep"></span>
+                <div class="page-head"><h1>{name}</h1></div>
+                <div class="ds-actions top-menu"><button type="button" class="icon-btn" id="top-menu-btn" aria-label="תפריט האתר" aria-expanded="false" aria-controls="top-menu">{_ico(ICO["lines"])}</button>
+                    <div class="menu-pop" id="top-menu" hidden>{site_menu()}</div></div>
+            </header>
+            <main class="ds-content">
+                <article class="lesson">
+                    {lead_sec(lead, [])[0]}{video}
+                    <div class="lesson-end"><span>בפרק הבא בונים מערכת שלמה</span><div class="end-btns"><a href="lovable-guide-{before - 1}.html" class="btn btn-2">→ הפרק הקודם</a><a href="lovable-guide-{before}.html" class="btn btn-primary">לפרק הבא ←</a></div></div>
+                </article>
+                {FOOTER}
+            </main>
+        </div>
+    </div>'''
+    html = clean(GUIDE_PAGE.format(
+        title="איך חוסכים קרדיטים ב-Lovable – פרק בונוס | Free AI",
+        desc=f"פרק בונוס במדריך Lovable בעברית: {lead}".replace('"', "&quot;"),
+        theme=THEME_HEAD, v=CSS_VERSION, body=body,
+        script=LG_JS % {"total": total, "current": 0} + PCOPY_JS + MORE_JS))
+    (SITE / f"{slug}.html").write_text(html)
+    print(f"{slug}.html done")
+
+
+build_lg_bonus(9, "איך בונים ב-Lovable בלי לשרוף קרדיטים, ומשאירים יותר קרדיטים לבנייה עצמה.")
+
+
 LOVABLE_YT = {}
 for _m in json.loads((SITE.parent / "tools/site_build/lovable_course.json").read_text()):
     for _l in _m["lessons"]:
-        LOVABLE_YT[len(LOVABLE_YT) + 1] = _l["youtube"]
+        if not _l.get("bonus"):  # פרק בונוס לא נכנס למספור
+            LOVABLE_YT[len(LOVABLE_YT) + 1] = _l["youtube"]
 
 
 build_lg_chapter(
