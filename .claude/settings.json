@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "perl \"$CLAUDE_PROJECT_DIR/.claude/hooks/free-ai-english/inject.pl\"" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "perl \"$CLAUDE_PROJECT_DIR/.claude/hooks/free-ai-english/record.pl\"" } ] }
+    ]
+  }
+}
