@@ -1,0 +1,60 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Kobi;font-weight:400;src:url(../../../site/assets/fonts/files/kobi/Kobi-Regular.woff2)}
+@font-face{font-family:Kobi;font-weight:600;src:url(../../../site/assets/fonts/files/kobi/Kobi-SemiBold.woff2)}
+@font-face{font-family:Kobi;font-weight:700;src:url(../../../site/assets/fonts/files/kobi/Kobi-Bold.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1100px;height:500px;background:#F4F1EC;font-family:Kobi,sans-serif;color:#1F1E1D;padding:28px}
+.win{background:#fff;border:1px solid #E2DED6;border-radius:14px;height:100%;overflow:hidden;display:flex;flex-direction:column}
+.bar{height:40px;background:#EFEBE4;display:flex;align-items:center;gap:8px;padding:0 16px;direction:ltr}
+.dot{width:11px;height:11px;border-radius:50%;background:#D5CFC5}
+.url{margin-left:18px;background:#fff;border-radius:7px;padding:4px 14px;font-size:13px;color:#6B6862;font-family:monospace;width:420px}
+.body{display:flex;flex:1}
+.side{width:190px;border-left:1px solid #EEE9E1;padding:22px 18px;font-size:15px;color:#6B6862}
+.side b{display:block;color:#1F1E1D;font-size:17px;margin-bottom:18px}
+.side div{padding:8px 10px;border-radius:8px;margin-bottom:4px}
+.side .on{background:#F6EDE8;color:#B5583A;font-weight:600}
+.main{flex:1;padding:26px 30px;position:relative}
+h1{font-size:24px;font-weight:700}
+.sub{color:#6B6862;font-size:15px;margin:4px 0 20px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:right;font-weight:600;color:#6B6862;padding:9px 12px;border-bottom:1px solid #E7E2DA;font-size:14px}
+td{padding:11px 12px;border-bottom:1px solid #F0ECE5;vertical-align:middle}
+.v{font-family:monospace;font-size:13.5px;direction:ltr;text-align:left;white-space:nowrap}
+.old td{color:#9A968F}
+.new td{background:#FFFBF8}
+.sel{display:inline-block;border:1px solid #DDD7CE;border-radius:6px;padding:3px 10px;font-weight:600;background:#fff}
+.in{display:block;border:1px solid #DDD7CE;border-radius:6px;padding:5px 9px;background:#fff}
+.acts{display:flex;gap:12px;margin-top:20px}
+.btn{border-radius:8px;padding:9px 18px;font-size:15px;font-weight:600}
+.add{border:1px solid #D9D3C9;background:#fff}
+.save{background:#1F1E1D;color:#fff}
+.mark{outline:3px solid #D97757;outline-offset:3px;border-radius:8px}
+.b{position:absolute;width:38px;height:38px;border-radius:50%;background:#D97757;color:#fff;border:3px solid #fff;font:700 19px/32px Kobi;text-align:center;box-shadow:0 0 0 1px #E2DED6}
+</style></head><body>
+<div class="win">
+ <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">your-registrar.example / dns</span></div>
+ <div class="body">
+  <div class="side"><b>test.co.il</b><div>פרטי הדומיין</div><div class="on">ניהול DNS</div><div>חידוש</div><div>העברה</div></div>
+  <div class="main">
+   <h1>ניהול DNS</h1><div class="sub">האתר של הרשם שממנו קניתם את הכתובת</div>
+   <table>
+    <tr><th style="width:90px">סוג</th><th style="width:290px">שם</th><th>ערך</th></tr>
+    <tr class="old"><td>MX</td><td class="v">test.co.il</td><td class="v">mail.test.co.il</td></tr>
+    <tbody id="rows" class="mark">
+    <tr class="new"><td><span class="sel">TXT</span></td><td><span class="in v">_4code-domain.test.co.il</span></td><td><span class="in v">4code-domain-verification=0QmLed0MaR3ebgZyrkKz…</span></td></tr>
+    <tr class="new"><td><span class="sel">A</span></td><td><span class="in v">test.co.il</span></td><td><span class="in v">185.151.198.133</span></td></tr>
+    </tbody>
+   </table>
+   <div class="acts"><span class="btn add" id="add">+ הוסף רשומה</span><span class="btn save" id="save">שמור</span></div>
+  </div>
+ </div>
+</div>
+<span class="b" id="b1">1</span><span class="b" id="b2">2</span><span class="b" id="b3">3</span>
+<script>
+function put(b,el,side){const r=document.getElementById(el).getBoundingClientRect(),s=document.getElementById(b);
+ s.style.top=(r.top+r.height/2-19)+'px';
+ s.style.left=(side=='l'?r.left-52:r.right+14)+'px'}
+document.getElementById('add').classList.add('mark');document.getElementById('save').classList.add('mark');
+put('b1','add','r');put('b2','rows','l');put('b3','save','l');
+</script></body></html>
