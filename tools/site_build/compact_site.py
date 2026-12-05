@@ -1917,7 +1917,7 @@ build_lg_chapter(
     [("היתרונות", "פותחים חשבון פעם אחת, ומחברים אליו כמה אתרים שרוצים. אין דמי מנוי חודשיים, ואפשר לגבות מלקוחות בכל העולם. גם ChatGPT ו-Lovable עצמה גובות דרך סטרייפ"),
      ("החסרונות", "עמלה של 2.9% ועוד 30 סנט על כל תשלום, וצריך לפתוח חברה בארה\"ב"),
      ("כמה זה עולה", "פתיחת החברה עולה 500 דולר, או 400 דרך קישור הנחה. אחר כך, עם רואה חשבון ודוחות שנתיים, בערך 1,000 עד 2,000 דולר בשנה"),
-     ("האפשרות האחרת", "חברת סליקה ישראלית, כמו טרנזילה. זולה יותר, אבל צריך מסוף נפרד לכל אתר, והיא מתאימה רק ללקוחות מישראל")],
+     ("האפשרות האחרת", "חברת סליקה ישראלית. אנחנו ממליצים על PayPlus (פיי פלוס): זולה יותר, אבל צריך מסוף נפרד לכל אתר, והיא מתאימה רק ללקוחות מישראל ⟦go:aff.pays.plus/4a5a168f-b3db-424f-bbf7-8f390e7b4580?ref=|PayPlus⟧")],
     "סיימתם את המדריך, כולל פרקי הבונוס",
     flow=lg_sec("יוצרים חשבון סטרייפ", split("assets/images/guide/" + LG + "ch23-signup.jpg", "טופס יצירת חשבון בסטרייפ", [
         ("Email", "האימייל שלכם. לכאן יגיעו כל העדכונים על החברה"),
@@ -4281,7 +4281,8 @@ _GO = _re.compile(r"⟦go:([^|⟧]+)(?:\|([^⟧]+))?⟧")
 def _go_plain(m): return m.group(2) or m.group(1)
 def _go_btn(m):
     url, lab = m.group(1), m.group(2) or m.group(1)
-    return (f'<a class="btn btn-2 go-btn" href="https://{url}" target="_blank" rel="noopener" dir="ltr">{lab}'
+    rel = "sponsored noopener" if "ref=" in url else "noopener"  # קישור שותפים
+    return (f'<a class="btn btn-2 go-btn" href="https://{url}" target="_blank" rel="{rel}" dir="ltr">{lab}'
             '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>')
 for _f in SITE.glob("*.html"):
     _t = _f.read_text()
