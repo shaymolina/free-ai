@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "110"
+CSS_VERSION = "111"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -321,6 +321,11 @@ def vrows(rows):
 
 def tip(text):
     return f'<div class="tipcard">{_ico(ICO["info"])}<b>טיפ</b><span>{text}</span></div>'
+
+
+def important(text):
+    """הערה חשובה, בולטת יותר מטיפ, לדבר שאם מפספסים אותו משהו נשבר."""
+    return f'<div class="tipcard tip-imp">{_ico(ICO["info"])}<b>חשוב</b><span>{text}</span></div>'
 
 
 def split(img, alt, rows):
@@ -2047,6 +2052,7 @@ build_lg_chapter(
       + split("assets/images/guide/" + LG + "ch20-registrar.jpg", "החלפת שרתי השמות אצל רשם הדומיין", [
         ("מדביקים", "באתר שבו קניתם את הכתובת מוחקים את שרתי השמות הישנים, ומדביקים במקומם את שני השרתים של Cloudflare"),
         ("שומרים", "לוחצים עדכון או שמירה. לפעמים החברה שולחת מייל לאישור השינוי")]))
+    + important("אחרי שמחליפים את שרתי השמות, Cloudflare מנהל את הכתובת, וההגדרות אצל החברה הקודמת מפסיקות לעבוד. לכן נכנסים ב-Cloudflare ללשונית DNS ובודקים שכל הרשומות שהיו שם הועתקו: שתי הרשומות של 4CODE, וגם רשומות של מייל (MX) אם יש לכם. רשומה שחסרה מוסיפים ידנית, אחרת האתר או המייל יפסיקו לעבוד.")
     + lg_sec("שלב 4: מחכים", split("assets/images/guide/" + LG + "ch20-wait.jpg", "Cloudflare מחכה לשינוי", [
         ("Check nameservers now", "חוזרים ל-Cloudflare. בדרך כלל זה עובד אחרי שעה-שעתיים, ולפעמים עד יום. אפשר ללחוץ כאן כדי לבדוק שוב")])
       + split("assets/images/guide/" + LG + "ch20-active.jpg", "האתר מחובר ל-Cloudflare", [
