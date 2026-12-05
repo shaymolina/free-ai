@@ -1398,8 +1398,8 @@ def build_lg_chapter(n, lead, rows, note, flow="", extra="", top="", head_lead=T
 def build_lg_bonus(before, lead, flow=""):
     slug, name, yt = LG_BONUS[before]
     total = len(LG_CHAPTERS)
-    video = (f'<section class="sec"><div class="lvid"><iframe src="https://www.youtube-nocookie.com/embed/{yt}?rel=0&modestbranding=1" title="{name}" '
-             'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></section>')
+    video = (f'\n                <div class="more-btns"><button type="button" class="btn btn-2 more-btn vid-btn" data-src="lovable-bonus-credits.html" '
+             f'data-yt="{yt}">{_ico(ICO["play"])}<span>צפו בשיעור מהקורס</span></button></div>')
     body = f'''<div class="ds-app">
         {lg_sidebar(slug)}
         <div class="ds-overlay" onclick="document.body.classList.remove('side-open')"></div>
