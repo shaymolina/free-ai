@@ -48,6 +48,26 @@ SKILLS = [
         "seo": ("בדיקת מהירות לאתר – סקיל ל-Claude | Free AI",
                 "סקיל חינמי ל-Claude שבודק 69 דברים שמאטים את האתר ומדרג תיקונים לפי כמה שניות כל אחד חוסך."),
     },
+    {
+        "page": "skill-english.html",
+        "kind": "plugin",
+        "name": "פלאגין: לומדים אנגלית תוך כדי עבודה עם Claude",
+        "short": "לימוד אנגלית",
+        "cat": "פלאגין לקלוד קוד",
+        "desc": "פלאגין, לא סקיל: הוא נדלק לבד בכל הודעה. כל תשובה של Claude נפתחת במשפט שלכם באנגלית, ובתוך התשובה מופיעות כמה מילים באנגלית ברמה שלכם.",
+        "prompt": "תסדר לי את הקבצים בתיקייה",
+        "result": "בראש התשובה: <b>Organize the files in the folder for me.</b> ובתוך התשובה בעברית מילה או שתיים עם התרגום, כמו \"קבצים כפולים (duplicates)\".",
+        "checks": [
+            ("ההודעה שלכם באנגלית", "כל תשובה נפתחת בשורה מודגשת: מה שכתבתם, באנגלית טבעית."),
+            ("תיקון טעויות", "כותבים באנגלית עם טעויות? השורה היא המשפט המתוקן."),
+            ("מילים לפי רמה", "מתחיל, בינוני או מתקדם. בוחרים בפעם הראשונה, ומשנים עם \"english level\"."),
+            ("בלי חזרות", "כל מילה שכבר הופיעה נשמרת, ולא מופיעה שוב."),
+            ("מכבים ומדליקים", "\"stop english\" מכבה, \"start english\" מדליק בחזרה."),
+        ],
+        "zip": "files/free-ai-english.zip",
+        "seo": ("פלאגין ללימוד אנגלית בקלוד קוד – חינם | Free AI",
+                "פלאגין חינמי לקלוד קוד: כל תשובה נפתחת בהודעה שלכם באנגלית, עם מילים חדשות ברמה שלכם. מתקינים בהודעה אחת."),
+    },
 ]
 
 FAQ = [
@@ -55,6 +75,7 @@ FAQ = [
     ("כמה זה עולה?", "כלום. כל הסקילים חינם."),
     ("צריך להירשם?", "לא. הסקילים פתוחים לכולם, וההורדה בלחיצה."),
     ("זה בטוח להוריד?", "לכל סקיל יש קישור לקוד המקור ב-GitHub, אז אפשר לראות בדיוק מה יש בו לפני שמתקינים."),
+    ("מה ההבדל בין סקיל לפלאגין?", "סקיל נטען רק כשהוא מתאים לבקשה. פלאגין הוא חבילה גדולה יותר, שיכולה לפעול לבד בכל הודעה, ועובדת בקלוד קוד."),
     ("זה עובד גם בקלוד הרגיל, לא רק בקלוד קוד?", "כן. מעלים את הסקיל בהגדרות של Claude והוא זמין בשניהם."),
     ("אילו עוד סקילים כדאי להתקין?", 'ריכזנו <a href="article-claude-skills.html">10 סקילים שכדאי להתקין בקלוד</a>, כולל אלה ש-Anthropic כבר בנתה.'),
 ]
@@ -101,9 +122,16 @@ INSTALL = [
 ]
 
 
-def install_html():
+PLUGIN_INSTALL = [
+    ("מורידים את הפלאגין", ["לוחצים על \"הורדה חינם\" ומקבלים קובץ ZIP אחד. לא צריך לפתוח אותו."], None),
+    ("שולחים אותו לקלוד קוד", ["מצרפים את הקובץ להודעה בקלוד קוד וכותבים: \"תתקין את הפלאגין הזה\". Claude מתקין אותו לבד."], None),
+    ("בוחרים רמה", ["בהודעה הבאה Claude שואל מה רמת האנגלית שלכם. כותבים מילה אחת: מתחיל, בינוני או מתקדם, וזהו."], None),
+]
+
+
+def install_html(steps=INSTALL):
     out = []
-    for k, (t, paras, img) in enumerate(INSTALL, 1):
+    for k, (t, paras, img) in enumerate(steps, 1):
         body = "".join(f"<p>{x}</p>" for x in paras)
         out.append(f'<li><div class="sk-st-t"><h3>{k}. {t}</h3>{body}</div>{shot(*img) if img else ""}</li>')
     return f'<ol class="sk-steps">{"".join(out)}</ol>'
@@ -142,7 +170,7 @@ def build_library():
             '<input type="search" class="sk-search" placeholder="חיפוש סקיל" aria-label="חיפוש סקיל"></label>')
     main = f"""<main class="a2 sk">
         <section class="a2-more sk-list" id="skills"><div class="a2-wrap a2-pad">
-            <div class="a2-band-head"><h2>כל הסקילים.</h2>{find}</div>
+            <div class="a2-band-head"><h2>כל הסקילים והפלאגינים.</h2>{find}</div>
             {cards(SKILLS)}
             <p class="sk-empty" hidden>אין עדיין סקיל כזה. עוד סקילים בדרך.</p>
         </div></section>
@@ -163,19 +191,24 @@ def build_library():
 
 
 def build_skill(s):
+    plugin = s.get("kind") == "plugin"
     checks = '<dl class="sk-dl">' + "".join(f'<div><dt>{t}</dt><dd>{x}</dd></div>' for t, x in s["checks"]) + '</dl>'
     example = (f'<div class="tbl-wrap"><table class="tbl"><tbody>'
                f'<tr><td><b>כותבים ל-Claude</b></td><td>"{s["prompt"]}"</td></tr>'
                f'<tr><td><b>מקבלים</b></td><td>{s["result"]}</td></tr></tbody></table></div>')
-    dl = (f'<div class="sk-btns"><a href="{zip_url(s["src"])}" class="a2-btn" download>הורדה חינם (ZIP)</a>'
-          f'<a href="{s["src"]}" class="a2-btn ghost" target="_blank" rel="noopener">קוד המקור ב-GitHub</a></div>' + install_html())
+    if plugin:
+        dl = (f'<div class="sk-btns"><a href="{s["zip"]}" class="a2-btn" download>הורדה חינם (ZIP)</a></div>'
+              + install_html(PLUGIN_INSTALL))
+    else:
+        dl = (f'<div class="sk-btns"><a href="{zip_url(s["src"])}" class="a2-btn" download>הורדה חינם (ZIP)</a>'
+              f'<a href="{s["src"]}" class="a2-btn ghost" target="_blank" rel="noopener">קוד המקור ב-GitHub</a></div>' + install_html())
     others = [o for o in SKILLS if o is not s]
     more = ("""<section class="a2-band a2-more"><div class="a2-wrap a2-pad">
-            <div class="a2-band-head"><h2>עוד סקילים</h2><a href="skills.html" class="a2-link">לכל הסקילים ←</a></div>"""
+            <div class="a2-band-head"><h2>עוד סקילים ופלאגינים</h2><a href="skills.html" class="a2-link">לכל הסקילים ←</a></div>"""
             + cards(others) + "</div></section>") if others else ""
     main = f"""<main class="a2 sk">
         <div class="a2-wrap"><div class="a2-body">
-            {sec(1, "מה הסקיל בודק", checks)}
+            {sec(1, "מה הפלאגין עושה" if plugin else "מה הסקיל בודק", checks)}
             {sec(2, "דוגמה", example)}
             {sec(3, "הורדה והתקנה", dl, "download")}
         </div></div>

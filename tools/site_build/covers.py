@@ -202,6 +202,7 @@ ART = {
     "article-claude-md": dict(bg="linear-gradient(160deg,#2E5E4E,#3A2418)", pattern="field", stroke="#FFE7D6", op=(.15, .6, .2), n=36, width=.9),
     "skill-security": dict(bg="linear-gradient(160deg,#103B2C,#071E16)", pattern="s", op=(.1, .75, .2)),
     "skill-site-speed": dict(bg="linear-gradient(150deg,#FF2D55,#E83EC2 55%,#7C6CF2)", pattern="hourglass", op=(.6, .25, .6)),
+    "skill-english": dict(bg="linear-gradient(160deg,#E6BB35,#D97757)", pattern="field", stroke="#3A1608", op=(.15, .55, .2), n=40, width=.9),
     # קורסים
     "course-lovable": dict(bg="linear-gradient(150deg,#FF6A3D,#F2387C 55%,#7A5CF0)", pattern="sweep", op=(.15, .7, .25)),
     "guide-claude-code": dict(bg="linear-gradient(160deg,#C8553A,#5C1E0F)", pattern="field", stroke="#FFE7D6", op=(.15, .5, .15), n=40, width=.9),
