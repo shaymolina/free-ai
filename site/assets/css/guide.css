@@ -659,3 +659,6 @@ html body.guide-page .sec.sec-lead.sec-lead > .card-head h3 { font-size: 18px; f
 .split .fshot img { transition: opacity .18s ease, transform .18s ease; }
 .split .fshot img.is-swap { opacity: 0; transform: scale(.985); }
 @media (prefers-reduced-motion: reduce) { .split .fshot img { transition: none; } }
+html body .tipcard.tip-imp { border: 2px solid var(--primary, #D97757); padding: 18px 20px; font-size: 16px; line-height: 1.7; margin: 8px 0; }
+html body .tipcard.tip-imp .ico { color: var(--primary, #D97757); }
+html body .tipcard.tip-imp b { background: var(--primary, #D97757); color: #fff; border-radius: 999px; padding: 2px 12px; font-weight: 700; }
