@@ -159,7 +159,7 @@ SHOTS = {
         (1, (354, 420, 1056, 472), (330, 446)), (2, (14, 438, 226, 460), (252, 449))],
         [(60, 125, 215, 150), (265, 125, 380, 150), (332, 214, 560, 254), (700, 432, 815, 452)]),
     "ch15-wa": (17, 118, (300, 250, 1020, 760), [(1, (334, 574, 548, 684), (580, 629))],
-        [(536, 290, 660, 330), (740, 420, 900, 470)]),
+        [(536, 290, 660, 330), (730, 420, 960, 760)]),
     "ch15-edit": (17, 20, (1260, 112, 1600, 580), [
         (1, (1534, 117, 1592, 143), (1520, 150)), (2, (1288, 446, 1570, 494), (1290, 520))],
         [(1340, 345, 1440, 365)]),
@@ -245,19 +245,24 @@ def build(frames, name):
     lesson, sec, crop, marks, *rest = SHOTS[name]
     im = Image.open(Path(frames) / f"L{lesson}" / f"{sec:04d}.jpg").convert("RGB")
     for box in (rest[0] if rest else []):  # מטשטשים פרטים אישיים, כמו כתובת מייל
-        im.paste(im.crop(box).filter(ImageFilter.GaussianBlur(8)), box[:2])
+        im.paste(im.crop(box).filter(ImageFilter.GaussianBlur(10)), box[:2])
+    # מגדילים פי 2 ומחדדים לפני שמציירים, כדי שהטקסט והמסגרות ייראו חדים גם במסכים צפופים
+    S = min(2, 1800 / (crop[2] - crop[0]))
+    x0, y0 = crop[0], crop[1]
+    im = im.crop(crop)
+    im = im.resize((round(im.width * S), round(im.height * S)), Image.LANCZOS)
+    im = im.filter(ImageFilter.UnsharpMask(radius=2, percent=90, threshold=2))
+    T = lambda x, y: ((x - x0) * S, (y - y0) * S)
     d = ImageDraw.Draw(im)
     k = max(1, (crop[2] - crop[0]) / 1100)  # בתמונה רחבה המספרים גדלים, כדי שיהיו קריאים גם כשהיא מוקטנת
     for n, box, pos in marks:
         if box:
-            d.rounded_rectangle(box, radius=8, outline=BRAND, width=3)
+            d.rounded_rectangle([*T(*box[:2]), *T(*box[2:])], radius=round(8 * S), outline=BRAND, width=round(3 * S))
     for n, box, pos in marks:
-        badge(d, *pos, n, r=round(17 * k))
-    im = im.crop(crop)
+        badge(d, *T(*pos), n, r=round(17 * k * S))
     OUT.mkdir(parents=True, exist_ok=True)
-    im.save(OUT / f"{name}.jpg", quality=86, optimize=True, progressive=True)
+    im.save(OUT / f"{name}.jpg", quality=84, optimize=True, progressive=True, subsampling=0)
     print(name, im.size)
-
 
 if __name__ == "__main__":
     for k in (sys.argv[2:] or SHOTS):

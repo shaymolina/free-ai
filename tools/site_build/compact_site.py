@@ -325,6 +325,10 @@ def tip(text):
 
 def split(img, alt, rows):
     """תמונה ולידה ההסברים, עם קו באמצע שאפשר לגרור ימינה ושמאלה."""
+    f = SITE / img
+    if f.exists():
+        import hashlib
+        img += "?v=" + hashlib.md5(f.read_bytes()).hexdigest()[:8]
     return f'''<div class="split">{vrows(rows)}<div class="split-bar" role="separator" aria-label="גרירה לשינוי הגודל" tabindex="0"></div><div class="fshot map"><img src="{img}" alt="{alt}"></div></div>'''
 
 
@@ -622,7 +626,9 @@ def flow(steps):
             ver = hashlib.md5((SITE / "assets/images/guide" / img).read_bytes()).hexdigest()[:8]
             shot = f'<div class="fshot"><video src="assets/images/guide/{img}?v={ver}" muted loop playsinline autoplay preload="metadata" aria-label="{title}"></video></div>'
         elif (SITE / "assets/images/guide" / img).exists():
-            shot = f'<div class="fshot"><img src="assets/images/guide/{img}" alt="{title}" loading="lazy"></div>'
+            import hashlib
+            ver = hashlib.md5((SITE / "assets/images/guide" / img).read_bytes()).hexdigest()[:8]
+            shot = f'<div class="fshot"><img src="assets/images/guide/{img}?v={ver}" alt="{title}" loading="lazy"></div>'
         else:
             shot = '<div class="fshot empty"><span>צילום מסך יתווסף כאן</span></div>'
         tile = f'<span class="tile">{i}</span>' if len(steps) > 1 else ''
