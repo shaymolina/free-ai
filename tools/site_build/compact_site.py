@@ -1287,6 +1287,7 @@ LG_CHAPTERS = [  # (שם, דקות קריאה) – השמות בדיוק כמו 
 ]
 LG_GROUPS = [("מכירים את Lovable", 1, 5), ("מתכננים", 6, 8), ("בונים", 9, 10), ("מחברים", 11, 14), ("עולים לאוויר", 15, 20), ("בונוס", 21, 23)]
 LG_READY = set(range(1, 24))
+LG_BONUS = {9: ("lovable-guide-bonus-credits", "פרק בונוס: חיסכון בקרדיטים", "fqKcSc48ChI")}  # פרק בונוס לפני פרק 9, בלי מספר
 LG_JS = (GUIDE_JS.replace("'freeai-guide-done'", "'freeai-lovable-guide-done'").replace("'guide-' + CURRENT", "'lovable-guide-' + CURRENT")
          .replace("freeai-side-y", "freeai-lside-y"))
 LG_TITLE = {
@@ -1321,6 +1322,10 @@ def lg_sidebar(current):
     for title, a, b in LG_GROUPS:
         items = []
         for i in range(a, b + 1):
+            if i in LG_BONUS:
+                bs, bn, _ = LG_BONUS[i]
+                on = current == bs
+                items.append(f'<li><a href="{bs}.html" class="ch ch-bonus{" is-on" if on else ""}" data-ch="0"{' aria-current="page"' if on else ""}><span class="num"></span><span class="nm">{bn}</span></a></li>')
             name = LG_CHAPTERS[i - 1][0]
             if i not in LG_READY:
                 items.append(f'<li><span class="ch is-soon" data-ch="{i}"><span class="num">{i}</span><span class="nm">{name}</span><small class="soon">בקרוב</small></span></li>')
@@ -1355,7 +1360,7 @@ def build_lg_chapter(n, lead, rows, note, flow="", extra="", top="", head_lead=T
     name, mins = LG_CHAPTERS[n - 1]
     total = len(LG_CHAPTERS)
     nxt_ready = n + 1 in LG_READY
-    nxt = f' data-next="lovable-guide-{n + 1}"' if nxt_ready else (' data-next="guides.html"' if n == total else "")
+    nxt = f' data-next="{LG_BONUS[n + 1][0]}"' if n + 1 in LG_BONUS else f' data-next="lovable-guide-{n + 1}"' if nxt_ready else (' data-next="guides.html"' if n == total else "")
     body = f'''<div class="ds-app">
         {lg_sidebar(n)}
         <div class="ds-overlay" onclick="document.body.classList.remove('side-open')"></div>
@@ -1370,7 +1375,7 @@ def build_lg_chapter(n, lead, rows, note, flow="", extra="", top="", head_lead=T
             <main class="ds-content">
                 <article class="lesson">
                     {top}{vrows(rows)}{flow}{extra}
-                    <div class="lesson-end"><span>{note}</span><div class="end-btns">{f'<a href="lovable-guide-{n - 1}.html" class="btn btn-2">→ הפרק הקודם</a>' if n > 1 else ''}<button type="button" class="btn btn-primary" id="guide-done"{nxt}>{"סיימתי, לפרק הבא ←" if nxt_ready else ("סיימתי, לכל המדריכים ←" if n == total else "סיימתי ✓")}</button></div></div>
+                    <div class="lesson-end"><span>{note}</span><div class="end-btns">{f'<a href="{LG_BONUS[n][0] if n in LG_BONUS else f"lovable-guide-{n - 1}"}.html" class="btn btn-2">→ הפרק הקודם</a>' if n > 1 else ''}<button type="button" class="btn btn-primary" id="guide-done"{nxt}>{"סיימתי, לפרק הבא ←" if nxt_ready else ("סיימתי, לכל המדריכים ←" if n == total else "סיימתי ✓")}</button></div></div>
                 </article>
                 {FOOTER}
             </main>
@@ -1383,6 +1388,43 @@ def build_lg_chapter(n, lead, rows, note, flow="", extra="", top="", head_lead=T
         script=LG_JS % {"total": total, "current": n} + PCOPY_JS + MORE_JS))
     (SITE / f"lovable-guide-{n}.html").write_text(html)
     print(f"lovable-guide-{n}.html done")
+
+
+def build_lg_bonus(before, lead):
+    slug, name, yt = LG_BONUS[before]
+    total = len(LG_CHAPTERS)
+    video = (f'<section class="sec"><div class="lvid"><iframe src="https://www.youtube-nocookie.com/embed/{yt}?rel=0&modestbranding=1" title="{name}" '
+             'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></section>')
+    body = f'''<div class="ds-app">
+        {lg_sidebar(slug)}
+        <div class="ds-overlay" onclick="document.body.classList.remove('side-open')"></div>
+        <div class="ds-main">
+            <header class="ds-top has-head">
+                <button type="button" class="icon-btn ds-burger" aria-label="תפריט" onclick="document.body.classList.toggle('side-open')">{_ico(ICO["menu"])}</button>
+                <span class="ds-vsep"></span>
+                <div class="page-head"><h1>{name}</h1></div>
+                <div class="ds-actions top-menu"><button type="button" class="icon-btn" id="top-menu-btn" aria-label="תפריט האתר" aria-expanded="false" aria-controls="top-menu">{_ico(ICO["lines"])}</button>
+                    <div class="menu-pop" id="top-menu" hidden>{site_menu()}</div></div>
+            </header>
+            <main class="ds-content">
+                <article class="lesson">
+                    {lead_sec(lead, [])[0]}{video}
+                    <div class="lesson-end"><span>בפרק הבא בונים מערכת שלמה</span><div class="end-btns"><a href="lovable-guide-{before - 1}.html" class="btn btn-2">→ הפרק הקודם</a><a href="lovable-guide-{before}.html" class="btn btn-primary">לפרק הבא ←</a></div></div>
+                </article>
+                {FOOTER}
+            </main>
+        </div>
+    </div>'''
+    html = clean(GUIDE_PAGE.format(
+        title="איך חוסכים קרדיטים ב-Lovable – פרק בונוס | Free AI",
+        desc=f"פרק בונוס במדריך Lovable בעברית: {lead}".replace('"', "&quot;"),
+        theme=THEME_HEAD, v=CSS_VERSION, body=body,
+        script=LG_JS % {"total": total, "current": 0} + PCOPY_JS + MORE_JS))
+    (SITE / f"{slug}.html").write_text(html)
+    print(f"{slug}.html done")
+
+
+build_lg_bonus(9, "איך בונים ב-Lovable בלי לשרוף קרדיטים, ומשאירים יותר קרדיטים לבנייה עצמה.")
 
 
 LOVABLE_YT = {}
