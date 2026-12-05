@@ -1395,14 +1395,11 @@ def build_lg_chapter(n, lead, rows, note, flow="", extra="", top="", head_lead=T
     print(f"lovable-guide-{n}.html done")
 
 
-<<<<<<< HEAD
 def build_lg_bonus(before, lead, flow=""):
-=======
-def build_lg_bonus(before, lead, note, top="", flow="", extra=""):
-    """פרק בונוס בלי מספר, לפני פרק before. אותו מבנה כמו build_lg_chapter."""
->>>>>>> b44cf4f489f5ef424aef54ebd36b2acac4c23825
     slug, name, yt = LG_BONUS[before]
     total = len(LG_CHAPTERS)
+    video = (f'<section class="sec"><div class="lvid"><iframe src="https://www.youtube-nocookie.com/embed/{yt}?rel=0&modestbranding=1" title="{name}" '
+             'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></section>')
     body = f'''<div class="ds-app">
         {lg_sidebar(slug)}
         <div class="ds-overlay" onclick="document.body.classList.remove('side-open')"></div>
@@ -1416,13 +1413,8 @@ def build_lg_bonus(before, lead, note, top="", flow="", extra=""):
             </header>
             <main class="ds-content">
                 <article class="lesson">
-<<<<<<< HEAD
                     {lead_sec(lead, [])[0]}{flow}{video}
                     <div class="lesson-end"><span>בפרק הבא בונים מערכת שלמה</span><div class="end-btns"><a href="lovable-guide-{before - 1}.html" class="btn btn-2">→ הפרק הקודם</a><a href="lovable-guide-{before}.html" class="btn btn-primary">לפרק הבא ←</a></div></div>
-=======
-                    {lead_sec(lead, [])[0]}{top}{flow}{extra}
-                    <div class="lesson-end"><span>{note}</span><div class="end-btns"><a href="lovable-guide-{before - 1}.html" class="btn btn-2">→ הפרק הקודם</a><a href="lovable-guide-{before}.html" class="btn btn-primary">לפרק הבא ←</a></div></div>
->>>>>>> b44cf4f489f5ef424aef54ebd36b2acac4c23825
                 </article>
                 {FOOTER}
             </main>
@@ -1437,12 +1429,6 @@ def build_lg_bonus(before, lead, note, top="", flow="", extra=""):
     print(f"{slug}.html done")
 
 
-<<<<<<< HEAD
-
-
-
-=======
->>>>>>> b44cf4f489f5ef424aef54ebd36b2acac4c23825
 LOVABLE_YT = {}
 for _m in json.loads((SITE.parent / "tools/site_build/lovable_course.json").read_text()):
     for _l in _m["lessons"]:
@@ -1740,34 +1726,6 @@ build_lg_chapter(
 
 
 
-_BLV = "lovable/"
-build_lg_bonus(
-    9, "תוסף לדפדפן בשם Push It שולח את הבקשות שלכם ל-Lovable בחמישית מהמחיר.",
-    "בפרק הבא בונים מערכת שלמה מההתחלה",
-    top=lg_sec("מה זה Push It", vc_list([
-        ("מה זה", "תוסף לכרום, כלומר כפתור קטן שמוסיפים לדפדפן. במקום לכתוב בצ'אט של Lovable, כותבים בחלון של התוסף, והשינוי נכנס לאותו פרויקט"),
-        ("למה זה זול יותר", "הבקשות לא מורידות קרדיטים מהחשבון ב-Lovable. משלמים ל-Push It מנוי חודשי, ומקבלים בו הרבה יותר בקשות"),
-        ("מה צריך", "פרויקט ב-Lovable, חשבון GitHub (המחסן שבו נשמר הקוד של האתר, מכירים אותו לעומק בפרק 18) ודפדפן כרום"),
-    ]))
-    + lg_sec("החבילות", vc_list([
-        ("Push, 20 דולר לחודש", "כמו 500 קרדיטים, פי 5 ממה שאותו סכום קונה ב-Lovable"),
-        ("Push x10, 35 דולר לחודש", "כמו 1,750 קרדיטים, פי 10"),
-        ("Push ∞, 100 דולר לחודש", "בלי הגבלה בכלל"),
-        ("מה אנחנו בוחרים", "מתחילים מהחבילה הקטנה. אם היא נגמרת, כנראה שאתם עובדים על כמה פרויקטים במקביל, ואז עוברים לגדולה יותר"),
-    ])),
-    flow=flow([
-        ("מחברים את הפרויקט ל-GitHub", "בפרויקט ב-Lovable פותחים את ההגדרות, ובתפריט בוחרים Developer ואז Git (1). לוחצים על GitHub (2).", _BLV + "bonus-git.jpg"),
-        ("מאשרים את החשבון", "לוחצים Connect ליד חשבון ה-GitHub שלכם (1). אחרי כמה שניות כתוב שהחיבור הצליח.", _BLV + "bonus-connect.jpg"),
-        ("נרשמים ל-Push It", "נכנסים ל-⟦go:push-it.co.il|push-it.co.il⟧ ובוחרים חבילה (1). כותבים מייל וסיסמה (2), מסמנים שקראתם את התנאים ומשלמים (3).", _BLV + "bonus-plans.jpg"),
-        ("מורידים את התוסף ומעתיקים מפתח", "באזור האישי לוחצים \"הורדה ל-Chrome\" (1), ואז \"העתקה\" ליד המפתח (2). המפתח הוא כמו סיסמה, שמחברת את התוסף לחשבון שלכם.", _BLV + "bonus-key.jpg"),
-        ("מוסיפים את התוסף לכרום", "בחנות של כרום לוחצים \"הוספה ל-Chrome\" (1). התוסף מופיע בסרגל של הדפדפן, ליד שורת הכתובת (2).", _BLV + "bonus-store.jpg"),
-        ("מדביקים את המפתח", "חוזרים לפרויקט ב-Lovable ולוחצים על האייקון של Push It בסרגל. מדביקים את המפתח בשדה (1) ולוחצים \"שמירת מפתח\" (2).", _BLV + "bonus-paste.jpg"),
-        ("כותבים את הבקשה ב-Push It", "מעכשיו כותבים בחלון של Push It (1) ולוחצים \"קדימה, לדרך!\" (2), במקום בצ'אט של Lovable. למשל: תחליף את הצבע הכחול של האתר לצהוב, כמו הצ'יפס שבתמונה בדף הבית.", _BLV + "bonus-prompt.jpg"),
-        ("רואים את השינוי", "השינוי נכנס לפרויקט כמו בקשה רגילה, ורואים אותו בתצוגה. כאן הכפתור הכחול הפך לצהוב (1).", _BLV + "bonus-result.jpg"),
-    ]),
-    extra=tip("Push It עובד דרך GitHub, ולכן הפרויקט צריך להישאר מחובר אליו. אם תנתקו את GitHub, התוסף יפסיק לעבוד.")
-    + f'\n                <div class="more-btns"><button type="button" class="btn btn-2 more-btn vid-btn" data-src="lovable-bonus-credits.html" data-yt="{LG_BONUS[9][2]}">{_ico(ICO["play"])}<span>צפו בפרק הבונוס מהקורס</span></button></div>',
-)
 
 build_lg_chapter(
     10, "איך מסבירים ל-Lovable איך האתר צריך להיראות: מראים לו דוגמאות, לוקחים רכיבים מוכנים, ומתקנים טקסט בעצמכם בלי קרדיטים.",
@@ -2169,7 +2127,7 @@ build_lg_chapter(
 )
 
 
-build_lg_bonus(9, "תוסף לדפדפן בשם Pushit מאפשר לבקש שינויים באתר בלי לשלם קרדיטים של Lovable. מחברים את הפרויקט ל-GitHub, נרשמים, מתקינים את התוסף וכותבים לו במקום לצ'אט של Lovable.",
+build_lg_bonus(9, "תוסף לדפדפן בשם Push It מאפשר לבקש שינויים באתר בלי לשלם קרדיטים של Lovable. מחברים את הפרויקט ל-GitHub, נרשמים, מתקינים את התוסף וכותבים לו במקום לצ'אט של Lovable.",
     flow=lg_sec("מה צריך לפני שמתחילים", vc_list([
         ("קרדיט (Credit)", "כמו יחידות בחבילת סלולר: כל בקשה ל-Lovable מורידה כמה יחידות, וכשהן נגמרות צריך לקנות עוד"),
         ("GitHub", "אתר שבו שומרים עותק של כל הקוד של האתר. דרכו התוסף משנה את האתר שלכם"),
@@ -2185,22 +2143,22 @@ build_lg_bonus(9, "תוסף לדפדפן בשם Pushit מאפשר לבקש שי�
       + split("assets/images/guide/" + LG + "bonus-synced.jpg", "הפרויקט מחובר ל-GitHub", [
         ("Connected", "מופיע ירוק: הפרויקט מחובר"),
         ("ההודעה למטה", "Lovable מודיע שהקוד הועתק ל-GitHub")]))
-    + lg_sec("נרשמים ל-Pushit", vc_list([
+    + lg_sec("נרשמים ל-Push It", vc_list([
         ("נכנסים לאתר", "⟦go:push-it.co.il|push-it.co.il⟧"),
-    ]) + split("assets/images/guide/" + LG + "bonus-plans.jpg", "בחירת מסלול ותשלום ב-Pushit", [
+    ]) + split("assets/images/guide/" + LG + "bonus-plans.jpg", "בחירת מסלול ותשלום ב-Push It", [
         ("המסלול", "Push ב-20 דולר בחודש (כמו 500 קרדיטים), Push x10 ב-35 דולר (כמו 1,750) או ללא הגבלה ב-100 דולר. מתחילים בקטן ועוברים לגדול רק אם לא מספיק"),
         ("אימייל וסיסמה", "פותחים חשבון"),
         ("התנאים", "מסמנים שקראתם את תנאי השימוש"),
         ("אמצעי תשלום", "Apple Pay, Google Pay או כרטיס אשראי"),
         ("תשלום", "לוחצים ומשלמים")])
-      + split("assets/images/guide/" + LG + "bonus-key.jpg", "האזור האישי ב-Pushit", [
+      + split("assets/images/guide/" + LG + "bonus-key.jpg", "האזור האישי ב-Push It", [
         ("הורדה ל-Chrome", "אחרי התשלום עוברים לאזור האישי. לוחצים כאן כדי להתקין את התוסף"),
         ("העתקה", "מעתיקים את מפתח הרישיון. זה כמו קוד כניסה שמראה לתוסף ששילמתם")]))
     + lg_sec("מתקינים את התוסף", split("assets/images/guide/" + LG + "bonus-store.jpg", "התוסף בחנות של Chrome", [
-        ("האייקון", "בחנות של Chrome לוחצים \"הוספה ל-Chrome\" ומאשרים. האייקון של Pushit מופיע ליד שורת הכתובת"),
+        ("האייקון", "בחנות של Chrome לוחצים \"הוספה ל-Chrome\" ומאשרים. האייקון של Push It מופיע ליד שורת הכתובת"),
         ("ההודעה", "Chrome מאשר שהתוסף נוסף")])
       + split("assets/images/guide/" + LG + "bonus-license.jpg", "הגדרות התוסף בתוך הפרויקט", [
-        ("פותחים את התוסף", "חוזרים לפרויקט ב-Lovable ולוחצים על האייקון של Pushit"),
+        ("פותחים את התוסף", "חוזרים לפרויקט ב-Lovable ולוחצים על האייקון של Push It"),
         ("מפתח הרישיון", "מדביקים כאן את המפתח שהעתקתם"),
         ("שמירת מפתח", "לוחצים לשמור"),
         ("המאגר", "התוסף מוצא לבד את הפרויקט ב-GitHub. בודקים שזה השם של הפרויקט שלכם")]))
