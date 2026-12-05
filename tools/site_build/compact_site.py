@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "107"
+CSS_VERSION = "108"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -290,11 +290,14 @@ def vc_list(items):
     for k, it in enumerate(items, 1):
         t, sub = it[0], it[1]
         prompt = it[2] if len(it) > 2 else None
+        swap = it[3] if len(it) > 3 else None  # תמונה שמחליפה את התמונה של ה-split כשלוחצים על העין
         eye = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
                '<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>')
         btn = (f'<button type="button" class="vc-eye" aria-label="הצגת הפרומפט" aria-expanded="false">{eye}</button>'
                f'<button type="button" class="btn btn-primary vc-btn pcopy">העתקת הפרומפט</button>'
                f'<template class="vc-p">{_h.escape(prompt)}</template>') if prompt else ""
+        if swap:
+            btn = f'<button type="button" class="vc-eye vc-swap" aria-label="הצגת המסך של {_h.escape(t)}" aria-pressed="false" data-img="{swap}">{eye}</button>'
         pv = f'<div class="vc-pv"><div><p>{_h.escape(prompt)}</p></div></div>' if prompt else ""
         s_ = f'<span class="vc-s">{sub}</span>' if sub else ""
         out.append(f'<li class="vc-i"><span class="vc-n">{k}</span><div class="vc-tx"><b class="vc-t">{t}</b>{s_}{pv}</div>{btn}</li>')
@@ -1030,6 +1033,8 @@ VG_JS = (GUIDE_JS.replace("'freeai-guide-done'", "'freeai-video-done'").replace(
 PCOPY_JS = """<script>
 document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('.pcopy');
+  var w=e.target.closest&&e.target.closest('.vc-swap');
+  if(w){var sp=w.closest('.split'),im=sp&&sp.querySelector('.fshot img');if(!im)return;if(!im.dataset.orig)im.dataset.orig=im.getAttribute('src');var on=w.getAttribute('aria-pressed')!=='true';sp.querySelectorAll('.vc-swap').forEach(function(x){x.setAttribute('aria-pressed','false');x.closest('.vc-i').classList.remove('is-open')});if(on){w.setAttribute('aria-pressed','true');w.closest('.vc-i').classList.add('is-open');im.src=w.dataset.img}else{im.src=im.dataset.orig}return;}
   var y=e.target.closest&&e.target.closest('.vc-eye');
   if(y){var li=y.closest('.vc-i'),o=li.classList.toggle('is-open');y.setAttribute('aria-expanded',o);y.setAttribute('aria-label',o?'הסתרת הפרומפט':'הצגת הפרומפט');return;}
   if(!b)return;var t=b.parentNode.querySelector('template.vc-p');
@@ -1864,10 +1869,10 @@ build_lg_chapter(
     + lg_sec("שלב 4: מגדירים את מסך ההתחברות של גוגל", split("assets/images/guide/" + LG + "ch13-getstarted.jpg", "Get started ב-Google Auth Platform", [
         ("Get started", "לוחצים על הכפתור הכחול")])
       + split("assets/images/guide/" + LG + "ch13-config.jpg", "ארבעת שלבי ההגדרה בגוגל", [
-        ("App Information", "שם האתר, והמייל שלכם"),
-        ("Audience", "בוחרים External, האפשרות השנייה, כדי שכל אחד יוכל להתחבר"),
-        ("Contact Information", "שוב המייל שלכם"),
-        ("Finish", "מסמנים שמסכימים, ולוחצים Create")]))
+        ("App Information", "שם האתר, והמייל שלכם", None, "assets/images/guide/" + LG + "ch13-appinfo.jpg"),
+        ("Audience", "בוחרים External, האפשרות השנייה, כדי שכל אחד יוכל להתחבר", None, "assets/images/guide/" + LG + "ch13-audience.jpg"),
+        ("Contact Information", "שוב המייל שלכם", None, "assets/images/guide/" + LG + "ch13-contact.jpg"),
+        ("Finish", "מסמנים שמסכימים, לוחצים Continue ואז Create", None, "assets/images/guide/" + LG + "ch13-finish.jpg")]))
     + lg_sec("שלב 5: יוצרים מפתח בגוגל", split("assets/images/guide/" + LG + "ch13-client.jpg", "יצירת מפתח OAuth בגוגל", [
         ("Clients", "בתפריט משמאל לוחצים Clients, ואז Create client"),
         ("Application type", "בוחרים Web application"),
