@@ -1395,7 +1395,7 @@ def build_lg_chapter(n, lead, rows, note, flow="", extra="", top="", head_lead=T
     print(f"lovable-guide-{n}.html done")
 
 
-def build_lg_bonus(before, lead):
+def build_lg_bonus(before, lead, flow=""):
     slug, name, yt = LG_BONUS[before]
     total = len(LG_CHAPTERS)
     video = (f'<section class="sec"><div class="lvid"><iframe src="https://www.youtube-nocookie.com/embed/{yt}?rel=0&modestbranding=1" title="{name}" '
@@ -1413,7 +1413,7 @@ def build_lg_bonus(before, lead):
             </header>
             <main class="ds-content">
                 <article class="lesson">
-                    {lead_sec(lead, [])[0]}{video}
+                    {lead_sec(lead, [])[0]}{flow}{video}
                     <div class="lesson-end"><span>בפרק הבא בונים מערכת שלמה</span><div class="end-btns"><a href="lovable-guide-{before - 1}.html" class="btn btn-2">→ הפרק הקודם</a><a href="lovable-guide-{before}.html" class="btn btn-primary">לפרק הבא ←</a></div></div>
                 </article>
                 {FOOTER}
@@ -1429,7 +1429,7 @@ def build_lg_bonus(before, lead):
     print(f"{slug}.html done")
 
 
-build_lg_bonus(9, "איך בונים ב-Lovable בלי לשרוף קרדיטים, ומשאירים יותר קרדיטים לבנייה עצמה.")
+
 
 
 LOVABLE_YT = {}
@@ -2126,6 +2126,51 @@ build_lg_chapter(
     ])),
     extra=lg_video(21, "צפו בשיעור מהקורס"),
 )
+
+
+build_lg_bonus(9, "תוסף לדפדפן בשם Pushit מאפשר לבקש שינויים באתר בלי לשלם קרדיטים של Lovable. מחברים את הפרויקט ל-GitHub, נרשמים, מתקינים את התוסף וכותבים לו במקום לצ'אט של Lovable.",
+    flow=lg_sec("מה צריך לפני שמתחילים", vc_list([
+        ("קרדיט (Credit)", "כמו יחידות בחבילת סלולר: כל בקשה ל-Lovable מורידה כמה יחידות, וכשהן נגמרות צריך לקנות עוד"),
+        ("GitHub", "אתר שבו שומרים עותק של כל הקוד של האתר. דרכו התוסף משנה את האתר שלכם"),
+        ("תוסף לדפדפן", "תוכנה קטנה שנכנסת לכרום ומוסיפה לו כפתור. התוסף פותח חלון קטן ליד האתר שאתם בונים"),
+    ]))
+    + lg_sec("מחברים את הפרויקט ל-GitHub", split("assets/images/guide/" + LG + "bonus-git.jpg", "הגדרות Git בפרויקט ב-Lovable", [
+        ("More", "בתוך הפרויקט לוחצים למעלה על More (עוד)"),
+        ("Developer", "בתפריט שנפתח לוחצים Developer (מפתחים)"),
+        ("Git", "לוחצים Git"),
+        ("GitHub", "בוחרים GitHub")])
+      + split("assets/images/guide/" + LG + "bonus-connect.jpg", "בחירת חשבון GitHub", [
+        ("Connect", "לוחצים Connect (חיבור) ליד החשבון שלכם. אם עוד אין לכם חשבון, Add connection פותח חשבון חדש")])
+      + split("assets/images/guide/" + LG + "bonus-synced.jpg", "הפרויקט מחובר ל-GitHub", [
+        ("Connected", "מופיע ירוק: הפרויקט מחובר"),
+        ("ההודעה למטה", "Lovable מודיע שהקוד הועתק ל-GitHub")]))
+    + lg_sec("נרשמים ל-Pushit", vc_list([
+        ("נכנסים לאתר", "⟦go:push-it.co.il|push-it.co.il⟧"),
+    ]) + split("assets/images/guide/" + LG + "bonus-plans.jpg", "בחירת מסלול ותשלום ב-Pushit", [
+        ("המסלול", "Push ב-20 דולר בחודש (כמו 500 קרדיטים), Push x10 ב-35 דולר (כמו 1,750) או ללא הגבלה ב-100 דולר. מתחילים בקטן ועוברים לגדול רק אם לא מספיק"),
+        ("אימייל וסיסמה", "פותחים חשבון"),
+        ("התנאים", "מסמנים שקראתם את תנאי השימוש"),
+        ("אמצעי תשלום", "Apple Pay, Google Pay או כרטיס אשראי"),
+        ("תשלום", "לוחצים ומשלמים")])
+      + split("assets/images/guide/" + LG + "bonus-key.jpg", "האזור האישי ב-Pushit", [
+        ("הורדה ל-Chrome", "אחרי התשלום עוברים לאזור האישי. לוחצים כאן כדי להתקין את התוסף"),
+        ("העתקה", "מעתיקים את מפתח הרישיון. זה כמו קוד כניסה שמראה לתוסף ששילמתם")]))
+    + lg_sec("מתקינים את התוסף", split("assets/images/guide/" + LG + "bonus-store.jpg", "התוסף בחנות של Chrome", [
+        ("האייקון", "בחנות של Chrome לוחצים \"הוספה ל-Chrome\" ומאשרים. האייקון של Pushit מופיע ליד שורת הכתובת"),
+        ("ההודעה", "Chrome מאשר שהתוסף נוסף")])
+      + split("assets/images/guide/" + LG + "bonus-license.jpg", "הגדרות התוסף בתוך הפרויקט", [
+        ("פותחים את התוסף", "חוזרים לפרויקט ב-Lovable ולוחצים על האייקון של Pushit"),
+        ("מפתח הרישיון", "מדביקים כאן את המפתח שהעתקתם"),
+        ("שמירת מפתח", "לוחצים לשמור"),
+        ("המאגר", "התוסף מוצא לבד את הפרויקט ב-GitHub. בודקים שזה השם של הפרויקט שלכם")]))
+    + lg_sec("מבקשים שינוי", split("assets/images/guide/" + LG + "bonus-prompt.jpg", "כתיבת בקשה בתוסף", [
+        ("מה רוצים לשנות", "כותבים את הבקשה כמו שהייתם כותבים ל-Lovable"),
+        ("קדימה, לדרך!", "שולחים. התוסף עושה את השינוי ושומר אותו ב-GitHub")])
+      + vc_list([("דוגמה", "תחליף את הצבע הכחול של האתר לצבע צהוב כמו הצ'יפס שיש בתמונה בדף הבית")])
+      + split("assets/images/guide/" + LG + "bonus-result.jpg", "האתר אחרי השינוי", [
+        ("הכפתור", "הכפתור הכחול נהיה צהוב"),
+        ("הלוגו", "גם הלוגו והתפריט קיבלו את הצבע החדש. Lovable מושך את השינוי מ-GitHub לבד")]))
+    + tip("שינויים קטנים כותבים לתוסף, ואת הקרדיטים של Lovable שומרים לדברים שרק הוא יודע לעשות, כמו לחבר מסד נתונים."))
 
 
 build_lg_chapter(
