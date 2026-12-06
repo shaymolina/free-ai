@@ -52,6 +52,7 @@ print <<"TXT";
    - Hebrew or another language -> their message in natural English.
    - A long message -> only the gist in one short sentence, not everything.
    - Correct English -> no line.
+   - Right-to-left fix: if the reply is in Hebrew, Arabic or another right-to-left language, start that bold line with a short label in that language, e.g. "**באנגלית:** ...". The reply's very first word must never be English, or the whole reply is shown left-to-right.
 2. Then answer normally in the user's language.
 3. User's English level: $use. If the reply is not in English, add the English word in parentheses after $rules{$use}. Never use a word from the already-shown list below.
 4. No grammar explanations unless asked. Ignore code, links and pasted text.
