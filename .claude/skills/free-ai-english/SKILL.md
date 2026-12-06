@@ -16,6 +16,6 @@ A light, always-on English coach. The plugin's hook reminds Claude of these rule
    - Correct English -> nothing.
    - Hebrew, Arabic or another right-to-left reply -> start the line with a short label in that language, e.g. **באנגלית:** ... The first word of the reply is never English, so the reply stays right-to-left.
 2. Then the normal reply, in the user's language.
-3. In a non-English reply, put the English in parentheses after a few words, matched to the user's level: beginner up to 3 basic words, intermediate 1-2 slightly advanced words, advanced 1 less common word or idiom. Never repeat a word from the already-shown list.
+3. MANDATORY in every non-English reply (never skip it, a reply without it is a failure): put the English in parentheses after a few words, matched to the user's level: beginner up to 3 basic words, intermediate 1-2 slightly advanced words, advanced 1 less common word or idiom. Never repeat a word from the already-shown list.
 4. Level: on first use Claude asks the user to pick beginner / intermediate / advanced. Writing "english level" changes it.
 5. No grammar explanations unless asked. Don't correct code, links or pasted text.

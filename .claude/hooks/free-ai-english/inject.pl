@@ -22,6 +22,8 @@ sub read_level { open my $f, '<', $level_file or return ''; my $l = <$f> // ''; 
 sub save_level { open my $f, '>', $level_file or return; print $f "$_[0]\n"; close $f; unlink $asked_file; }
 
 my $level = read_level();
+# Cloud sessions start on a fresh machine each time, so the saved level is gone: don't ask, start at intermediate.
+my $cloud = ($ENV{CLAUDE_CODE_REMOTE} // '') eq 'true';
 my ($just_set, $ask) = ('', 0);
 my $p = $prompt; $p =~ s/^\s+|\s+$//g; $p =~ s/[.!]+$//;
 
@@ -29,7 +31,7 @@ if ($p =~ /english\s+level\s*[:\-]?\s*($words)?\s*$/i) {
   if (defined $1) { $level = $names{lc $1}; save_level($level); $just_set = $level; } else { $ask = 1; }
 } elsif ((!$level || -e $asked_file) && $p =~ /^(?:level\s*|רמה\s*)?($words)$/i) {
   $level = $names{lc $1}; save_level($level); $just_set = $level;
-} elsif (!$level && !-e $asked_file) {
+} elsif (!$level && !-e $asked_file && !$cloud) {
   $ask = 2;
 }
 if ($ask) { open my $f, '>', $asked_file; close $f if $f; }
@@ -54,8 +56,9 @@ print <<"TXT";
    - Correct English -> no line.
    - Right-to-left fix: if the reply is in Hebrew, Arabic or another right-to-left language, start that bold line with a short label in that language, e.g. "**באנגלית:** ...". The reply's very first word must never be English, or the whole reply is shown left-to-right.
 2. Then answer normally in the user's language.
-3. User's English level: $use. If the reply is not in English, add the English word in parentheses after $rules{$use}. Never use a word from the already-shown list below.
+3. MANDATORY, EVERY REPLY (a reply without this is a failure): User's English level: $use. Unless the whole reply is English, put the English word in parentheses after $rules{$use}, right after the Hebrew word it translates. Never use a word from the already-shown list below. Before sending, check that these parentheses are present.
 4. No grammar explanations unless asked. Ignore code, links and pasted text.
+Checklist before sending: (a) bold English line at the top if required, (b) parentheses with English words present in a non-English reply.
 TXT
 print "Already shown (do not repeat): ", join(', ', @seen), "\n" if @seen;
 print "The user just set their English level to $just_set. Confirm it in one short line, in the user's language. "
