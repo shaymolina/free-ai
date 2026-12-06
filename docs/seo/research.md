@@ -119,7 +119,8 @@
 15. ~~**קלוד קוד אונליין: לעבוד מהדפדפן בלי להתקין.**~~ **פורסם 2026-12-03:** https://free-ai.co.il/article-claude-code-online (בריף: `docs/seo/brief-claude-code-online.md`). קישורים נכנסים: /article-what-is-claude-code, /article-claude-code-vs-base44, עמוד המאמרים.
 16. ~~**מה זה CLAUDE.md.**~~ **פורסם 2026-12-04:** https://free-ai.co.il/article-claude-md ("claude md מה זה", "claude code memory"). קישורים נכנסים: /article-claude-code-tips (טיפ 7), שאלות נפוצות בדף הבית, עמוד המאמרים.
 17. ~~**Hooks בקלוד קוד למי שלא מתכנת.**~~ **פורסם 2026-12-05:** https://free-ai.co.il/article-claude-code-hooks (בריף: `docs/seo/brief-claude-code-hooks.md`; "claude code hooks", 34 ביטויים באנגלית, 0 בעברית). קישורים נכנסים: /article-claude-md, /article-claude-code-examples, עמוד המאמרים.
-18. **הבא בתור (מ-longtail 2026-12-04):** (ב) קלוד קוד נגד קלוד בצ'אט ואפליקציית שולחן עבודה; (ג) זיכרון בקלוד (memory) ומתי לנקות שיחה; (ד) subagents בעברית; (ה) /init ו-CLAUDE.md לפרויקט קיים.
+18. ~~**קלוד קוד נגד קלוד בצ'אט ואפליקציית שולחן עבודה.**~~ **פורסם 2026-12-06:** https://free-ai.co.il/article-claude-code-vs-claude-chat (בריף: `docs/seo/brief-claude-code-vs-claude-chat.md`; longtail נכשל, הפרוקסי חוסם את גוגל). קישורים נכנסים: /article-claude-code-vs-cowork, /article-claude-code-online, עמוד המאמרים.
+19. **הבא בתור (מ-longtail 2026-12-04):** (ג) זיכרון בקלוד (memory) ומתי לנקות שיחה; (ד) subagents בעברית; (ה) /init ו-CLAUDE.md לפרויקט קיים.
 16. ~~**Whisper: תמלול שיחה או הקלטה בחינם ובעברית.**~~ **פורסם 2026-12-02:** https://free-ai.co.il/article-whisper ("whisper", "תמלול שיחה", "תמלול הקלטה לטקסט"). קישורים נכנסים: עמוד המאמרים.
 
 ## עובדות שנבדקו (מקור רשמי)
@@ -155,6 +156,8 @@
 - 2026-12-01, https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork: Cowork בנוי על אותה ארכיטקטורה של קלוד קוד, בלי טרמינל; רק במנויים בתשלום (Pro, Max, Ultra, Team, Enterprise); קבצים מקומיים רק בתיקיות שחוברו; רץ בסביבה מבודדת בשרתי Anthropic; /schedule; אישור לפני מחיקה סופית. https://claude.com/product/cowork: Cowork גומר מכסה מהר יותר מצ'אט; תוספים עובדים בצ'אט, בקלוד קוד וב-Cowork. https://claude.com/resources/articles/cowork-is-now-claude: מ-16 בספטמבר 2026 Cowork והצ'אט מתאחדים (Pro/Max/Ultra, Enterprise 23.10, Team 12.11, Free בהמשך).
 
 - 2026-12-01, https://claude.com/blog/how-anthropic-teams-use-claude-code: עורכי דין ב-Anthropic בנו מערכת "phone tree" שמפנה לעורך הדין הנכון; השיווק מעבד CSV של מאות מודעות ומייצר גרסאות חדשות; אנשי דאטה בונים אפליקציות React בלי לדעת TypeScript. https://support.claude.com/en/articles/14553517-claude-code-common-developer-use-cases: 10 שימושים נפוצים, כולם למפתחים.
+
+- 2026-12-06, https://support.claude.com/en/articles/14554922-claude-code-user-faq: קלוד קוד הוא סוכן שקורא קבצים, עורך ומריץ פקודות; לשונית Code באפליקציה, וגם טרמינל ועורך קוד; צ'אט לשיחות. https://code.claude.com/docs/en/desktop-quickstart: האפליקציה כוללת אותו בלי Node.js או CLI; דורש Pro, Max, Ultra, Team או Enterprise.
 
 ## מקורות המחקר
 - https://www.mako.co.il/nexter-guide/Article-26bc2c1c2fa6c91026.htm

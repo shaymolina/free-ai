@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "112"
+CSS_VERSION = "113"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -2574,6 +2574,15 @@ ILL_HOOKS = """<div class="ill ill-hk" aria-hidden="true">
     <div class="vb-fix hk-do"><span>כלל שמתקיים תמיד</span><b>לא תלוי במצב רוח של המודל ✓</b></div>
 </div>"""
 
+ILL_VSCHAT = """<div class="ill ill-vc" aria-hidden="true">
+    <div class="vc-pair">
+        <div class="vc-box"><small>צ'אט</small><span>עונה לכם</span><em>"איך כותבים מייל?"</em></div>
+        <div class="vc-box vc-hl"><small>Code</small><span>עושה בשבילכם</span><em>"תבנה לי דף"</em></div>
+    </div>
+    <div class="vc-folder"><code>תיקייה במחשב</code><span>קלוד קוד עובד בתוכה ומשנה קבצים</span></div>
+    <div class="vc-pair vc-do"><div class="vb-fix"><span>אותו חשבון</span><b>אותו קלוד ✓</b></div></div>
+</div>"""
+
 _ART_PENDING = []  # המאמרים נכתבים רק אחרי שכולם ידועים, בשביל "עוד מאמרים"
 
 
@@ -2794,7 +2803,7 @@ build_article(
             ])}
             <div class="note-box"><b>מה אנחנו בוחרים:</b> האפליקציה במחשב, כי הכול בלחיצות.</div>
             <p class="more-link">שמעתם גם על קרסר או קודקס? <a href="article-claude-code-vs-codex-cursor.html">קלוד קוד, קודקס או קרסר: מה ההבדל</a>.</p>
-            <p class="more-link">ומה עם Cowork? <a href="article-claude-code-vs-cowork.html">מה ההבדל בין קלוד קוד לקלוד Cowork</a>.</p>
+            <p class="more-link">ומה עם Cowork? <a href="article-claude-code-vs-cowork.html">מה ההבדל בין קלוד קוד לקלוד Cowork</a>. ומה ההבדל מהצ'אט? <a href="article-claude-code-vs-claude-chat.html">קלוד קוד או קלוד בצ'אט</a>.</p>
             <p class="more-link">התחלתם ומשהו לא עובד? <a href="article-claude-code-not-working.html">קלוד קוד לא עובד: הבעיות הנפוצות ואיך פותרים אותן</a>.</p>
 
             <h2>כמה עולה קלוד קוד</h2>
@@ -3303,7 +3312,7 @@ build_article(
                 ("קלוד קוד בחינם?", 'לא. הוא כלול רק במנויים בתשלום, מ-20$ לחודש. <a href="article-claude-code-price.html">כל המחירים</a>.'),
             ])}
             <p class="more-link">מתלבטים גם לגבי כלי שבונה באתר שלו? <a href="article-claude-code-vs-base44.html">קלוד קוד או Base44</a>.</p>
-            <p class="more-link">אפשר גם בדפדפן, בלי התקנה: <a href="article-claude-code-online.html">קלוד קוד אונליין</a>.</p>
+            <p class="more-link">אפשר גם בדפדפן, בלי התקנה: <a href="article-claude-code-online.html">קלוד קוד אונליין</a>. ובאפליקציה: <a href="article-claude-code-vs-claude-chat.html">איפה לשונית Code</a>.</p>
             <p class="more-link">רוצים להבין קודם את הכלי עצמו? <a href="article-what-is-claude-code.html">מה זה קלוד קוד, בהסבר פשוט</a>. ואם כבר בחרתם: <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>, או <a href="guide-1.html">המדריך הכתוב מההתחלה</a>.</p>
             <p class="art-src">מקורות: <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code overview</a>, <a href="https://code.claude.com/docs/en/vs-code" target="_blank" rel="noopener">Claude Code in VS Code</a>, <a href="https://claude.com/pricing" target="_blank" rel="noopener">Claude pricing</a>. נבדק ב-28 בנובמבר 2026.</p>"""
 ,
@@ -4035,6 +4044,64 @@ build_article(
     lead="CLAUDE.md הוא בקשה, ו-hook הוא כלל. מה הם hooks, ארבע דוגמאות שימושיות ואיך מבקשים מקלוד להגדיר אחד.",
     visual=ILL_HOOKS,
     date="5 בדצמבר 2026",
+)
+
+build_article(
+    "article-claude-code-vs-claude-chat.html",
+    "קלוד קוד או קלוד בצ'אט: מה ההבדל ואיפה מתחילים",
+    "מה ההבדל בין קלוד בצ'אט לקלוד קוד, איפה נמצאת לשונית Code באפליקציה למחשב, מה עולה ומה כדאי למי שלא מתכנת.",
+    4,
+    f"""
+            <h2>התשובה הקצרה</h2>
+            <p>בצ'אט שואלים את קלוד שאלות, והוא עונה. בקלוד קוד נותנים לו משימה, והוא עובד בתיקייה במחשב שלכם: קורא קבצים, משנה אותם ומריץ פקודות.</p>
+            <p>זה אותו קלוד בשני תפקידים. בצ'אט הוא יועץ, ובקלוד קוד הוא עובד.</p>
+
+            <h2>ההבדל במבט אחד</h2>
+            {duo([
+                ("צ'אט", "קלוד בצ'אט", "שיחה. שאלות, כתיבה, הסברים ורעיונות. התשובה מגיעה אליכם והעבודה עליכם."),
+                ("Code", "קלוד קוד", "משימה. אתם מתארים מה רוצים, והוא בונה ומתקן בתוך תיקייה במחשב."),
+            ])}
+            {table(["", "צ'אט", "קלוד קוד"], [
+                ["מה עושים", "שואלים ומקבלים תשובה", "נותנים משימה ומקבלים תוצאה"],
+                ["איפה", "דפדפן, אפליקציה למחשב, טלפון", "לשונית Code באפליקציה, טרמינל, תוסף לעורך קוד, דפדפן"],
+                ["קבצים", "שיחה, בלי עבודה בתיקייה במחשב", "קורא ועורך קבצים בתיקייה שבחרתם"],
+                ["מסלול", "יש גם בחינם", "רק במסלול בתשלום"],
+            ])}
+
+            <h2>איפה קלוד קוד נמצא באפליקציה</h2>
+            <p>אם הורדתם את האפליקציה של קלוד למחשב, קלוד קוד כבר בפנים. בתפריט בצד יש לשונית בשם Code.</p>
+            {rows_html([
+                ("פותחים את Code", "לוחצים על הלשונית בראש התפריט הצדדי"),
+                ("בוחרים תיקייה", "התיקייה במחשב שהוא יעבוד בה, למשל תיקייה חדשה לאתר שלכם"),
+                ("כותבים מה רוצים", "בעברית, כמו שמסבירים לאדם. הוא עובד, ואתם מאשרים או מתקנים"),
+            ])}
+            <p>לא צריך להתקין טרמינל או Node.js. זה כתוב במדריך הרשמי של Anthropic.</p>
+            <div class="note-box"><b>אם מופיעה הודעה להשדרג:</b> קלוד קוד דורש מסלול בתשלום (Pro, Max, Ultra, Team או Enterprise). במסלול החינמי הצ'אט עובד, והלשונית Code לא. את המחירים ראו ב<a href="article-claude-code-price.html">כמה עולה קלוד קוד</a>.</div>
+
+            <h2>מה כדאי למי שלא מתכנת</h2>
+            {rows_html([
+                ("רוצים לשאול, לכתוב או להבין משהו", "צ'אט. זה מה שהוא נבנה בשבילו"),
+                ("רוצים שיבנה לכם אתר, כלי או סקריפט", "קלוד קוד. הוא יוצר את הקבצים בעצמו"),
+                ("לא בטוחים", "מתחילים בצ'אט, ועוברים ל-Code כשהתשובה היא &quot;תבנה לי את זה&quot;"),
+            ])}
+            <p>ואם מה שאתם רוצים הוא משימות משרדיות בלי קוד, יש עוד אפשרות: <a href="article-claude-code-vs-cowork.html">קלוד קוד או Cowork</a>.</p>
+
+            <h2>שאלות נפוצות</h2>
+            {faq_html([
+                ("מה ההבדל בין קלוד קוד לקלוד רגיל?", "קלוד רגיל בצ'אט עונה לשאלות. קלוד קוד הוא סוכן: מקבל משימה וקורא קבצים, מריץ פקודות ועורך כמה קבצים עד שהיא גמורה."),
+                ("איפה קלוד קוד באפליקציה של קלוד?", "בלשונית Code בתפריט הצדדי של האפליקציה למחשב."),
+                ("צריך להתקין משהו כדי להשתמש ב-Code?", "לא. האפליקציה כוללת את קלוד קוד, בלי Node.js ובלי טרמינל."),
+                ("אפשר להשתמש בקלוד קוד בחינם?", "לא. הוא דורש מסלול בתשלום. הצ'אט עצמו קיים גם במסלול החינמי."),
+                ("מה עדיף למתחילים?", 'לשאול ולהבין: צ\'אט. לבנות משהו אמיתי: קלוד קוד. הקורס שלנו <a href="course.html">מלמד אותו צעד אחרי צעד</a>.'),
+            ])}
+            <p class="more-link">עוד על הכלי: <a href="article-what-is-claude-code.html">מה זה קלוד קוד</a>. ואם אין לכם מה להתקין: <a href="article-claude-code-online.html">קלוד קוד אונליין</a>.</p>
+            <p class="more-link">רוצים ללמוד צעד אחרי צעד? <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>, או <a href="guide-2.html">מתי משתמשים בקלוד ומתי בקלוד קוד</a>.</p>
+            <p class="art-src">מקורות: <a href="https://support.claude.com/en/articles/14554922-claude-code-user-faq" target="_blank" rel="noopener">Claude Code user FAQ</a>, <a href="https://code.claude.com/docs/en/desktop-quickstart" target="_blank" rel="noopener">Desktop quickstart</a>. נבדק ב-6 בדצמבר 2026.</p>"""
+,
+    seo_title="קלוד קוד או קלוד בצ'אט: ההבדל ולשונית Code",
+    lead="בצ'אט קלוד עונה על שאלות. בקלוד קוד הוא עובד בתיקייה במחשב ובונה בשבילכם. מה ההבדל, איפה הלשונית Code ומה כדאי להתחיל.",
+    visual=ILL_VSCHAT,
+    date="6 בדצמבר 2026",
 )
 
 build_article(
