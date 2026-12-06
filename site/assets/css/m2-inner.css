@@ -366,4 +366,6 @@ code, kbd, samp, pre { font-family: 'Kobi', ui-monospace, Menlo, Consolas, monos
 .ac .pf[class*="pf-"], .hc-card .pf[class*="pf-"] { width: auto; display: flex; gap: 8px; padding: 0 6px; direction: ltr; }
 .ac.is-soon .pf, .hc-card.is-soon .pf { filter: grayscale(1); opacity: .85; }
 @media (max-width: 39.99rem) { .ac .pf, .hc-card .pf { bottom: 12px; left: 12px; width: 26px; height: 26px; border-radius: 7px; } .pf img { width: 15px; height: 15px; } }
+.ac .ac-tag { position: absolute; top: 16px; left: 16px; z-index: 3; padding: 3px 8px; border-radius: 6px; background: #fff; color: #000; font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; direction: ltr; pointer-events: none; }
+@media (max-width: 39.99rem) { .ac .ac-tag { top: 12px; left: 12px; padding: 2px 6px; font-size: 10px; } }
 @media (max-width: 39.99rem) { .ac:has(.pf) .ac-b { padding-left: 46px; } .ac:has(.pf-2) .ac-b { padding-left: 70px; } .ac:has(.pf-3) .ac-b { padding-left: 94px; } .ac .pf[class*="pf-"] { gap: 6px; padding: 0 5px; } }
