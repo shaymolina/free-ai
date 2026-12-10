@@ -201,6 +201,7 @@ ART = {
     "article-claude-code-hooks": dict(bg="linear-gradient(160deg,#5E3A2E,#2E2418)", pattern="field", stroke="#FFE7D6", op=(.15, .6, .2), n=36, width=.9),
     "article-claude-code-vs-claude-chat": dict(bg="linear-gradient(160deg,#3F5FA8,#2B1810)", pattern="fan", stroke="#FFE7D6", op=(.12, .6, .2)),
     "article-claude-code-clear-compact": dict(bg="linear-gradient(160deg,#1E6F7A,#2B1810)", pattern="sweep", stroke="#FFE7D6", op=(.12, .6, .2)),
+    "article-claude-code-subagents": dict(bg="linear-gradient(160deg,#8A4FA0,#2B1810)", pattern="fan", stroke="#FFE7D6", op=(.12, .6, .2)),
     "article-claude-md": dict(bg="linear-gradient(160deg,#2E5E4E,#3A2418)", pattern="field", stroke="#FFE7D6", op=(.15, .6, .2), n=36, width=.9),
     "skill-security": dict(bg="linear-gradient(160deg,#103B2C,#071E16)", pattern="s", op=(.1, .75, .2)),
     "skill-site-speed": dict(bg="linear-gradient(150deg,#FF2D55,#E83EC2 55%,#7C6CF2)", pattern="hourglass", op=(.6, .25, .6)),

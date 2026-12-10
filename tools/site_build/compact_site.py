@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "114"
+CSS_VERSION = "115"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -2592,6 +2592,16 @@ ILL_CLEAR = """<div class="ill ill-cc" aria-hidden="true">
     <div class="vb-fix cc-do"><span>CLAUDE.md נשאר בשני המקרים</span><b>הפתק לא נמחק ✓</b></div>
 </div>"""
 
+ILL_SUB = """<div class="ill ill-sa" aria-hidden="true">
+    <div class="sa-main"><small>השיחה שלכם</small><span>"תבדוק את כל האתר"</span></div>
+    <div class="sa-row">
+        <div class="sa-box"><code>Explore</code><em>קורא קבצים</em></div>
+        <div class="sa-box sa-hl"><b class="sa-he">הסוכן שלכם</b><em>חלון נפרד</em></div>
+        <div class="sa-box"><code>Plan</code><em>מתכנן</em></div>
+    </div>
+    <div class="vb-fix sa-do"><span>חוזר אליכם רק</span><b>סיכום קצר ✓</b></div>
+</div>"""
+
 _ART_PENDING = []  # המאמרים נכתבים רק אחרי שכולם ידועים, בשביל "עוד מאמרים"
 
 
@@ -4046,7 +4056,7 @@ build_article(
                 ("אני לא מתכנת. זה בשבילי?", "כן, בגלל שאתם לא צריכים לכתוב אותו. מבקשים מקלוד בעברית, והוא כותב את ההגדרה. את ההתראה הראשונה כדאי לנסות."),
                 ("איך רואים אילו hooks מוגדרים?", "כותבים /hooks בקלוד קוד."),
             ])}
-            <p class="more-link">עוד על הכללים של קלוד: <a href="article-claude-md.html">מה זה CLAUDE.md</a>. ועוד דברים שחוסכים זמן: <a href="article-claude-code-tips.html">קלוד קוד טיפים למתחילים</a>.</p>
+            <p class="more-link">עוד על הכללים של קלוד: <a href="article-claude-md.html">מה זה CLAUDE.md</a>. ועוזרים שעובדים בחלון משלהם: <a href="article-claude-code-subagents.html">subagents</a>. ועוד דברים שחוסכים זמן: <a href="article-claude-code-tips.html">קלוד קוד טיפים למתחילים</a>.</p>
             <p class="more-link">רוצים ללמוד צעד אחרי צעד? <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>, או <a href="guide-18.html">איך כותבים בקשה טובה</a>.</p>
             <p class="art-src">מקור: <a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener">Automate actions with hooks</a>. נבדק ב-5 בדצמבר 2026.</p>"""
 ,
@@ -4163,7 +4173,7 @@ build_article(
                 ("איך מנקים את הזיכרון של קלוד קוד?", "את השיחה מנקים עם clear. את מה שנשמר בין שיחות עורכים ב-<code dir=ltr>/memory</code>."),
                 ("מתי שיחה נחשבת ארוכה מדי?", 'כשעוברים למשימה אחרת, או כשהוא חוזר על טעויות ישנות. <code dir=ltr>/context</code> מראה כמה מלא. עוד: <a href="article-claude-code-tips.html">קלוד קוד טיפים למתחילים</a>.'),
             ])}
-            <p class="more-link">עוד על מה שקלוד קוד זוכר: <a href="article-claude-md.html">מה זה CLAUDE.md</a>. ואיך כותבים בקשה טובה: <a href="guide-18.html">פרק במדריך</a>.</p>
+            <p class="more-link">רוצים להוציא משימה צדדית מהשיחה? <a href="article-claude-code-subagents.html">subagents, סוכני משנה</a>. עוד על מה שקלוד קוד זוכר: <a href="article-claude-md.html">מה זה CLAUDE.md</a>. ואיך כותבים בקשה טובה: <a href="guide-18.html">פרק במדריך</a>.</p>
             <p class="more-link">רוצים ללמוד צעד אחרי צעד? <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>.</p>
             <p class="art-src">מקורות: <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">Commands</a>, <a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Best practices</a>, <a href="https://code.claude.com/docs/en/context-window" target="_blank" rel="noopener">Context window</a>. נבדק ב-9 בדצמבר 2026.</p>"""
 ,
@@ -4171,6 +4181,66 @@ build_article(
     lead="clear פותח שיחה חדשה, compact מכווץ את הנוכחית לתקציר. מתי משתמשים בכל אחד, מה נשאר אחרי ניקוי ואיך רואים כמה מלא.",
     visual=ILL_CLEAR,
     date="9 בדצמבר 2026",
+)
+
+build_article(
+    "article-claude-code-subagents.html",
+    "Subagents בקלוד קוד: מה זה סוכני משנה ואיך יוצרים אחד",
+    "מה זה subagents (סוכני משנה) בקלוד קוד, אילו קיימים מראש, איך יוצרים סוכן משלכם ומתי זה שווה את זה.",
+    5,
+    f"""
+            <h2>התשובה הקצרה</h2>
+            <p>Subagent (סוכן משנה) הוא עוזר שקלוד קוד שולח לעשות משימה צדדית, בחלון שיחה משלו. כשהוא מסיים, רק סיכום קצר חוזר אליכם.</p>
+            <p>דמיינו מנהל במשרד. במקום לחפש בעצמו בכל הארכיון, הוא שולח עובד, והעובד חוזר עם פתק אחד. הארכיון כולו נשאר אצל העובד, ושולחן המנהל נשאר נקי.</p>
+
+            <h2>איך זה עובד</h2>
+            {rows_html([
+                ("חלון משלו", "לכל סוכן משנה יש שיחה נפרדת, עם הנחיות, כלים והרשאות משלו. מה שהוא קורא ומחפש לא ממלא את השיחה שלכם"),
+                ("קלוד מחליט מתי", "הוא קורא את התיאור (description) של כל סוכן, ושולח אליו משימה שמתאימה. אפשר גם לבקש בשם: &quot;תשתמש בסוכן code-reviewer&quot;"),
+                ("חוזר רק סיכום", "זה כל העניין. שיחה ארוכה מתמלאת מהר (<a href='article-claude-code-clear-compact.html'>מתי מנקים שיחה</a>), וסוכן משנה לוקח את הרעש החוצה"),
+                ("המכסה משותפת", "הבקשות של סוכן משנה נספרות באותה מכסה של המנוי. הוא לא חינם, הוא רק מסודר יותר (<a href='article-claude-code-price.html'>כמה עולה קלוד קוד</a>)"),
+            ])}
+
+            <h2>מי כבר קיים</h2>
+            <p>קלוד קוד מגיע עם כמה סוכני משנה מובנים, ומשתמש בהם לבד כשצריך.</p>
+            {table(["שם", "מה הוא עושה", "עורך קבצים?"], [
+                ["<bdi dir=ltr>Explore</bdi>", "מחפש וקורא בקוד, מהר", "לא"],
+                ["<bdi dir=ltr>Plan</bdi>", "מתכנן לפני שבונים (<bdi dir=ltr>plan mode</bdi>)", "לא"],
+                ["<bdi dir=ltr>general-purpose</bdi>", "משימות מורכבות שדורשות גם חיפוש וגם פעולה", "כן"],
+            ])}
+            <p>לכן ברוב המקרים לא צריך ליצור כלום. מבקשים &quot;תבדוק איפה מוגדר הכפתור&quot;, והוא כבר שולח את Explore.</p>
+
+            <h2>איך יוצרים סוכן משלכם</h2>
+            {rows_html([
+                ("הדרך הקלה: מבקשים", "כותבים לקלוד קוד: &quot;תיצור סוכן משנה שבודק את האתר שלי לפני שאני מעלה אותו&quot;. הוא כותב את הקובץ בשבילכם"),
+                ("מה זה קובץ כזה", "קובץ טקסט (<bdi dir=ltr>Markdown</bdi>) עם כמה שורות בראש: <code dir=ltr>name</code> (שם), <code dir=ltr>description</code> (מתי להשתמש בו), ואופציונלי <code dir=ltr>tools</code> (אילו כלים מותר לו) ו-<code dir=ltr>model</code>. מתחתיהן כותבים לו מי הוא ומה לעשות"),
+                ("איפה הוא יושב", "בתיקייה <code dir=ltr>.claude/agents/</code> בפרויקט, כך שהוא שייך רק לפרויקט הזה. או ב-<code dir=ltr>~/.claude/agents/</code>, ואז הוא זמין בכל הפרויקטים שלכם"),
+            ])}
+            <div class="note-box"><b>טיפ:</b> מתאר טוב אומר מתי להפעיל. &quot;בודק קוד אחרי כל שינוי&quot; עובד יותר טוב מ&quot;סוכן בדיקות&quot;. ואם הסוכן רק קורא, אל תתנו לו כלי עריכה.</div>
+
+            <h2>מתי זה שווה</h2>
+            {duo([
+                ("כן", "משימה צדדית", "חיפוש בהרבה קבצים, בדיקת האתר, קריאת לוגים. אתם צריכים רק את המסקנה."),
+                ("לא", "עבודה הלוך-חזור", "אם אתם מתקנים ומשנים תוך כדי, עדיף להישאר בשיחה הראשית ולא לשלוח החוצה."),
+            ])}
+            <p>ויש גם <bdi dir=ltr>agent teams</bdi>: כמה שיחות שלמות שעובדות יחד ומדברות זו עם זו. זה ניסיוני, כבוי כברירת מחדל, ועולה יותר. לרוב מי שלא מתכנת לא צריך אותו.</p>
+
+            <h2>שאלות נפוצות</h2>
+            {faq_html([
+                ("מה זה subagents בקלוד קוד?", "עוזרים שקלוד קוד שולח למשימות צדדיות. לכל אחד חלון שיחה, כלים והרשאות משלו, ורק סיכום חוזר לשיחה שלכם."),
+                ("איך יוצרים subagent?", "מבקשים מקלוד קוד שייצור אחד, או כותבים קובץ בתיקייה <code dir=ltr>.claude/agents/</code>. חובה שם ותיאור, והשאר אופציונלי."),
+                ("מה ההבדל בין subagent לסקיל?", "סקיל הוא הוראות שקלוד קוד טוען לשיחה שלכם. סוכן משנה עובד בחלון נפרד ומחזיר סיכום. על סקילים: <a href='article-claude-skills.html'>סקילים בקלוד</a>."),
+                ("האם subagents עולים כסף?", "הם נספרים באותה מכסה של המנוי, ולכן יש ממה לחסוך אם מגדירים להם דגם קל יותר. אין חיוב נפרד עליהם."),
+                ("צריך לדעת לתכנת כדי ליצור סוכן?", "לא. הקובץ הוא טקסט רגיל בעברית או באנגלית, וקלוד קוד יכול לכתוב אותו בשבילכם."),
+            ])}
+            <p class="more-link">עוד על דרכים להתאים את קלוד קוד: <a href='article-claude-md.html'>מה זה CLAUDE.md</a> ו<a href='article-claude-code-hooks.html'>hooks</a>.</p>
+            <p class="more-link">רוצים ללמוד צעד אחרי צעד? <a href='course.html'>קורס קלוד קוד בחינם ובעברית</a>.</p>
+            <p class="art-src">מקורות: <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Subagents</a>, <a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener">Agent teams</a>. נבדק ב-10 בדצמבר 2026.</p>"""
+,
+    seo_title="Subagents בקלוד קוד: מה זה ואיך יוצרים",
+    lead="סוכן משנה הוא עוזר שקלוד קוד שולח למשימה צדדית, בחלון משלו. רק סיכום חוזר. מי קיים, איך יוצרים אחד ומתי זה שווה.",
+    visual=ILL_SUB,
+    date="10 בדצמבר 2026",
 )
 
 build_article(

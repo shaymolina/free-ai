@@ -121,7 +121,8 @@
 17. ~~**Hooks בקלוד קוד למי שלא מתכנת.**~~ **פורסם 2026-12-05:** https://free-ai.co.il/article-claude-code-hooks (בריף: `docs/seo/brief-claude-code-hooks.md`; "claude code hooks", 34 ביטויים באנגלית, 0 בעברית). קישורים נכנסים: /article-claude-md, /article-claude-code-examples, עמוד המאמרים.
 18. ~~**קלוד קוד נגד קלוד בצ'אט ואפליקציית שולחן עבודה.**~~ **פורסם 2026-12-06:** https://free-ai.co.il/article-claude-code-vs-claude-chat (בריף: `docs/seo/brief-claude-code-vs-claude-chat.md`; longtail נכשל, הפרוקסי חוסם את גוגל). קישורים נכנסים: /article-claude-code-vs-cowork, /article-claude-code-online, עמוד המאמרים.
 19. ~~**clear או compact: מתי מנקים שיחה בקלוד קוד.**~~ **פורסם 2026-12-09:** https://free-ai.co.il/article-claude-code-clear-compact (בריף: `docs/seo/brief-claude-code-clear-compact.md`; "claude code clear vs compact", 0 ביטויים בעברית). קישורים נכנסים: /article-claude-code-tips (טיפ 4), /article-claude-md, עמוד המאמרים.
-20. **הבא בתור:** (ד) subagents בעברית; (ה) /init ו-CLAUDE.md לפרויקט קיים; (ו) חלון ההקשר (context window) ומה אומר 1M.
+20. ~~**Subagents בקלוד קוד: מה זה ואיך יוצרים.**~~ **פורסם 2026-12-10:** https://free-ai.co.il/article-claude-code-subagents (בריף: `docs/seo/brief-claude-code-subagents.md`; "claude code subagents", ביטוי אחד בעברית). קישורים נכנסים: /article-claude-code-clear-compact, /article-claude-code-hooks, עמוד המאמרים.
+21. **הבא בתור:** (ה) /init ו-CLAUDE.md לפרויקט קיים; (ו) חלון ההקשר (context window) ומה אומר 1M; (ז) agent teams בעברית.
 16. ~~**Whisper: תמלול שיחה או הקלטה בחינם ובעברית.**~~ **פורסם 2026-12-02:** https://free-ai.co.il/article-whisper ("whisper", "תמלול שיחה", "תמלול הקלטה לטקסט"). קישורים נכנסים: עמוד המאמרים.
 
 ## עובדות שנבדקו (מקור רשמי)
@@ -177,3 +178,5 @@
 - 2026-12-05, https://code.claude.com/docs/en/hooks-guide: hooks הם פקודות שקלוד קוד מריץ בנקודות קבועות במחזור החיים, שליטה דטרמיניסטית; מוגדרים ב-settings.json (‎~/.claude או .claude בפרויקט); /hooks מציג מה מוגדר; Notification, PostToolUse, PreToolUse (exit 2 חוסם), SessionStart עם compact.
 
 - 2026-12-09, https://code.claude.com/docs/en/commands, /best-practices, /context-window: /clear שיחה חדשה ריקה (חזרה עם /resume), /compact מסכם ואפשר להוסיף מיקוד, /context מראה מה ממלא; דחיסה אוטומטית לפני שהחלון מתמלא; CLAUDE.md בשורש נטען מחדש מהדיסק אחרי דחיסה.
+
+- 2026-12-10, https://code.claude.com/docs/en/sub-agents ו-/agent-teams: סוכן משנה רץ בחלון הקשר משלו עם הנחיה, כלים והרשאות משלו, וחוזר סיכום; נספר באותה מכסה; מובנים Explore, Plan, general-purpose; יוצרים בקובץ ב-.claude/agents/ או ~/.claude/agents/ (חובה name ו-description); קלוד בוחר לפי ה-description; agent teams ניסיוני, כבוי כברירת מחדל ויקר יותר.
