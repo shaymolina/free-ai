@@ -122,7 +122,8 @@
 18. ~~**קלוד קוד נגד קלוד בצ'אט ואפליקציית שולחן עבודה.**~~ **פורסם 2026-12-06:** https://free-ai.co.il/article-claude-code-vs-claude-chat (בריף: `docs/seo/brief-claude-code-vs-claude-chat.md`; longtail נכשל, הפרוקסי חוסם את גוגל). קישורים נכנסים: /article-claude-code-vs-cowork, /article-claude-code-online, עמוד המאמרים.
 19. ~~**clear או compact: מתי מנקים שיחה בקלוד קוד.**~~ **פורסם 2026-12-09:** https://free-ai.co.il/article-claude-code-clear-compact (בריף: `docs/seo/brief-claude-code-clear-compact.md`; "claude code clear vs compact", 0 ביטויים בעברית). קישורים נכנסים: /article-claude-code-tips (טיפ 4), /article-claude-md, עמוד המאמרים.
 20. ~~**Subagents בקלוד קוד: מה זה ואיך יוצרים.**~~ **פורסם 2026-12-10:** https://free-ai.co.il/article-claude-code-subagents (בריף: `docs/seo/brief-claude-code-subagents.md`; "claude code subagents", ביטוי אחד בעברית). קישורים נכנסים: /article-claude-code-clear-compact, /article-claude-code-hooks, עמוד המאמרים.
-21. **הבא בתור:** (ה) /init ו-CLAUDE.md לפרויקט קיים; (ו) חלון ההקשר (context window) ומה אומר 1M; (ז) agent teams בעברית.
+21. ~~**/init בקלוד קוד: יצירת CLAUDE.md לפרויקט קיים.**~~ **פורסם 2026-12-11:** https://free-ai.co.il/article-claude-code-init (בריף: `docs/seo/brief-claude-code-init.md`; "claude code init", 0 ביטויים בעברית). קישורים נכנסים: /article-claude-md, /article-claude-code-subagents, עמוד המאמרים.
+22. **הבא בתור:** (ו) חלון ההקשר (context window) ומה אומר 1M; (ז) agent teams בעברית.
 16. ~~**Whisper: תמלול שיחה או הקלטה בחינם ובעברית.**~~ **פורסם 2026-12-02:** https://free-ai.co.il/article-whisper ("whisper", "תמלול שיחה", "תמלול הקלטה לטקסט"). קישורים נכנסים: עמוד המאמרים.
 
 ## עובדות שנבדקו (מקור רשמי)
@@ -182,3 +183,5 @@
 - 2026-12-10, https://code.claude.com/docs/en/sub-agents ו-/agent-teams: סוכן משנה רץ בחלון הקשר משלו עם הנחיה, כלים והרשאות משלו, וחוזר סיכום; נספר באותה מכסה; מובנים Explore, Plan, general-purpose; יוצרים בקובץ ב-.claude/agents/ או ~/.claude/agents/ (חובה name ו-description); קלוד בוחר לפי ה-description; agent teams ניסיוני, כבוי כברירת מחדל ויקר יותר.
 
 - 2026-12-11, מקרה אמיתי של בעל האתר (Windows, אפליקציית Claude מ-Microsoft Store): עברית ראשונה ברשימת השפות גורמת ל---lang=he והחלון מימין לשמאל; תיקון בקיצור דרך ל-claude-desktop.exe עם --lang=en-US --force-ui-direction=ltr; force-ui-direction לבד לא מספיק.
+
+- 2026-12-11, https://code.claude.com/docs/en/memory ו-/commands: /init קורא את הפרויקט ויוצר CLAUDE.md (בנייה, בדיקות, כללים); אם כבר קיים מציע שיפורים ולא דורס; CLAUDE_CODE_NEW_INIT=1 למצב אינטראקטיבי (שואל מה להקים, סורק עם subagent, מציג הצעה); קורא כללי Cursor ו-Copilot; הקובץ ב-./CLAUDE.md או ./.claude/CLAUDE.md.

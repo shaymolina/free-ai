@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "117"
+CSS_VERSION = "118"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -2602,6 +2602,17 @@ ILL_SUB = """<div class="ill ill-sa" aria-hidden="true">
     <div class="vb-fix sa-do"><span>חוזר אליכם רק</span><b>סיכום קצר ✓</b></div>
 </div>"""
 
+ILL_INIT = """<div class="ill ill-in" aria-hidden="true">
+    <div class="in-cmd"><code>/init</code><span>קלוד קוד קורא את הפרויקט</span></div>
+    <div class="in-file">
+        <small>CLAUDE.md</small>
+        <div class="in-line"><b>בנייה</b><em>איך מריצים את האתר</em></div>
+        <div class="in-line"><b>בדיקות</b><em>איך בודקים שהכל עובד</em></div>
+        <div class="in-line"><b>כללים</b><em>איך כותבים אצלכם</em></div>
+    </div>
+    <div class="vb-fix in-do"><span>עכשיו נשאר לתקן ידנית</span><b>טיוטה, לא סופי ✓</b></div>
+</div>"""
+
 ILL_RTL = """<div class="ill ill-rt" aria-hidden="true">
     <div class="rt-pair">
         <div class="rt-win rt-bad"><small>לפני</small><div class="rt-app"><div class="rt-main"><i></i><i></i><i></i></div><div class="rt-side"><i></i><i></i><i></i></div></div></div>
@@ -3999,6 +4010,7 @@ build_article(
                 ("אני לא מתכנת. זה בכל זאת רלוונטי?", 'כן, זה בדיוק בשבילכם. כותבים בו בעברית מה אתם רוצים, והוא זוכר. בקורס <a href="course.html">אנחנו עושים את זה</a> בפרק על עריכת סרטונים.'),
             ])}
             <p class="more-link">עוד דברים שחוסכים זמן: <a href="article-claude-code-tips.html">קלוד קוד טיפים למתחילים</a>. ומה זה קלוד קוד? <a href="article-what-is-claude-code.html">הסבר פשוט</a>.</p>
+            <p class="more-link">יש כבר פרויקט ואין לכם עדיין את הקובץ? <a href="article-claude-code-init.html">/init יוצר אותו בשבילכם</a>.</p>
             <p class="more-link">רוצים ללמוד צעד אחרי צעד? <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>, או <a href="guide-18.html">איך כותבים בקשה טובה</a>.</p>
             <p class="art-src">מקור: <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">How Claude remembers your project</a>. נבדק ב-4 בדצמבר 2026.</p>"""
 ,
@@ -4243,6 +4255,7 @@ build_article(
                 ("צריך לדעת לתכנת כדי ליצור סוכן?", "לא. הקובץ הוא טקסט רגיל בעברית או באנגלית, וקלוד קוד יכול לכתוב אותו בשבילכם."),
             ])}
             <p class="more-link">עוד על דרכים להתאים את קלוד קוד: <a href='article-claude-md.html'>מה זה CLAUDE.md</a> ו<a href='article-claude-code-hooks.html'>hooks</a>.</p>
+            <p class="more-link">עם סוכן משנה אפשר לסרוק פרויקט גדול. כך <a href='article-claude-code-init.html'>/init</a> עובד במצב המפורט.</p>
             <p class="more-link">רוצים ללמוד צעד אחרי צעד? <a href='course.html'>קורס קלוד קוד בחינם ובעברית</a>.</p>
             <p class="art-src">מקורות: <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Subagents</a>, <a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener">Agent teams</a>. נבדק ב-10 בדצמבר 2026.</p>"""
 ,
@@ -4250,6 +4263,62 @@ build_article(
     lead="סוכן משנה הוא עוזר שקלוד קוד שולח למשימה צדדית, בחלון משלו. רק סיכום חוזר. מי קיים, איך יוצרים אחד ומתי זה שווה.",
     visual=ILL_SUB,
     date="10 בדצמבר 2026",
+)
+
+build_article(
+    "article-claude-code-init.html",
+    "הפקודה init בקלוד קוד: איך יוצרים CLAUDE.md לפרויקט קיים",
+    "מה עושה הפקודה init בקלוד קוד, מה קורה כשכבר יש CLAUDE.md, מה המצב האינטראקטיבי ומה לתקן בקובץ שהיא כותבת.",
+    5,
+    f"""
+            <h2>התשובה הקצרה</h2>
+            <p><code dir=ltr>/init</code> היא פקודה בקלוד קוד שקוראת את הפרויקט שלכם וכותבת לו קובץ <a href='article-claude-md.html'>CLAUDE.md</a>: איך בונים, איך בודקים ואילו כללים נהוגים. מריצים פעם אחת בתחילת העבודה על פרויקט.</p>
+            <p>דמיינו עובד חדש שמגיע למשרד. במקום להסביר לו הכל בעל פה, הוא עובר על התיקיות ורושם לעצמו דף הוראות. אתם רק קוראים את הדף ומתקנים מה שטעה.</p>
+
+            <h2>מה הוא עושה</h2>
+            {rows_html([
+                ("קורא את הפרויקט", "לפי התיעוד של Anthropic, קלוד קוד מנתח את הקוד ויוצר קובץ עם פקודות בנייה, הוראות בדיקה וכללי עבודה של הפרויקט"),
+                ("קורא כללים של כלים אחרים", "אם יש בפרויקט כללים שנכתבו ל-Cursor או ל-Copilot, הוא לוקח מהם את מה שרלוונטי"),
+                ("איפה הקובץ יושב", "בתיקיית הפרויקט, ב-<code dir=ltr>./CLAUDE.md</code> או ב-<code dir=ltr>./.claude/CLAUDE.md</code>. ואפשר לפתוח ולערוך אותו עם <code dir=ltr>/memory</code>"),
+            ])}
+
+            <h2>אם כבר יש CLAUDE.md</h2>
+            <p>לא נורא. לפי התיעוד, כשהקובץ כבר קיים, <code dir=ltr>/init</code> מציע שיפורים ולא מוחק את מה שכתבתם.</p>
+            <div class="note-box"><b>ובכל זאת:</b> אם הקובץ שלכם חשוב לכם, שמרו עותק לפני. זה לוקח שנייה.</div>
+
+            <h2>המצב האינטראקטיבי</h2>
+            <p>יש גרסה מפורטת יותר. מגדירים משתנה בשם <code dir=ltr>CLAUDE_CODE_NEW_INIT=1</code> לפני שמריצים, ואז <code dir=ltr>/init</code> עובד בשלבים.</p>
+            {table(["", "רגיל", "עם <bdi dir=ltr>CLAUDE_CODE_NEW_INIT=1</bdi>"], [
+                ["מה קורה", "כותב קובץ", "שואל קודם מה להקים"],
+                ["מה אפשר להקים", "CLAUDE.md", "CLAUDE.md, סקילים ו-hooks"],
+                ["בדיקה לפני כתיבה", "אין", "מציג הצעה ואתם מאשרים"],
+            ])}
+            <p>במצב הזה הוא גם שולח <a href='article-claude-code-subagents.html'>סוכן משנה</a> לסרוק את הקוד, ושואל שאלות על מה שלא הבין. אפשר להשאיר את המשתנה מוגדר, הוא משנה רק את הדרך שבה <code dir=ltr>/init</code> רץ.</p>
+
+            <h2>מה עושים אחרי</h2>
+            {rows_html([
+                ("קוראים את הקובץ", "הוא טיוטה. מוצאים דבר אחד שהוא טעה בו ודבר אחד שחסר, ומתקנים"),
+                ("מקצרים", "הקובץ נטען בתחילת כל שיחה, וכל שורה לוקחת מקום. משאירים רק מה שקלוד קוד היה טועה בלי זה"),
+                ("מוחקים מובן מאליו", "שורה כמו &quot;כתוב קוד נקי&quot; לא עוזרת לאף אחד. שורה כמו &quot;מריצים בדיקות עם הפקודה הזאת&quot; כן"),
+                ("מוסיפים עם הזמן", "כל פעם שקלוד קוד טועה באותו דבר פעמיים, מוסיפים לקובץ שורה. על הכללים עצמם: <a href='article-claude-md.html'>מה זה CLAUDE.md</a>"),
+            ])}
+
+            <h2>שאלות נפוצות</h2>
+            {faq_html([
+                ("מה עושה /init בקלוד קוד?", "קורא את הפרויקט ויוצר קובץ CLAUDE.md עם פקודות בנייה, הוראות בדיקה וכללי עבודה."),
+                ("מה קורה אם כבר יש CLAUDE.md?", "לפי התיעוד של Anthropic, /init מציע שיפורים ולא דורס את הקובץ הקיים."),
+                ("צריך להריץ /init בכל שיחה?", "לא. פעם אחת לפרויקט. הקובץ נשאר ונטען לבד בכל שיחה. אחרי ניקוי שיחה הוא נטען שוב (<a href='article-claude-code-clear-compact.html'>clear או compact</a>)."),
+                ("מה זה CLAUDE_CODE_NEW_INIT?", "משתנה שמפעיל מצב אינטראקטיבי: קלוד קוד שואל מה להקים, סורק את הקוד ומציג הצעה לפני שהוא כותב."),
+                ("צריך לדעת לתכנת כדי להשתמש ב-/init?", "לא. מקלידים את הפקודה וקוראים מה יצא. הקובץ כתוב בטקסט רגיל, ואפשר לבקש מקלוד קוד לתקן אותו בעברית."),
+            ])}
+            <p class="more-link">עוד על דרכים להתאים את קלוד קוד: <a href='article-claude-code-hooks.html'>hooks</a> ו<a href='article-claude-code-subagents.html'>subagents</a>.</p>
+            <p class="more-link">רוצים ללמוד צעד אחרי צעד? <a href='course.html'>קורס קלוד קוד בחינם ובעברית</a>, או <a href='guide-18.html'>איך כותבים בקשה טובה</a>.</p>
+            <p class="art-src">מקורות: <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">How Claude remembers your project</a>, <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">Commands</a>. נבדק ב-11 בדצמבר 2026.</p>"""
+,
+    seo_title="קלוד קוד init: יוצרים CLAUDE.md לפרויקט קיים",
+    lead="הפקודה init קוראת את הפרויקט וכותבת לו CLAUDE.md. מה היא עושה, מה קורה כשהקובץ כבר קיים, ומה לתקן אחריה.",
+    visual=ILL_INIT,
+    date="11 בדצמבר 2026",
 )
 
 _PS_LTR = r"""$alias = "$env:LOCALAPPDATA\Microsoft\WindowsApps\claude-desktop.exe"
