@@ -180,3 +180,5 @@
 - 2026-12-09, https://code.claude.com/docs/en/commands, /best-practices, /context-window: /clear שיחה חדשה ריקה (חזרה עם /resume), /compact מסכם ואפשר להוסיף מיקוד, /context מראה מה ממלא; דחיסה אוטומטית לפני שהחלון מתמלא; CLAUDE.md בשורש נטען מחדש מהדיסק אחרי דחיסה.
 
 - 2026-12-10, https://code.claude.com/docs/en/sub-agents ו-/agent-teams: סוכן משנה רץ בחלון הקשר משלו עם הנחיה, כלים והרשאות משלו, וחוזר סיכום; נספר באותה מכסה; מובנים Explore, Plan, general-purpose; יוצרים בקובץ ב-.claude/agents/ או ~/.claude/agents/ (חובה name ו-description); קלוד בוחר לפי ה-description; agent teams ניסיוני, כבוי כברירת מחדל ויקר יותר.
+
+- 2026-12-11, מקרה אמיתי של בעל האתר (Windows, אפליקציית Claude מ-Microsoft Store): עברית ראשונה ברשימת השפות גורמת ל---lang=he והחלון מימין לשמאל; תיקון בקיצור דרך ל-claude-desktop.exe עם --lang=en-US --force-ui-direction=ltr; force-ui-direction לבד לא מספיק.
