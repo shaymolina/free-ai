@@ -994,3 +994,4 @@ body { font-size: 14.5px; }
 .rt-do { animation-delay: 1.5s; }
 .a2 p code[dir=ltr] { white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .rt-win, .rt-mid, .rt-do { animation: none; } }
+.code-box.he pre.mix { unicode-bidi: plaintext; text-align: start; }

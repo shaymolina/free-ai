@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "116"
+CSS_VERSION = "117"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -4275,77 +4275,34 @@ _PS_CHECK = r"""Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'c
 
 build_article(
     "article-claude-app-sidebar-right.html",
-    "הסיידבר של Claude עבר לצד ימין? כך מחזירים אותו (Windows)",
-    "באפליקציית Claude ל-Windows כל החלון התהפך: הסיידבר בצד ימין והכפתורים בשמאל. למה זה קורה ואיך מתקנים עם קיצור דרך אחד, בלי לשנות את שפת Windows.",
-    4,
+    "הסיידבר של Claude עבר לצד ימין? פרומפט אחד מתקן (Windows)",
+    "באפליקציית Claude ל-Windows החלון התהפך והסיידבר עבר לימין. פרומפט אחד לקלוד קוד מתקן את זה, בלי לשנות את שפת Windows.",
+    2,
     f"""
-            <h2>התשובה הקצרה</h2>
-            <p>אם עברית היא השפה הראשונה ב-Windows, אפליקציית Claude נפתחת הפוכה: הסיידבר בצד ימין וכפתורי החלון בשמאל, גם כשכל הטקסט באנגלית.</p>
-            <p>הפתרון: קיצור דרך שפותח את Claude עם שתי תוספות קטנות. לא נוגעים בשום קובץ של האפליקציה ולא בהגדרות של Windows.</p>
+            <h2>הפרומפט</h2>
+            <p>פותחים שיחה חדשה בקלוד קוד על המחשב שלכם (<bdi dir=ltr>Local</bdi>, לא בענן), מדביקים ושולחים:</p>
+            <div class="code-box he"><div class="code-bar"><span>הפרומפט לקלוד קוד</span><div><button type="button" class="btn-2 sm" data-copy-from="ltr-prompt">העתקה</button></div></div><pre id="ltr-prompt" class="mix">באפליקציית Claude במחשב שלי (Windows) הסיידבר עבר לצד ימין, כי עברית ראשונה בשפות של Windows.
+תריץ ב-PowerShell את הקוד הזה. הוא יוצר קיצור דרך בשם Claude על שולחן העבודה ובתפריט התחל, שפותח את Claude באנגלית ומשמאל לימין.
+אל תשנה שום קובץ של האפליקציה ושום הגדרה של Windows.
 
-            <h2>למה זה קורה</h2>
-            <p>כשהמחשב אומר לאפליקציה &quot;השפה כאן עברית&quot;, היא מסדרת את כל החלון מימין לשמאל, כמו שעושים לאתר בעברית. אבל הטקסט נשאר באנגלית, אז יוצא חלון הפוך שלא נוח לעבוד בו.</p>
-            <p>מבפנים זה נראה ככה: Claude מעביר למנוע שמציג את החלון את ההגדרה <code dir=ltr>--lang=he</code>. קיצור הדרך פשוט אומר לו <code dir=ltr>--lang=en-US</code> במקום.</p>
+{_html.escape(_PS_LTR)}</pre></div>
 
-            <h2>מה לא עוזר</h2>
-            <p>ניסינו את כל אלה, ואף אחד לא החזיר את הסיידבר. חוסך לכם זמן:</p>
-            {rows_html([
-                ("להעביר את האנגלית לראש רשימת השפות ב-Windows ולהפעיל מחדש", "החלון נשאר הפוך"),
-                ("לשנות לאנגלית שמות של קבוצות בסיידבר", "לא משנה כלום"),
-                ("להפעיל רק עם <code dir=ltr>--force-ui-direction=ltr</code>", "לא מספיק לבד. צריך גם את <code dir=ltr>--lang</code>"),
-                ("להשתמש ב-MODS (תוספים לעיצוב)", "הם לא מגיעים לסיידבר ולחלון"),
-            ])}
-
-            <h2>הפתרון: קיצור דרך חדש</h2>
-            <p>שלוש דקות, בלי להוריד כלום. עושים את זה פעם אחת.</p>
-            <div class="code-box"><div class="code-bar"><span>השורה לשלב 2</span><div><button type="button" class="btn-2 sm" data-copy-from="ltr-path">העתקה</button></div></div><pre id="ltr-path">%LOCALAPPDATA%\\Microsoft\\WindowsApps\\claude-desktop.exe --lang=en-US --force-ui-direction=ltr</pre></div>
+            <h2>אחרי שהוא סיים</h2>
             {steps([
-                ("יוצרים קיצור דרך", ["קליק ימני על מקום ריק בשולחן העבודה, ואז <bdi dir=ltr>New</bdi> ואז <bdi dir=ltr>Shortcut</bdi> (בעברית: חדש, קיצור דרך)."]),
-                ("מדביקים את השורה", ["בחלון שנפתח מדביקים את השורה מהקופסה השחורה למטה, כמו שהיא, ולוחצים <bdi dir=ltr>Next</bdi>."]),
-                ("נותנים שם", ["כותבים <bdi dir=ltr>Claude</bdi> ולוחצים <bdi dir=ltr>Finish</bdi>. על שולחן העבודה מופיע קיצור דרך חדש."]),
-                ("סוגרים את Claude עד הסוף", ["לא מספיק האיקס של החלון. ליד השעון, למטה בצד ימין, יש אייקון של Claude: קליק ימני עליו ואז <bdi dir=ltr>Quit</bdi>."]),
-                ("פותחים מהקיצור החדש", ["פותחים את Claude רק מהקיצור הזה. הסיידבר חוזר שמאלה."]),
+                ("סוגרים את Claude עד הסוף", ["ליד השעון, למטה, קליק ימני על האייקון של Claude ואז <bdi dir=ltr>Quit</bdi>. האיקס של החלון לא מספיק."]),
+                ("פותחים מהקיצור החדש", ["רק ממנו. הסיידבר חוזר שמאלה."]),
             ])}
-
-            <h2>הדרך הקלה: קלוד עושה את זה בשבילכם</h2>
-            <p>יש לכם קלוד קוד באותו מחשב? מדביקים לו את הבקשה הזאת, והוא יוצר את קיצור הדרך בשבילכם.</p>
-            <div class="code-box he"><div class="code-bar"><span>הבקשה לקלוד קוד</span><div><button type="button" class="btn-2 sm" data-copy-from="ltr-prompt">העתקה</button></div></div><pre id="ltr-prompt">באפליקציית Claude במחשב שלי (Windows) הסיידבר עבר לצד ימין.
-תיצור לי קיצור דרך בשם Claude על שולחן העבודה ובתפריט התחל, עם האייקון של Claude.
-הקיצור פותח את claude-desktop.exe שבתיקייה ‎%LOCALAPPDATA%\\Microsoft\\WindowsApps
-ומוסיף לו: ‎--lang=en-US --force-ui-direction=ltr
-אל תשנה שום קובץ של האפליקציה ושום הגדרה של Windows.</pre></div>
-            <p>ואם אתם מעדיפים להריץ בעצמכם, זה הקוד. פותחים PowerShell מתפריט התחל, מדביקים ולוחצים Enter:</p>
-            <div class="code-box"><div class="code-bar"><span>PowerShell</span><div><button type="button" class="btn-2 sm" data-copy-from="ltr-ps">העתקה</button></div></div><pre id="ltr-ps">{_html.escape(_PS_LTR)}</pre></div>
-
-            <h2>איך יודעים שזה עבד</h2>
-            <p>הכי פשוט: הסיידבר בצד שמאל וכפתורי החלון (מזעור, הגדלה, סגירה) בצד ימין למעלה.</p>
-            <p>רוצים לוודא? הקוד הזה ב-PowerShell בודק עם מה Claude נפתח:</p>
-            <div class="code-box"><div class="code-bar"><span>בדיקה</span><div><button type="button" class="btn-2 sm" data-copy-from="ltr-check">העתקה</button></div></div><pre id="ltr-check">{_html.escape(_PS_CHECK)}</pre></div>
-            {rows_html([
-                ("רואים <code dir=ltr>--lang=en-US</code>", "התיקון עובד"),
-                ("רואים <code dir=ltr>--lang=he</code>", "Claude נפתח לא מהקיצור החדש. סוגרים אותו עד הסוף ופותחים שוב מהקיצור"),
-            ])}
-
-            <h2>שלושה דברים שכדאי לדעת</h2>
-            {rows_html([
-                ("Claude שנפתח לבד", "אם Claude נפתח אוטומטית כשהמחשב עולה, הוא נפתח בלי התיקון. סוגרים אותו (Quit ליד השעון) ופותחים מהקיצור"),
-                ("אייקון בשורת המשימות", "אייקון שהצמדתם לפני התיקון פותח את החלון ההפוך. מבטלים את ההצמדה, פותחים מהקיצור החדש, וקליק ימני על האייקון למטה ואז <bdi dir=ltr>Pin to taskbar</bdi>"),
-                ("Windows לא משתנה", "שפת המחשב נשארת עברית והמקלדת העברית עובדת כרגיל. התיקון נוגע רק ב-Claude"),
-            ])}
+            <div class="note-box"><b>שימו לב:</b> אייקון שהצמדתם לשורת המשימות לפני התיקון פותח את החלון ההפוך. מצמידים מחדש מהקיצור החדש.</div>
 
             <h2>שאלות נפוצות</h2>
             {faq_html([
-                ("למה הסיידבר של Claude עבר לצד ימין?", "כי עברית ראשונה ברשימת השפות של Windows, ו-Claude מסדר את החלון מימין לשמאל לפיה, למרות שהטקסט באנגלית."),
-                ("צריך לשנות את שפת Windows לאנגלית?", "לא, וזה גם לא עוזר. מספיק קיצור דרך שפותח את Claude עם <code dir=ltr>--lang=en-US --force-ui-direction=ltr</code>."),
-                ("התיקון יימחק כש-Claude מתעדכן?", "לא אמור. קיצור הדרך לא משנה את האפליקציה, הוא רק פותח אותה אחרת, ולכן עדכון לא נוגע בו."),
-                ("זה מסוכן למחשב?", "לא. זה קיצור דרך רגיל. כדי לבטל, מוחקים אותו ופותחים את Claude כמו קודם."),
-                ("זה קורה גם ב-Mac?", "הבעיה והפתרון כאן נבדקו רק ב-Windows."),
-            ])}
-            <p class="more-link">עובדים בעיקר בקלוד קוד? <a href='article-claude-code-vs-claude-chat.html'>קלוד קוד או קלוד בצ'אט</a>. ומשהו אחר לא עובד? <a href='article-claude-code-not-working.html'>קלוד קוד לא עובד: פתרונות</a>.</p>
-            <p class="more-link">רוצים ללמוד צעד אחרי צעד? <a href='course.html'>קורס קלוד קוד בחינם ובעברית</a>.</p>"""
+                ("למה הסיידבר של Claude עבר לצד ימין?", "כי עברית ראשונה ברשימת השפות של Windows, ו-Claude מסדר את החלון מימין לשמאל לפיה, גם כשהטקסט באנגלית."),
+                ("צריך לשנות את שפת Windows לאנגלית?", "לא, וזה גם לא עוזר. שפת המחשב והמקלדת העברית נשארות כמו שהן."),
+                ("עדכון של Claude ימחק את התיקון?", "לא אמור. קיצור הדרך לא משנה את האפליקציה, רק פותח אותה אחרת."),
+            ])}"""
 ,
     seo_title="הסיידבר של Claude בצד ימין ב-Windows: איך מתקנים",
-    lead="עברית ב-Windows הופכת את כל החלון של Claude. קיצור דרך אחד מחזיר את הסיידבר שמאלה, בלי לגעת בשפת המחשב.",
+    lead="עברית ב-Windows הופכת את החלון של Claude. מדביקים פרומפט אחד לקלוד קוד, והסיידבר חוזר שמאלה.",
     visual=ILL_RTL,
     date="11 בדצמבר 2026",
 )
