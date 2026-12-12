@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "118"
+CSS_VERSION = "119"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -2613,6 +2613,15 @@ ILL_INIT = """<div class="ill ill-in" aria-hidden="true">
     <div class="vb-fix in-do"><span>עכשיו נשאר לתקן ידנית</span><b>טיוטה, לא סופי ✓</b></div>
 </div>"""
 
+ILL_CTX = """<div class="ill ill-cx" aria-hidden="true">
+    <div class="cx-bar"><small>חלון ההקשר</small>
+        <div class="cx-track"><i class="cx-a">הוראות</i><i class="cx-b">קבצים</i><i class="cx-c">השיחה</i><i class="cx-d"></i></div>
+        <div class="cx-leg"><span>מקום פנוי</span><code>/context</code></div>
+    </div>
+    <div class="cx-cmd"><code>/compact</code><span>מכווץ לסיכום, ומפנה מקום</span></div>
+    <div class="vb-fix cx-do"><span>השולחן לא מתמלא</span><b>המשימה ממשיכה ✓</b></div>
+</div>"""
+
 ILL_RTL = """<div class="ill ill-rt" aria-hidden="true">
     <div class="rt-pair">
         <div class="rt-win rt-bad"><small>לפני</small><div class="rt-app"><div class="rt-main"><i></i><i></i><i></i></div><div class="rt-side"><i></i><i></i><i></i></div></div></div>
@@ -3994,6 +4003,7 @@ build_article(
             <h2>CLAUDE.md או זיכרון אוטומטי</h2>
             <p>יש לקלוד קוד גם זיכרון אוטומטי (auto memory). הוא מופעל כברירת מחדל, ובו קלוד רושם לעצמו הערות לפי התיקונים שלכם.</p>
             <p>ומה קורה לשיחה עצמה? <a href="article-claude-code-clear-compact.html">מתי מנקים שיחה: clear או compact</a>.</p>
+            <p>ואיך השיחה מתמלאת מלכתחילה: <a href="article-claude-context-window.html">חלון ההקשר בקלוד</a>.</p>
             {duo([
                 ("אתם כותבים", "CLAUDE.md", "הוראות וכללים. אתם מחליטים מה כתוב, ואתם יכולים לפתוח ולערוך."),
                 ("קלוד כותב", "זיכרון אוטומטי", "דברים שהוא למד מהתיקונים שלכם. רואים ועורכים בפקודה /memory."),
@@ -4077,6 +4087,7 @@ build_article(
                 ("אני לא מתכנת. זה בשבילי?", "כן, בגלל שאתם לא צריכים לכתוב אותו. מבקשים מקלוד בעברית, והוא כותב את ההגדרה. את ההתראה הראשונה כדאי לנסות."),
                 ("איך רואים אילו hooks מוגדרים?", "כותבים /hooks בקלוד קוד."),
             ])}
+            <p class="more-link">עוד על מה שממלא את השיחה: <a href="article-claude-context-window.html">חלון ההקשר בקלוד</a>.</p>
             <p class="more-link">עוד על הכללים של קלוד: <a href="article-claude-md.html">מה זה CLAUDE.md</a>. ועוזרים שעובדים בחלון משלהם: <a href="article-claude-code-subagents.html">subagents</a>. ועוד דברים שחוסכים זמן: <a href="article-claude-code-tips.html">קלוד קוד טיפים למתחילים</a>.</p>
             <p class="more-link">רוצים ללמוד צעד אחרי צעד? <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>, או <a href="guide-18.html">איך כותבים בקשה טובה</a>.</p>
             <p class="art-src">מקור: <a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener">Automate actions with hooks</a>. נבדק ב-5 בדצמבר 2026.</p>"""
@@ -4319,6 +4330,61 @@ build_article(
     lead="הפקודה init קוראת את הפרויקט וכותבת לו CLAUDE.md. מה היא עושה, מה קורה כשהקובץ כבר קיים, ומה לתקן אחריה.",
     visual=ILL_INIT,
     date="11 בדצמבר 2026",
+)
+
+build_article(
+    "article-claude-context-window.html",
+    "חלון ההקשר בקלוד: מה זה, כמה הוא גדול ומה ממלא אותו",
+    "מה זה חלון ההקשר (context window) של קלוד, מה ממלא אותו בקלוד קוד, מה אומר 1M ומה עושים כשהוא מתמלא.",
+    5,
+    f"""
+            <h2>התשובה הקצרה</h2>
+            <p>חלון ההקשר הוא כל מה שקלוד רואה ברגע נתון: ההוראות שלכם, הקבצים שקרא, התשובות שלו, והכלים שמחוברים אליו. כשהוא מתמלא, הוא פשוט לא רואה יותר, ולכן קלוד קוד מכווץ אותו לבד.</p>
+            <p>דמיינו שולחן עבודה. מה שעל השולחן, קלוד רואה ועובד איתו. מה שנשאר במגירה, הוא לא זוכר. השולחן בגודל קבוע, ואם מניחים עליו עוד ועוד ניירות, צריך לפנות מקום.</p>
+
+            <h2>מה ממלא את החלון</h2>
+            {rows_html([
+                ("לפני שהקלדתם משהו", "לפי התיעוד של Anthropic, <a href='article-claude-md.html'>CLAUDE.md</a>, הזיכרון האוטומטי, שמות הכלים של <a href='article-what-is-mcp.html'>MCP</a> ותיאורי הסקילים כבר נטענים"),
+                ("בזמן העבודה", "כל קובץ שקלוד קוד קורא מוסיף לחלון, וגם כל תשובה שלו"),
+                ("דברים שלא רואים", "גם תוכן שלא מופיע לכם במסך נספר, כמו תוצאות של כלים"),
+                ("התשובה עצמה", "גם מה שקלוד כותב בחזרה תופס מקום"),
+            ])}
+
+            <h2>200 אלף או מיליון</h2>
+            <p>גודל החלון נמדד בטוקנים, יחידות קטנות של טקסט, בערך מילה או חלק ממילה. לפי תיעוד ה-API של Anthropic, לדגמים מסוימים יש חלון של <bdi dir=ltr>200K</bdi> טוקנים, ולדגמים אחרים <bdi dir=ltr>1M</bdi>, מיליון.</p>
+            {table(["", "חלון רגיל", "חלון של 1M"], [
+                ["גודל", "200 אלף טוקנים", "מיליון טוקנים"],
+                ["מתי מתאים", "משימות קצרות ובינוניות", "פרויקט גדול או שיחה ארוכה"],
+                ["אילו דגמים", "דגמים ישנים יותר", "בין היתר Opus 5.5, Sonnet 5.5, Haiku 5.5 ו-Fable 5.2"],
+            ])}
+            <div class="note-box"><b>חשוב:</b> חלון גדול לא אומר תשובות טובות יותר. Anthropic כותבת שככל שהחלון מתמלא, הדיוק והזכירה יורדים. לכן עדיף חלון מסודר מחלון מלא.</div>
+            <p>איזה דגם נותן לכם חלון של מיליון תלוי במנוי שלכם. את הרשימה העדכנית בודקים בתיעוד של קלוד קוד, בעמוד <bdi dir=ltr>model-config</bdi>.</p>
+
+            <h2>מה עושים כשהוא מתמלא</h2>
+            {rows_html([
+                ("בודקים מה תופס מקום", "מקלידים <code dir=ltr>/context</code> ורואים פירוט לפי קטגוריות, כולל אילו קבצי CLAUDE.md נטענו"),
+                ("מכווצים עם מיקוד", "<code dir=ltr>/compact</code> עם הוראה, למשל &quot;תתמקד בתיקון של ההתחברות&quot;. כך הסיכום שומר מה שחשוב"),
+                ("מנקים בין משימות", "<code dir=ltr>/clear</code> כשעוברים לנושא אחר. על ההבדל: <a href='article-claude-code-clear-compact.html'>clear או compact</a>"),
+                ("שולחים עבודה החוצה", "<a href='article-claude-code-subagents.html'>סוכן משנה</a> קורא בחלון משלו, ורק סיכום חוזר אליכם"),
+                ("משאירים אוטומטי", "קלוד קוד מכווץ לבד כשהחלון מתקרב לגבול, כך ששיחה ארוכה לא נפסקת באמצע"),
+            ])}
+
+            <h2>שאלות נפוצות</h2>
+            {faq_html([
+                ("מה זה חלון הקשר (context window) בקלוד?", "כל הטקסט שקלוד יכול להתייחס אליו כשהוא עונה: ההוראות, הקבצים, השיחה וגם התשובה עצמה. כמו זיכרון עבודה."),
+                ("מה זה 1M בקלוד?", "מיליון טוקנים, חלון גדול פי חמישה מהרגיל של 200 אלף. הוא קיים רק בדגמים מסוימים."),
+                ("איך רואים כמה מהחלון מלא?", "מקלידים <code dir=ltr>/context</code> בקלוד קוד ומקבלים פירוט לפי קטגוריות."),
+                ("מה קורה כשהחלון מתמלא?", "קלוד קוד מחליף את השיחה בסיכום מובנה וממשיך. הקובץ CLAUDE.md שבשורש הפרויקט נטען מחדש אחרי הכיווץ."),
+                ("צריך לדעת לתכנת כדי לנהל את החלון?", "לא. שלוש פקודות מספיקות: <code dir=ltr>/context</code>, <code dir=ltr>/compact</code> ו-<code dir=ltr>/clear</code>."),
+            ])}
+            <p class="more-link">עוד על שיחות ארוכות: <a href='article-claude-code-tips.html'>קלוד קוד טיפים למתחילים</a> ו<a href='article-claude-code-init.html'>/init</a>.</p>
+            <p class="more-link">רוצים ללמוד צעד אחרי צעד? <a href='course.html'>קורס קלוד קוד בחינם ובעברית</a>, או <a href='guide-18.html'>איך כותבים בקשה טובה</a>.</p>
+            <p class="art-src">מקורות: <a href="https://code.claude.com/docs/en/context-window" target="_blank" rel="noopener">Context window</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">Context windows (API)</a>. נבדק ב-12 בדצמבר 2026.</p>"""
+,
+    seo_title="חלון ההקשר בקלוד: מה זה ומה אומר 1M",
+    lead="חלון ההקשר הוא השולחן שעליו קלוד עובד. מה ממלא אותו, מה ההבדל בין 200 אלף למיליון, ומה עושים כשהוא מתמלא.",
+    visual=ILL_CTX,
+    date="12 בדצמבר 2026",
 )
 
 _PS_LTR = r"""$alias = "$env:LOCALAPPDATA\Microsoft\WindowsApps\claude-desktop.exe"
