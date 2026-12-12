@@ -123,7 +123,8 @@
 19. ~~**clear או compact: מתי מנקים שיחה בקלוד קוד.**~~ **פורסם 2026-12-09:** https://free-ai.co.il/article-claude-code-clear-compact (בריף: `docs/seo/brief-claude-code-clear-compact.md`; "claude code clear vs compact", 0 ביטויים בעברית). קישורים נכנסים: /article-claude-code-tips (טיפ 4), /article-claude-md, עמוד המאמרים.
 20. ~~**Subagents בקלוד קוד: מה זה ואיך יוצרים.**~~ **פורסם 2026-12-10:** https://free-ai.co.il/article-claude-code-subagents (בריף: `docs/seo/brief-claude-code-subagents.md`; "claude code subagents", ביטוי אחד בעברית). קישורים נכנסים: /article-claude-code-clear-compact, /article-claude-code-hooks, עמוד המאמרים.
 21. ~~**/init בקלוד קוד: יצירת CLAUDE.md לפרויקט קיים.**~~ **פורסם 2026-12-11:** https://free-ai.co.il/article-claude-code-init (בריף: `docs/seo/brief-claude-code-init.md`; "claude code init", 0 ביטויים בעברית). קישורים נכנסים: /article-claude-md, /article-claude-code-subagents, עמוד המאמרים.
-22. **הבא בתור:** (ו) חלון ההקשר (context window) ומה אומר 1M; (ז) agent teams בעברית.
+22. ~~**חלון ההקשר (context window) ומה אומר 1M.**~~ **פורסם 2026-12-12:** https://free-ai.co.il/article-claude-context-window ("claude context window", "claude 1m context"; אין ביטויים בעברית). קישורים נכנסים: /article-claude-code-clear-compact, /article-claude-md, עמוד המאמרים.
+23. **הבא בתור:** agent teams בעברית.
 16. ~~**Whisper: תמלול שיחה או הקלטה בחינם ובעברית.**~~ **פורסם 2026-12-02:** https://free-ai.co.il/article-whisper ("whisper", "תמלול שיחה", "תמלול הקלטה לטקסט"). קישורים נכנסים: עמוד המאמרים.
 
 ## עובדות שנבדקו (מקור רשמי)
@@ -185,3 +186,5 @@
 - 2026-12-11, מקרה אמיתי של בעל האתר (Windows, אפליקציית Claude מ-Microsoft Store): עברית ראשונה ברשימת השפות גורמת ל---lang=he והחלון מימין לשמאל; תיקון בקיצור דרך ל-claude-desktop.exe עם --lang=en-US --force-ui-direction=ltr; force-ui-direction לבד לא מספיק.
 
 - 2026-12-11, https://code.claude.com/docs/en/memory ו-/commands: /init קורא את הפרויקט ויוצר CLAUDE.md (בנייה, בדיקות, כללים); אם כבר קיים מציע שיפורים ולא דורס; CLAUDE_CODE_NEW_INIT=1 למצב אינטראקטיבי (שואל מה להקים, סורק עם subagent, מציג הצעה); קורא כללי Cursor ו-Copilot; הקובץ ב-./CLAUDE.md או ./.claude/CLAUDE.md.
+
+- 2026-12-12, https://code.claude.com/docs/en/context-window ו-https://platform.claude.com/docs/en/build-with-claude/context-windows: החלון הוא כל מה שקלוד רואה (הוראות, קבצים, תשובות, כלים); לדגמים מסוימים 200K ולאחרים 1M (בין היתר Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2); דיוק יורד ככל שהחלון מתמלא; /context, /compact, /clear; כיווץ אוטומטי; זמינות לפי מנוי בעמוד model-config (לא נבדק).
