@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "119"
+CSS_VERSION = "120"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -2631,6 +2631,16 @@ ILL_RTL = """<div class="ill ill-rt" aria-hidden="true">
     <div class="vb-fix rt-do"><span>שפת Windows לא משתנה</span><b>הסיידבר חזר שמאלה ✓</b></div>
 </div>"""
 
+ILL_AGENT = """<div class="ill ill-ag" aria-hidden="true">
+    <div class="ag-goal"><small>המטרה שלכם</small><span>"תארגן לי את הקבצים בתיקייה"</span></div>
+    <div class="ag-loop">
+        <div class="ag-step"><b>1</b><em>מתכנן</em></div>
+        <div class="ag-step"><b>2</b><em>פותח קבצים</em></div>
+        <div class="ag-step"><b>3</b><em>בודק מה יצא</em></div>
+    </div>
+    <div class="vb-fix ag-do"><span>הוא מחליט לבד על הצעדים</span><b>זה סוכן ✓</b></div>
+</div>"""
+
 _ART_PENDING = []  # המאמרים נכתבים רק אחרי שכולם ידועים, בשביל "עוד מאמרים"
 
 
@@ -3149,7 +3159,7 @@ build_article(
                 ("לזכור אתכם", "הוא זוכר דברים משיחות קודמות, ככה שלא צריך להציג את עצמכם כל פעם"),
                 ("לבנות", "את זה עושים עם קלוד קוד, הכלי של אותה חברה שבונה אתרים. <a href=\"article-what-is-claude-code.html\">מה זה קלוד קוד</a>"),
             ])}
-            <p>כל אלה, חוץ מהשורה האחרונה, נמצאים במסלול החינמי (<a href="https://claude.com/pricing" target="_blank" rel="noopener">מקור</a>). <a href="guide-2.html">מתי משתמשים בקלוד ומתי בקלוד קוד</a>. ומשימות משרדיות שקלוד עושה לבד: <a href="article-claude-code-vs-cowork.html">מה זה Cowork ובמה הוא שונה מקלוד קוד</a>.</p>
+            <p>כל אלה, חוץ מהשורה האחרונה, נמצאים במסלול החינמי (<a href="https://claude.com/pricing" target="_blank" rel="noopener">מקור</a>). <a href="guide-2.html">מתי משתמשים בקלוד ומתי בקלוד קוד</a>. ומשימות משרדיות שקלוד עושה לבד: <a href="article-claude-code-vs-cowork.html">מה זה Cowork ובמה הוא שונה מקלוד קוד</a>. ומה זה סוכן? <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>.</p>
 
             <h2>איפה משתמשים בו</h2>
             {table(["איפה", "איך נכנסים", "למה זה טוב"], [
@@ -4266,6 +4276,7 @@ build_article(
                 ("צריך לדעת לתכנת כדי ליצור סוכן?", "לא. הקובץ הוא טקסט רגיל בעברית או באנגלית, וקלוד קוד יכול לכתוב אותו בשבילכם."),
             ])}
             <p class="more-link">עוד על דרכים להתאים את קלוד קוד: <a href='article-claude-md.html'>מה זה CLAUDE.md</a> ו<a href='article-claude-code-hooks.html'>hooks</a>.</p>
+            <p class="more-link">לא בטוחים מה זה סוכן בכלל? <a href='article-what-is-ai-agent.html'>מה זה סוכן AI</a>.</p>
             <p class="more-link">עם סוכן משנה אפשר לסרוק פרויקט גדול. כך <a href='article-claude-code-init.html'>/init</a> עובד במצב המפורט.</p>
             <p class="more-link">רוצים ללמוד צעד אחרי צעד? <a href='course.html'>קורס קלוד קוד בחינם ובעברית</a>.</p>
             <p class="art-src">מקורות: <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Subagents</a>, <a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener">Agent teams</a>. נבדק ב-10 בדצמבר 2026.</p>"""
@@ -4385,6 +4396,64 @@ build_article(
     lead="חלון ההקשר הוא השולחן שעליו קלוד עובד. מה ממלא אותו, מה ההבדל בין 200 אלף למיליון, ומה עושים כשהוא מתמלא.",
     visual=ILL_CTX,
     date="12 בדצמבר 2026",
+)
+
+build_article(
+    "article-what-is-ai-agent.html",
+    "מה זה סוכן AI? הסבר פשוט, ואיך בונים אחד עם קלוד",
+    "מה זה סוכן AI, במה הוא שונה מצ'אט רגיל, איזה סוכנים כבר קיימים בקלוד ואיך בונים סוכן משלכם בלי לתכנת.",
+    5,
+    f"""
+            <h2>מה זה סוכן AI</h2>
+            <p>סוכן AI הוא תוכנה שמקבלת מטרה ומחליטה בעצמה מה הצעדים כדי להגיע אליה. היא משתמשת בכלים: קוראת קבצים, מחפשת, כותבת, בודקת מה יצא, ומתקנת.</p>
+            <p>דמיינו את ההבדל בין מדריך מתכון לבין טבח. מדריך נותן לכם הוראות ואתם מבצעים. טבח מקבל &quot;תכין ארוחת ערב&quot; ובונה את הדרך לבד. סוכן הוא הטבח.</p>
+            <p>Anthropic מגדירה את זה ככה: סוכנים הם מערכות שבהן המודל מנהל בעצמו את התהליך ואת השימוש בכלים, ושומר שליטה על האופן שבו הוא משלים את המשימה.</p>
+
+            <h2>מה ההבדל בין סוכן לצ'אט</h2>
+            {table(["", "צ'אט רגיל", "סוכן"], [
+                ["מה אתם נותנים", "שאלה", "מטרה"],
+                ["מה קורה", "תשובה אחת, ואתם ממשיכים", "כמה צעדים ברצף, בלי שתתערבו"],
+                ["כלים", "בדרך כלל אין", "קבצים, דפדפן, חיבורים לאפליקציות"],
+                ["מי בודק", "אתם", "הוא בודק את עצמו, ואתם רואים את התוצאה"],
+            ])}
+            <p>אם אתם עדיין לא מכירים את הצ'אט עצמו: <a href="article-what-is-claude.html">מה זה קלוד</a>.</p>
+
+            <h2>איזה סוכנים כבר קיימים בקלוד</h2>
+            {rows_html([
+                ("קלוד קוד", "סוכן שעובד על תיקיית פרויקט: קורא, כותב ומריץ. הוא מקבל משימה ומתכנן בעצמו את הצעדים (<a href='article-what-is-claude-code.html'>מה זה קלוד קוד</a>)"),
+                ("סוכני משנה", "סוכן קטן שקלוד קוד שולח למשימה צדדית, בחלון משלו (<a href='article-claude-code-subagents.html'>subagents</a>)"),
+                ("קלוד על הקבצים שלכם", "לפי האתר של Anthropic, אפשר לתת לקלוד מטרה, והוא עובד על התיקיות והכלים שבחרתם ומחזיר עבודה לבדיקה (<a href='article-claude-code-vs-cowork.html'>קלוד קוד מול Cowork</a>)"),
+            ])}
+
+            <h2>איך בונים סוכן AI בקלוד</h2>
+            <p>יש שלוש רמות. מתחילים מהראשונה.</p>
+            {rows_html([
+                ("1. מבקשים מקלוד קוד", "כותבים מה הסוכן צריך לעשות, והוא יוצר אותו בשבילכם. למשל סוכן שבודק את האתר לפני שאתם מעלים אותו. זה לא דורש קוד"),
+                ("2. כותבים לו הוראות קבועות", "קובץ טקסט שמסביר לסוכן מי הוא, מה מותר לו ומה לא (<a href='article-claude-md.html'>CLAUDE.md</a>), ואפשר גם <a href='article-claude-skills.html'>סקילים</a> לפעולות שחוזרות"),
+                ("3. חיבור לאפליקציות", "כדי שהסוכן יפתח מייל או גיליון, מחברים אליו כלים דרך <a href='article-what-is-mcp.html'>MCP</a>"),
+            ])}
+            <p>למי שמתכנת, יש גם Agent SDK של Anthropic: ספרייה בפייתון ובטייפסקריפט שנותנת לכם את אותם כלים ואותו לב שמפעילים את קלוד קוד, בתוך אפליקציה משלכם.</p>
+            <div class="note-box"><b>כלל פשוט:</b> מתחילים בסוכן עם משימה אחת קטנה, ורק אחרי שהיא עובדת מוסיפים עוד.</div>
+
+            <h2>האם סוכן AI בחינם</h2>
+            <p>סוכן שבניתם בקלוד קוד נספר במכסה של המנוי שלכם. בתוכנית החינמית אין קלוד קוד, ולכן צריך מנוי בתשלום. את המחירים בודקים באתר של Anthropic, והפירוט כאן: <a href="article-claude-code-price.html">כמה עולה קלוד קוד</a>.</p>
+
+            <h2>שאלות נפוצות</h2>
+            {faq_html([
+                ("מה זה סוכן AI?", "תוכנה שמקבלת מטרה, מתכננת את הצעדים בעצמה ומשתמשת בכלים כדי להשלים אותה."),
+                ("מה ההבדל בין סוכן AI לצ'אט?", "בצ'אט שואלים ומקבלים תשובה. סוכן מקבל מטרה ומבצע כמה צעדים ברצף, כולל פעולות בקבצים ובאפליקציות."),
+                ("איך בונים סוכן AI בקלוד?", "הדרך הקלה: מבקשים מקלוד קוד ליצור סוכן. אחר כך מוסיפים הוראות קבועות, סקילים וחיבורים לאפליקציות."),
+                ("אפשר לבנות סוכן AI בלי לדעת לתכנת?", "כן. קלוד קוד כותב את הקבצים בשבילכם, ואתם מתארים בעברית מה הסוכן צריך לעשות."),
+                ("סוכן AI בעברית אפשרי?", "כן. קלוד מבין ועונה בעברית, וההוראות לסוכן יכולות להיות בעברית."),
+                ("אפשר ליצור סוכן AI בוואטסאפ?", "זה דורש חיבור חיצוני לוואטסאפ, וזה כבר שלב מתקדם. מומלץ קודם לבנות סוכן שעובד על קבצים, ורק אחר כך לחבר אפליקציות."),
+            ])}
+            <p class="more-link">רוצים ללמוד צעד אחרי צעד? <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>, או <a href="guide-18.html">איך כותבים בקשה טובה</a>.</p>
+            <p class="art-src">מקורות: <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, <a href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener">Agent SDK overview</a>, <a href="https://claude.com/product/cowork" target="_blank" rel="noopener">Claude Cowork</a>. נבדק ב-13 בדצמבר 2026.</p>"""
+,
+    seo_title="מה זה סוכן AI? הסבר פשוט ואיך בונים אחד",
+    lead="סוכן AI מקבל מטרה ומחליט לבד על הצעדים. במה הוא שונה מצ'אט, אילו סוכנים כבר קיימים בקלוד ואיך בונים אחד בלי לתכנת.",
+    visual=ILL_AGENT,
+    date="13 בדצמבר 2026",
 )
 
 _PS_LTR = r"""$alias = "$env:LOCALAPPDATA\Microsoft\WindowsApps\claude-desktop.exe"
