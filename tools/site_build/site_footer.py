@@ -46,7 +46,7 @@ def footer_html():
             '<a class="sf-mail" href="mailto:hello@free-ai.co.il">hello@free-ai.co.il</a></div>'
             f'<nav class="sf-cols" aria-label="קישורים בפוטר">{c}</nav>'
             '</div>'
-            '<div class="sf-bot"><span class="sf-copy">© 2027 Free AI. כל הזכויות שמורות.</span>'
+            '<div class="sf-bot"><span class="sf-copy">© 2026 Free AI. כל הזכויות שמורות.</span>'
             '<a class="sf-top" href="#">חזרה למעלה ↑</a></div>'
             f'</footer><script src="assets/js/site-footer.js?v={_v("js/site-footer.js")}" defer></script>{END}')
 
