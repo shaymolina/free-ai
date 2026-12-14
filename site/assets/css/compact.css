@@ -1046,3 +1046,16 @@ body { font-size: 14.5px; }
 .gs-row em { font-style: normal; font-size: 13.5px; font-weight: 700; color: var(--ink); }
 .gs-do { animation-delay: 1.5s; }
 @media (prefers-reduced-motion: reduce) { .gs-url, .gs-list, .gs-do { animation: none; } }
+
+.ill-vs { gap: 12px; }
+.vs-q { background: var(--bg); border-radius: var(--r-md); box-shadow: var(--shadow-float), inset 0 0 0 1px var(--line-2); padding: 12px 14px; display: grid; gap: 4px; animation: ill-up .6s cubic-bezier(.2,.8,.2,1) both .4s; }
+.vs-q small { font-size: 12.5px; font-weight: 700; color: var(--soft); }
+.vs-q span { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+.vs-pair { display: flex; gap: 8px; animation: ill-up .6s cubic-bezier(.2,.8,.2,1) both .9s; }
+.vs-box { flex: 1; min-width: 0; background: var(--bg); border-radius: var(--r-md); box-shadow: inset 0 0 0 1.5px var(--brand-strong); padding: 10px; display: grid; gap: 6px; }
+.vs-box b { font-size: 14px; color: var(--ink); direction: ltr; text-align: right; }
+.vs-box em { font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--soft); }
+.vs-box i { display: block; height: 6px; border-radius: 3px; background: var(--line-2); }
+.vs-box i + i { width: 70%; }
+.vs-do { animation-delay: 1.5s; }
+@media (prefers-reduced-motion: reduce) { .vs-q, .vs-pair, .vs-do { animation: none; } }
