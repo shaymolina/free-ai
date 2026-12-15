@@ -64,7 +64,8 @@ def auth_html(slug):
             f'(function(a,u){{try{{u=localStorage.getItem("sb-{ref}-auth-token")}}catch(e){{}}'
             'var f=0;try{f=self!==top&&top.location.host===location.host}catch(e){}if(a.locked&&!f&&!u)document.documentElement.classList.add("ag-lock")})(window.FA_AUTH)</script>'
             f'<script src="{SUPABASE_JS}" defer></script>'
-            f'<script src="assets/js/auth-gate.js?v={v}" defer></script>{A_END}')
+            f'<script src="assets/js/auth-gate.js?v={v}" defer></script>'
+            f'<script src="assets/js/track.js?v={_v(("js/track.js",))}" defer></script>{A_END}')
 
 
 def a11y_html():
