@@ -1024,6 +1024,11 @@ body { font-size: 14.5px; }
 .cx-cmd span { font-size: 13.5px; font-weight: 700; color: var(--ink); }
 .cx-do { animation-delay: 1.5s; }
 @media (prefers-reduced-motion: reduce) { .cx-bar, .cx-cmd, .cx-do { animation: none; } }
+.ill-us { gap: 12px; }
+.us-full { width: 100%; background: var(--brand-strong); }
+.us-part { width: 62%; background: var(--brand); }
+.us-week { animation-delay: .9s; }
+.us-do { animation-delay: 1.5s; }
 
 .ill-ag { gap: 12px; }
 .ag-goal { background: var(--bg); border-radius: var(--r-md); box-shadow: var(--shadow-float), inset 0 0 0 1px var(--line-2); padding: 12px 14px; display: grid; gap: 4px; animation: ill-up .6s cubic-bezier(.2,.8,.2,1) both .4s; }
