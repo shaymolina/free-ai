@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "127"
+CSS_VERSION = "128"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -2879,7 +2879,7 @@ build_article(
                 ("בטרמינל", "חלון פקודות שחור, למתכנתים"),
             ])}
             <div class="note-box"><b>מה אנחנו בוחרים:</b> האפליקציה במחשב, כי הכול בלחיצות.</div>
-            <p class="more-link">שמעתם גם על קרסר או קודקס? <a href="article-claude-code-vs-codex-cursor.html">קלוד קוד, קודקס או קרסר: מה ההבדל</a>.</p>
+            <p class="more-link">שמעתם גם על קרסר או קודקס? <a href="article-claude-code-vs-codex-cursor.html">קלוד קוד, קודקס או קרסר: מה ההבדל</a>. ועל Copilot של GitHub? <a href="article-claude-code-vs-copilot.html">קלוד קוד או Copilot</a>.</p>
             <p class="more-link">מתלבטים בין צ'אטים בכלל? <a href="article-claude-vs-chatgpt.html">קלוד או ChatGPT</a>.</p>
             <p class="more-link">רוצים לבנות אתר? <a href="article-build-website-with-ai.html">בניית אתר עם AI בחינם ובעברית</a>.</p>
             <p class="more-link">ורוצים אפליקציה? <a href="article-build-app-with-ai.html">בניית אפליקציה עם AI</a>.</p>
@@ -3007,7 +3007,7 @@ build_article(
                 ("יש קורס קלוד קוד בחינם?", 'כן. <a href="course.html">הקורס שלנו</a> חינמי ובעברית. משלמים רק על המנוי של קלוד.'),
             ])}
             <p class="more-link">רוצים להבין קודם מה מקבלים? <a href="article-what-is-claude-code.html">מה זה קלוד קוד, בהסבר פשוט</a>.</p>
-            <p class="more-link">מתלבטים בין כמה כלים? <a href="article-claude-code-vs-codex-cursor.html">קלוד קוד, קודקס או קרסר: מה מתאים למי שלא מתכנת</a>.</p>
+            <p class="more-link">מתלבטים בין כמה כלים? <a href="article-claude-code-vs-codex-cursor.html">קלוד קוד, קודקס או קרסר: מה מתאים למי שלא מתכנת</a>. ומה לגבי Copilot? <a href="article-claude-code-vs-copilot.html">קלוד קוד או Copilot</a>.</p>
             <p class="art-src">מקורות: <a href="https://claude.com/pricing" target="_blank" rel="noopener">דף המחירים של Anthropic</a>, <a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener">תיעוד העלויות של קלוד קוד</a>. נבדק ב-23 בנובמבר 2026.</p>'''
 ,
     seo_title="קלוד קוד מחיר: כמה עולה Claude Code ומה בחינם",
@@ -5428,6 +5428,85 @@ build_article(
     seo_title="קלוד בחינם: מה כלול ב-Free ומתי המכסה נגמרת",
     lead="קלוד בחינם קיים: מסלול Free בלי תשלום, עם שיחה, חיפוש וקבצים. מה שחסר זה קלוד קוד, והמכסה מתמלאת מחדש כל 5 שעות.",
     visual=ILL_FREE,
+    date="18 בדצמבר 2026",
+)
+
+ILL_COP = """<div class="ill ill-cp" aria-hidden="true">
+    <div class="cp-ask"><small>אותה בקשה לשניהם</small><span>תתקן את הכפתור שלא עובד בדף ההזמנות</span></div>
+    <div class="cp-row">
+        <div class="cp-c cp-hl"><b>קלוד קוד</b><small>עובד לבד על כמה קבצים</small><p>מצאתי את הבעיה, תיקנתי בשלושה קבצים ובדקתי.</p><em>סיים ✓</em></div>
+        <div class="cp-c"><b>Copilot</b><small>עוזר בתוך העורך</small><p class="cp-line"><i></i><i></i><i></i></p><em>הצעה בשורה</em></div>
+    </div>
+</div>"""
+
+build_article(
+    "article-claude-code-vs-copilot.html",
+    "מה ההבדל בין קלוד קוד ל-Copilot ומה מתאים למי שלא מתכנת",
+    "קלוד קוד או GitHub Copilot: מה ההבדל, איפה כל אחד עובד, כמה עולה קלוד קוד, ומה לבחור אם לא כותבים קוד בעצמכם.",
+    4,
+    f"""
+            <h2>Claude Code או Copilot: ההבדל בקצרה</h2>
+            <p>קלוד קוד הוא עוזר שמקבל משימה במילים ועובד עליה בעצמו. Copilot של GitHub הוא עוזר שיושב בתוך עורך הקוד ומציע שורות תוך כדי שמתכנת כותב.</p>
+            <p>אם אתם לא כותבים קוד בעצמכם, קלוד קוד הרבה יותר קרוב למה שאתם צריכים: אתם מסבירים מה רוצים, והוא בונה.</p>
+            {duo([
+                ("קלוד קוד", "מקבל משימה ועובד עליה", "כותבים בעברית 'תבנה דף הזמנות', והוא יוצר קבצים, מריץ ובודק. אפשר לעבוד בלי לראות קוד בכלל."),
+                ("Copilot", "מציע תוך כדי כתיבה", "נבנה בשביל מי שכותב קוד בעורך. יש לו גם מצב שיחה ומצב סוכן, אבל הוא עדיין חלק מסביבת מתכנתים."),
+            ])}
+            <div class="note-box"><b>מה אנחנו בוחרים:</b> קלוד קוד, אם אתם לא מתכנתים. Copilot מתאים בעיקר למי שכבר יושב בעורך קוד כל יום.</div>
+
+            <h2>קלוד קוד מול Copilot: איפה כל אחד עובד</h2>
+            <p>קלוד קוד עובד בכמה מקומות, ואתם בוחרים את הנוח לכם (<a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">מקור</a>).</p>
+            {rows_html([
+                ("טרמינל", "החלון השחור שמקלידים בו פקודות. הדרך הבסיסית"),
+                ("תוסף VS Code", "חלון שיחה לצד הקבצים, כולל בקרסר ובעורכים דומים"),
+                ("JetBrains", "תוסף לעורכי הקוד של JetBrains"),
+                ("אפליקציה למחשב", "בלי טרמינל בכלל"),
+                ("דפדפן וטלפון", "claude.ai/code, בלי להתקין כלום"),
+            ])}
+            <p class="more-link">רוצים להתחיל בדפדפן? <a href="article-claude-code-online.html">קלוד קוד אונליין</a>. ואיפה עובדים בפועל: <a href="article-what-is-claude-code.html">מה זה קלוד קוד</a>.</p>
+
+            <h2>Claude Code vs Copilot pricing: כמה עולה כל אחד</h2>
+            <p>קלוד קוד כלול במסלולי התשלום של קלוד, ולא במסלול החינמי (<a href="https://claude.com/pricing" target="_blank" rel="noopener">דף המחירים</a>).</p>
+            {plans([
+                ("Free", "0$", "שיחה בלבד", False),
+                ("Pro", "20$", "17$ בתשלום שנתי", True),
+                ("Max", "100$", "פי 5 משימוש Pro", True),
+                ("Ultra", "200$", "הכי הרבה שימוש", True),
+            ])}
+            <p>המחירים של Copilot נקבעים ב-GitHub ומשתנים, ולכן לא העתקנו אותם לכאן. את המחירון העדכני רואים בדף התוכניות של GitHub. השוואת מחיר אמיתית תלויה גם בכמה משתמשים, ולא רק במחיר החודשי.</p>
+            <p class="art-src">נבדק ב-18 בדצמבר 2026 ב<a href="https://claude.com/pricing" target="_blank" rel="noopener">דף המחירים של Anthropic</a>.</p>
+            <p class="more-link">כל המחירים בהרחבה: <a href="article-claude-code-price.html">כמה עולה קלוד קוד</a>. ומה כלול בחינם: <a href="article-claude-free.html">קלוד בחינם</a>.</p>
+
+            <h2>האם Copilot עובד גם עם Claude</h2>
+            <p>כן, בחלק מהתוכניות של Copilot אפשר לבחור דגמים של Anthropic. זה לא הופך אותו לקלוד קוד: הדגם אותו דגם, אבל הכלי עצמו שונה, כי קלוד קוד הוא אפליקציה של Anthropic שבנויה סביב עבודה עצמאית על פרויקט.</p>
+            <div class="note-box"><b>חשוב לדעת:</b> מה זמין באיזו תוכנית של Copilot משתנה. בודקים בדף של GitHub לפני שמשלמים.</div>
+
+            <h2>Claude Code או Copilot לעבודה עם GitHub</h2>
+            <p>קלוד קוד מתחבר ל-GitHub: אפשר להפעיל אותו ב-GitHub Actions כדי שיבדוק בקשות שינוי ויסדר נושאים (<a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">מקור</a>). לא צריך לבחור: הרבה אנשים משתמשים ב-GitHub לשמירת הפרויקט וגם בקלוד קוד לעבודה עליו.</p>
+            <p class="more-link">שומרים את הפרויקט ב-GitHub? <a href="article-github-backup.html">איך מגבים פרויקטים</a>.</p>
+
+            <h2>מה מתאים למי שלא מתכנת</h2>
+            {steps([
+                ("אם אתם רוצים לבנות אתר או אפליקציה", ['קלוד קוד. מתארים במילים, ומקבלים תוצאה. <a href="article-build-website-with-ai.html">בניית אתר עם AI</a>.']),
+                ("אם אתם מתכנתים שכותבים כל יום בעורך", ["Copilot נוח כי הוא כבר שם. אפשר גם לשלב עם קלוד קוד."]),
+                ("אם אתם לא בטוחים", ["מתחילים בקלוד החינמי, ועוברים לקלוד קוד כשרוצים לבנות."]),
+            ])}
+            <p class="more-link">עוד על קרסר וקודקס: <a href="article-claude-code-vs-codex-cursor.html">קלוד קוד, קודקס או קרסר</a>. ובין קלוד לצ'אט: <a href="article-claude-vs-chatgpt.html">קלוד או ChatGPT</a>.</p>
+
+            <h2>שאלות נפוצות</h2>
+            {faq_html([
+                ("מה ההבדל בין Claude Code ל-Copilot?", "קלוד קוד מקבל משימה ועובד עליה לבד. Copilot מציע קוד תוך כדי שמתכנת כותב בעורך."),
+                ("מה עדיף, Claude Code או Copilot?", "למי שלא מתכנת: קלוד קוד. למתכנת שיושב בעורך כל היום: Copilot הוא נוח, וקלוד קוד מוסיף עבודה עצמאית על משימות גדולות."),
+                ("Claude Code vs Copilot pricing: מה זול יותר?", "קלוד קוד מ-20$ לחודש (17$ בשנתי). את המחיר של Copilot בודקים בדף של GitHub, כי הוא משתנה."),
+                ("אפשר להשתמש ב-Claude Code ב-VS Code?", 'כן. יש תוסף ל-VS Code, וגם לקרסר ולעורכים דומים. <a href="article-claude-code-vs-codex-cursor.html">עוד על קרסר</a>.'),
+                ("האם קלוד קוד בחינם?", 'לא במסלול Free. הוא כלול ב-Pro ומעלה. <a href="article-claude-code-price.html">כל המחירים</a>.'),
+                ("איפה לומדים קלוד קוד בעברית?", 'ב<a href="course.html">קורס קלוד קוד בחינם ובעברית</a>, או ב<a href="guide-1.html">מדריך הכתוב</a>.'),
+            ])}
+            <p class="more-link">רוצים ללמוד צעד אחרי צעד? <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>, או <a href="guide-1.html">המדריך הכתוב</a>.</p>
+            <p class="art-src">מקורות: <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">התיעוד של קלוד קוד</a>, <a href="https://code.claude.com/docs/en/vs-code" target="_blank" rel="noopener">קלוד קוד ב-VS Code</a>, <a href="https://claude.com/pricing" target="_blank" rel="noopener">דף המחירים של Anthropic</a>. נבדק ב-18 בדצמבר 2026.</p>""",
+    seo_title="Claude Code או Copilot: ההבדל, המחיר ומה לבחור",
+    lead="קלוד קוד עובד על משימה לבד, ו-Copilot מציע שורות בתוך עורך הקוד. הנה איפה כל אחד עובד, כמה עולה קלוד קוד, ומה מתאים למי שלא מתכנת.",
+    visual=ILL_COP,
     date="18 בדצמבר 2026",
 )
 
