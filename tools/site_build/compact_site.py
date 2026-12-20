@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "128"
+CSS_VERSION = "129"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -3183,7 +3183,7 @@ build_article(
                 ("לזכור אתכם", "הוא זוכר דברים משיחות קודמות, ככה שלא צריך להציג את עצמכם כל פעם"),
                 ("לבנות", "את זה עושים עם קלוד קוד, הכלי של אותה חברה שבונה אתרים. <a href=\"article-what-is-claude-code.html\">מה זה קלוד קוד</a>"),
             ])}
-            <p>כל אלה, חוץ מהשורה האחרונה, נמצאים במסלול החינמי (<a href="https://claude.com/pricing" target="_blank" rel="noopener">מקור</a>). <a href="guide-2.html">מתי משתמשים בקלוד ומתי בקלוד קוד</a>. ומשימות משרדיות שקלוד עושה לבד: <a href="article-claude-code-vs-cowork.html">מה זה Cowork ובמה הוא שונה מקלוד קוד</a>. ומה זה סוכן? <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>. ומה ההבדל בין קלוד לצ'אט אחר: <a href="article-claude-vs-chatgpt.html">קלוד או ChatGPT</a>. ורוצים לבנות אתר? <a href="article-build-website-with-ai.html">בניית אתר עם AI</a>. ואפליקציה? <a href="article-build-app-with-ai.html">בניית אפליקציה עם AI</a>. ובעברית? <a href="article-claude-in-hebrew.html">קלוד בעברית</a>. ומה כלול בחינם? <a href="article-claude-free.html">קלוד בחינם</a>.</p>
+            <p>כל אלה, חוץ מהשורה האחרונה, נמצאים במסלול החינמי (<a href="https://claude.com/pricing" target="_blank" rel="noopener">מקור</a>). <a href="guide-2.html">מתי משתמשים בקלוד ומתי בקלוד קוד</a>. ומשימות משרדיות שקלוד עושה לבד: <a href="article-claude-code-vs-cowork.html">מה זה Cowork ובמה הוא שונה מקלוד קוד</a>. ומה זה סוכן? <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>. ומה ההבדל בין קלוד לצ'אט אחר: <a href="article-claude-vs-chatgpt.html">קלוד או ChatGPT</a>. ורוצים לבנות אתר? <a href="article-build-website-with-ai.html">בניית אתר עם AI</a>. ואפליקציה? <a href="article-build-app-with-ai.html">בניית אפליקציה עם AI</a>. ובעברית? <a href="article-claude-in-hebrew.html">קלוד בעברית</a>. ומה כלול בחינם? <a href="article-claude-free.html">קלוד בחינם</a>. ויש גם עוזר אישי: <a href="article-claude-duet.html">קלוד דואט</a>.</p>
 
             <h2>איפה משתמשים בו</h2>
             {table(["איפה", "איך נכנסים", "למה זה טוב"], [
@@ -4471,6 +4471,7 @@ build_article(
                 ("סוכן AI בעברית אפשרי?", "כן. קלוד מבין ועונה בעברית, וההוראות לסוכן יכולות להיות בעברית."),
                 ("אפשר ליצור סוכן AI בוואטסאפ?", "זה דורש חיבור חיצוני לוואטסאפ, וזה כבר שלב מתקדם. מומלץ קודם לבנות סוכן שעובד על קבצים, ורק אחר כך לחבר אפליקציות."),
             ])}
+            <p class="more-link">סוכן אישי שמתחיל לעבוד לפני שמבקשים: <a href="article-claude-duet.html">קלוד דואט</a>.</p>
             <p class="more-link">רוצים ללמוד צעד אחרי צעד? <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>, או <a href="guide-18.html">איך כותבים בקשה טובה</a>.</p>
             <p class="art-src">מקורות: <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, <a href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener">Agent SDK overview</a>, <a href="https://claude.com/product/cowork" target="_blank" rel="noopener">Claude Cowork</a>. נבדק ב-13 בדצמבר 2026.</p>"""
 ,
@@ -5508,6 +5509,108 @@ build_article(
     lead="קלוד קוד עובד על משימה לבד, ו-Copilot מציע שורות בתוך עורך הקוד. הנה איפה כל אחד עובד, כמה עולה קלוד קוד, ומה מתאים למי שלא מתכנת.",
     visual=ILL_COP,
     date="18 בדצמבר 2026",
+)
+
+
+ILL_DUET = """<div class="ill ill-dt" aria-hidden="true">
+    <div class="dt-phone">
+        <small>הבוקר, 7:30</small>
+        <div class="dt-msg"><b>דואט</b><p>יש לכם 3 פגישות היום. הכנתי סיכום לכל אחת.</p></div>
+        <div class="dt-msg"><b>דואט</b><p>רוצים שאשלח ללקוח את ההצעה המעודכנת?</p><span class="dt-btns"><em>כן</em><em>עוד לא</em></span></div>
+    </div>
+    <div class="dt-side"><span>מייל</span><span>יומן</span><span>דרייב</span><span>Slack</span></div>
+</div>"""
+
+build_article(
+    "article-claude-duet.html",
+    "קלוד דואט: מה זה, כמה עולה ואיך מתחילים",
+    "קלוד דואט הוא סוכן AI אישי של Anthropic שמתחיל לעבוד לפני שמבקשים. מה הוא עושה, כמה עולה, באילו מסלולים הוא זמין, מה הוא לא יעשה ואיך מתחילים.",
+    5,
+    f"""
+            <h2>מה זה קלוד דואט</h2>
+            <p>קלוד דואט הוא סוכן AI אישי של Anthropic. כותבים לו הודעות כמו לבן אדם, והוא יכול להתחיל לעבוד גם לפני שביקשתם (<a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet" target="_blank" rel="noopener">מרכז העזרה</a>).</p>
+            <p>דמיינו עוזר אישי שמגיע בבוקר, כבר קרא את המיילים והיומן, ומניח לכם על השולחן דף עם מה שחשוב להיום. את הדף הזה דואט שולח כל בוקר. ומה זה בכלל סוכן? <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>.</p>
+            <p class="art-src">דואט הוא אפליקציה נפרדת, לא חלק מהאפליקציה הרגילה של קלוד. הוא משתמש באותו חשבון, אותו זיכרון ואותם סקילים ותוספים.</p>
+
+            <h2>מה קלוד דואט עושה</h2>
+            {rows_html([
+                ("דף בוקר", "כל בוקר הוא שולח סיכום של מה שמחכה לכם"),
+                ("הכנה לפגישות", "לפני פגישה הוא מכין לכם רקע ונקודות"),
+                ("עבודה מראש", "הוא מתחיל משימה בלי שביקשתם, ושואל אתכם לפני צעד רגיש"),
+                ("עבודה גם כשהטלפון סגור", "הוא רץ על מחשב משלו בענן, ולכן ממשיך אחרי שסוגרים את האפליקציה"),
+            ])}
+            <p class="more-link">ההבדל בינו לבין קלוד קוד וקלוד Cowork: <a href="article-claude-code-vs-cowork.html">קלוד קוד או Cowork</a>.</p>
+
+            <h2>איך סוכן AI אישי כמו דואט עובד</h2>
+            {steps([
+                ("מחברים אפליקציות", ["אתם בוחרים בעצמכם מה לחבר, ואפשר לנתק בכל רגע."]),
+                ("הוא קורא ומתכנן", ["הוא עובר על מה שחיברתם ומחליט מה דחוף."]),
+                ("הוא עובד על מחשב משלו", ["יש לו מחשב ודפדפן בענן, לכן הוא יכול להיכנס גם לאתרים שאין להם חיבור מוכן."]),
+                ("הוא שואל לפני צעד רגיש", ["שליחת הודעה חשובה או תשלום עוברים אישור שלכם. אפשר לאשר פעם אחת או להגדיר כלל קבוע."]),
+            ])}
+
+            <h2>כמה עולה קלוד דואט ובאילו מסלולים</h2>
+            <p>אין תשלום נוסף. דואט כלול במסלולים Pro, Max, Ultra ו-Team, והשימוש בו נספר באותה מכסה של המנוי שלכם.</p>
+            {table(["מסלול", "דואט"], [
+                ["Free", "לא כלול"],
+                ["Pro, Max, Ultra", "כלול, בלי תוספת"],
+                ["Team", "כלול, אבל הארגון צריך להפעיל אותו"],
+                ["Enterprise", "לא זמין לכולם, אפשר לבקש גישה מוקדמת"],
+            ])}
+            <p>עבודה שדואט מתחיל לבד נספרת במכסה השבועית ולא במכסת 5 השעות. כשהמכסה נגמרת, דף הבוקר וההודעות נעצרים עד האיפוס. איך עובדת המכסה: <a href="article-claude-usage-credits.html">מנוי, מכסה וקרדיטים בקלוד</a>, וכמה עולים המסלולים: <a href="article-claude-code-price.html">מחירי קלוד</a>.</p>
+            <p class="art-src">נבדק ב-20 בדצמבר 2026 ב<a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener">דף המוצר</a> וב<a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet" target="_blank" rel="noopener">מרכז העזרה</a> של Anthropic.</p>
+
+            <h2>מה אפשר לחבר לקלוד דואט</h2>
+            <p>מרכז העזרה מונה בין השאר Gmail, Google Calendar, Google Drive, Slack, QuickBooks, HubSpot, Docusign ו-Calendly. Anthropic כותבת שיש מעל 15,000 חיבורים ותוספים בשוק של קלוד, ומאתר בלי חיבור דואט יכול להיכנס דרך הדפדפן שלו.</p>
+
+            <h2>מה קלוד דואט לא יעשה</h2>
+            {rows_html([
+                ("קנייה בלי לשאול", "הוא מבקש אישור לפני כל קנייה, ובכל קנייה משתמש בכרטיס חד-פעמי"),
+                ("מסחר בניירות ערך", "אסור, גם אם תאשרו"),
+                ("העברת כסף בין חשבונות", "אסור, גם אם תאשרו"),
+                ("שיחות טלפון והודעות SMS", "הוא לא מתקשר ולא שולח SMS לאחרים"),
+                ("כניסה לחשבון של מישהו אחר", "אסור"),
+            ])}
+            <p>Anthropic גם מזהירה שהוא עלול לטעות בקריאת שרשור או בהערכה של מה דחוף. לכן הצעדים הרגישים עוברים אצלכם.</p>
+
+            <h2>האם קלוד דואט בעברית וזמין בישראל</h2>
+            <p>ישראל נמצאת ברשימת 153 המדינות שבהן דואט זמין. מדינות האיחוד האירופי (EEA), בריטניה ושווייץ עדיין לא ברשימה.</p>
+            <p>עברית לא מוזכרת בשום עמוד רשמי של Anthropic, ולכן לא נכתוב שהיא נתמכת. קלוד עצמו כותב ומבין עברית, וזה מפורט כאן: <a href="article-claude-in-hebrew.html">קלוד בעברית</a>. כדאי לנסות שיחה אחת בעברית ולראות.</p>
+
+            <h2>איפה משתמשים בקלוד דואט</h2>
+            <p>באפליקציה לאייפון ולאנדרואיד, באפליקציה למק (macOS) ובאתר claude.ai/duet. גרסה ל-Windows או ל-Linux לא נמצאה בדפים הרשמיים.</p>
+
+            <h2>איך מתחילים עם קלוד דואט</h2>
+            {steps([
+                ("בודקים שיש לכם מנוי", ["צריך Pro, Max, Ultra או Team. ב-Free דואט לא עובד. <a href='article-claude-free.html'>מה כלול בקלוד בחינם</a>."]),
+                ("נכנסים", ["מורידים את האפליקציה, או פותחים claude.ai/duet."]),
+                ("מחברים אפליקציה אחת", ["מתחילים מיומן או ממייל. את השאר מוסיפים אחר כך."]),
+                ("כותבים לו מה חשוב לכם", ["כמו שמסבירים לעוזר חדש. <a href='article-what-is-prompt.html'>איך כותבים בקשה טובה</a>."]),
+            ])}
+            <div class="note-box"><b>מה אנחנו בוחרים:</b> אם כבר יש לכם מנוי Pro, מנסים את דואט עם היומן בלבד, בלי תוספת תשלום. אם אין מנוי, לא משלמים בשבילו, ובינתיים מתחילים עם <a href="course.html">הקורס החינמי</a>.</div>
+
+            <h2>קלוד דואט או קלוד רגיל</h2>
+            {duo([
+                ("קלוד רגיל", "מחכה שתשאלו", "עונה כשאתם כותבים. מתאים לשאלות, כתיבה וניתוח."),
+                ("קלוד דואט", "מתחיל לבד", "שולח דף בוקר, מכין לפגישות ושואל לפני צעד רגיש."),
+            ])}
+
+            <h2>שאלות נפוצות</h2>
+            {faq_html([
+                ("מה זה קלוד דואט?", "סוכן AI אישי של Anthropic. כותבים לו כמו לבן אדם, והוא יכול להתחיל לעבוד לפני שביקשתם."),
+                ("כמה עולה קלוד דואט?", "אין תשלום נוסף. הוא כלול ב-Pro, Max, Ultra ו-Team, ונספר במכסה של המנוי."),
+                ("האם קלוד דואט בחינם?", "לא. במסלול Free הוא לא כלול."),
+                ("איך מפעילים סוכן AI אישי?", "מורידים את דואט או נכנסים ל-claude.ai/duet, מחברים אפליקציה אחת, וכותבים לו מה חשוב לכם."),
+                ("האם קלוד דואט עובד בעברית?", "לא נמצא אזכור רשמי לעברית. קלוד עצמו עובד בעברית, ומומלץ לנסות."),
+                ("האם קלוד דואט זמין בישראל?", "כן, ישראל ברשימת המדינות שבהן הוא זמין."),
+                ("על איזה דגם דואט רץ?", "ברירת המחדל היא Claude Opus 5.5. ב-Max ו-Ultra אפשר לעבור ל-Fable 5.2."),
+                ("מה ההבדל בין דואט לסוכן AI רגיל?", "סוכן רגיל מחכה למשימה. דואט שולח דף בוקר ופותח משימות בעצמו, ושואל אתכם לפני צעד רגיש. <a href='article-what-is-ai-agent.html'>עוד על סוכנים</a>."),
+            ])}
+            <p class="art-src">מקורות: <a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener">דף המוצר</a>, <a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted" target="_blank" rel="noopener">ההודעה מ-10 בדצמבר 2026</a>, <a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet" target="_blank" rel="noopener">מרכז העזרה</a>. נבדק ב-20 בדצמבר 2026.</p>""",
+    seo_title="קלוד דואט: מה זה, כמה עולה ואיך מתחילים",
+    lead="קלוד דואט הוא סוכן AI אישי של Anthropic. הוא שולח דף בוקר, מכין לפגישות ומתחיל משימות לפני שביקשתם. הוא כלול ב-Pro ומעלה, בלי תוספת תשלום.",
+    visual=ILL_DUET,
+    date="20 בדצמבר 2026",
 )
 
 

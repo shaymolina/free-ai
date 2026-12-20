@@ -1130,3 +1130,19 @@ body { font-size: 14.5px; }
 .cp-line i:nth-child(3) { width: 45%; }
 .cp-c em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--brand-strong); }
 @media (prefers-reduced-motion: reduce) { .cp-ask, .cp-c { animation: none; } }
+
+/* איור קלוד דואט */
+.ill-dt { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 12px; }
+.dt-phone { background: var(--bg); border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line-2); padding: 12px; display: grid; gap: 8px; }
+.dt-phone small { font-size: 12px; font-weight: 700; color: var(--soft); }
+.dt-msg { background: var(--bg); border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line-2); padding: 9px 11px; display: grid; gap: 4px; animation: ill-up .6s cubic-bezier(.2,.8,.2,1) both .4s; }
+.dt-msg:nth-of-type(2) { animation-delay: .9s; box-shadow: inset 0 0 0 1.5px var(--brand-strong); }
+.dt-msg b { font-size: 13px; color: var(--brand-strong); }
+.dt-msg p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink); }
+.dt-btns { display: flex; gap: 6px; }
+.dt-btns em { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); }
+.dt-btns em:first-child { background: var(--brand-strong); color: #fff; box-shadow: none; }
+.dt-side { display: grid; gap: 6px; }
+.dt-side span { font-size: 13px; font-weight: 600; color: var(--ink); padding: 7px 10px; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line-2); background: var(--bg); }
+@media (max-width: 520px) { .ill-dt { grid-template-columns: minmax(0, 1fr); } .dt-side { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { .dt-msg { animation: none; } }

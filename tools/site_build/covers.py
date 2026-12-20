@@ -207,6 +207,7 @@ ART = {
     "article-claude-context-window": dict(bg="linear-gradient(160deg,#2F6F8F,#2B1810)", pattern="field", stroke="#FFE7D6", op=(.15, .6, .2), n=36, width=.9),
     "article-google-search-console": dict(bg="linear-gradient(160deg,#2F6F8F,#E6BB35)", pattern="sweep", stroke="#FFE7D6", op=(.12, .6, .2)),
     "article-what-is-claude-design": dict(bg="linear-gradient(160deg,#1E6F7A,#E6BB35)", pattern="sweep", stroke="#FFE7D6", op=(.12, .6, .2)),
+    "article-claude-duet": dict(bg="linear-gradient(160deg,#C2603F,#2F6F8F)", pattern="fan", stroke="#FFE7D6", op=(.12, .6, .2)),
     "article-claude-free": dict(bg="linear-gradient(160deg,#2E7D5B,#E6BB35)", pattern="field", stroke="#FFE7D6", op=(.15, .6, .2), n=36, width=.9),
     "article-claude-code-vs-copilot": dict(bg="linear-gradient(160deg,#2F6F8F,#C2603F)", pattern="sweep", stroke="#FFE7D6", op=(.12, .6, .2)),
     "article-claude-usage-credits": dict(bg="linear-gradient(160deg,#C2603F,#2E5E4E)", pattern="sweep", stroke="#FFE7D6", op=(.12, .6, .2)),
