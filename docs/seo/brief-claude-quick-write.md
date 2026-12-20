@@ -7,4 +7,3 @@
 H2: מה זה / מה צריך / איך מפעילים / שלושת המקשים / דוגמאות / עברית / איפה לא עובד / פרטיות / Quick write או Quick entry / שאלות נפוצות
 קישורים יוצאים: claude-free, what-is-prompt, claude-in-hebrew, claude-usage-credits, course
 קישורים נכנסים: article-claude-in-hebrew, article-what-is-claude, עמוד המאמרים
-מקור הרעיון: ריל באינסטגרם (DhI_tWMI3JB) שהראה את הפיצ'ר עובד בעברית.
