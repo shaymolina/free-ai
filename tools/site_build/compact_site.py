@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "129"
+CSS_VERSION = "130"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -3183,7 +3183,7 @@ build_article(
                 ("לזכור אתכם", "הוא זוכר דברים משיחות קודמות, ככה שלא צריך להציג את עצמכם כל פעם"),
                 ("לבנות", "את זה עושים עם קלוד קוד, הכלי של אותה חברה שבונה אתרים. <a href=\"article-what-is-claude-code.html\">מה זה קלוד קוד</a>"),
             ])}
-            <p>כל אלה, חוץ מהשורה האחרונה, נמצאים במסלול החינמי (<a href="https://claude.com/pricing" target="_blank" rel="noopener">מקור</a>). <a href="guide-2.html">מתי משתמשים בקלוד ומתי בקלוד קוד</a>. ומשימות משרדיות שקלוד עושה לבד: <a href="article-claude-code-vs-cowork.html">מה זה Cowork ובמה הוא שונה מקלוד קוד</a>. ומה זה סוכן? <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>. ומה ההבדל בין קלוד לצ'אט אחר: <a href="article-claude-vs-chatgpt.html">קלוד או ChatGPT</a>. ורוצים לבנות אתר? <a href="article-build-website-with-ai.html">בניית אתר עם AI</a>. ואפליקציה? <a href="article-build-app-with-ai.html">בניית אפליקציה עם AI</a>. ובעברית? <a href="article-claude-in-hebrew.html">קלוד בעברית</a>. ומה כלול בחינם? <a href="article-claude-free.html">קלוד בחינם</a>. ויש גם עוזר אישי: <a href="article-claude-duet.html">קלוד דואט</a>. ולהקליד בקול בכל מקום במחשב: <a href="article-claude-quick-write.html">Quick write</a>.</p>
+            <p>כל אלה, חוץ מהשורה האחרונה, נמצאים במסלול החינמי (<a href="https://claude.com/pricing" target="_blank" rel="noopener">מקור</a>). <a href="guide-2.html">מתי משתמשים בקלוד ומתי בקלוד קוד</a>. ומשימות משרדיות שקלוד עושה לבד: <a href="article-claude-code-vs-cowork.html">מה זה Cowork ובמה הוא שונה מקלוד קוד</a>. ומה זה סוכן? <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>. ומה ההבדל בין קלוד לצ'אט אחר: <a href="article-claude-vs-chatgpt.html">קלוד או ChatGPT</a>. ורוצים לבנות אתר? <a href="article-build-website-with-ai.html">בניית אתר עם AI</a>. ואפליקציה? <a href="article-build-app-with-ai.html">בניית אפליקציה עם AI</a>. ובעברית? <a href="article-claude-in-hebrew.html">קלוד בעברית</a>. ומה כלול בחינם? <a href="article-claude-free.html">קלוד בחינם</a>. ויש גם עוזר אישי: <a href="article-claude-duet.html">קלוד דואט</a>. ורוצים תמונות? <a href="article-can-claude-create-images.html">האם קלוד יכול ליצור תמונות</a>. ולהקליד בקול בכל מקום במחשב: <a href="article-claude-quick-write.html">Quick write</a>.</p>
 
             <h2>איפה משתמשים בו</h2>
             {table(["איפה", "איך נכנסים", "למה זה טוב"], [
@@ -5080,7 +5080,7 @@ build_article(
                 ["כמה שימוש", "מוגבל, מתאפס כל כמה שעות", "יותר"],
             ])}
             <p class="art-src">נבדק ב-16 בדצמבר 2026 ב<a href="https://claude.com/pricing" target="_blank" rel="noopener">דף המחירים של Anthropic</a>.</p>
-            <p class="more-link">כל הפרטים על המסלול החינמי: <a href="article-claude-free.html">קלוד בחינם</a>. ומה זה קלוד: <a href="article-what-is-claude.html">הסבר פשוט</a>. והמחירים: <a href="article-claude-code-price.html">כמה עולה קלוד קוד</a>.</p>
+            <p class="more-link">כל הפרטים על המסלול החינמי: <a href="article-claude-free.html">קלוד בחינם</a>. ומה זה קלוד: <a href="article-what-is-claude.html">הסבר פשוט</a>. והמחירים: <a href="article-claude-code-price.html">כמה עולה קלוד קוד</a>. ומה עם תמונות? <a href="article-can-claude-create-images.html">האם קלוד יכול ליצור תמונות</a>.</p>
 
             <h2>יש קלוד בעברית? מה עם הממשק</h2>
             <p>התשובה כפולה. השיחה בעברית עובדת. אבל התפריטים והכפתורים של האפליקציה לא תורגמו: בין שפות התצוגה שמרכז העזרה של קלוד מונה אין עברית (<a href="https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language" target="_blank" rel="noopener">מקור</a>).</p>
@@ -5283,7 +5283,7 @@ build_article(
                 ("בקלוד קוד", "כותבים <code>/design</code>, באפליקציה למחשב או בטרמינל"),
                 ("באפליקציה בטלפון", "מבקשים עיצוב ומחכים לתוצאה בלשונית Artifacts. עריכה אפשר גם שם, אבל שיתוף רק באתר או במחשב"),
             ])}
-            <p class="more-link">ועוד על ההבדל בין הצ'אט לקלוד קוד: <a href="article-claude-code-vs-claude-chat.html">קלוד קוד או קלוד בצ'אט</a>.</p>
+            <p class="more-link">ועוד על ההבדל בין הצ'אט לקלוד קוד: <a href="article-claude-code-vs-claude-chat.html">קלוד קוד או קלוד בצ'אט</a>. ורוצים שקלוד ייצור תמונה? <a href="article-can-claude-create-images.html">מה הוא כן יכול</a>.</p>
 
             <h2>האם Claude Design בחינם, וכמה הוא עולה</h2>
             <p>אין מחיר נפרד. הוא זמין בכל המסלולים, כולל החינמי, ודולק כברירת מחדל (<a href="https://support.claude.com/en/articles/14604416-get-started-with-claude-design" target="_blank" rel="noopener">מרכז העזרה</a>). העבודה נספרת מהמכסה של החשבון, כמו כל שיחה אחרת.</p>
@@ -5742,6 +5742,86 @@ def build_soon():
 {home_mint.footer(CHAPTERS, ARTICLES, READY)}'''
     (SITE / "soon.html").write_text(page("הקורס בשיפוצים – תכף חוזרים | Free AI", "משפצים את הקורס ותכף חוזרים. הקורס נשאר בחינם.", body, css="home.css"))
     print("soon.html done")
+
+
+ILL_IMG = """<div class="ill ill-im" aria-hidden="true">
+    <div class="im-ask"><small>הבקשה</small><span>"תצייר לי תמונה של חתול"</span></div>
+    <div class="im-pair">
+        <div class="im-box im-no"><b>יוצר תמונה</b><div class="im-pic"></div><em>לא</em></div>
+        <div class="im-box im-yes"><b>מבין תמונה</b><div class="im-pic"></div><em>כן</em></div>
+    </div>
+    <div class="vb-fix im-do"><span>את התמונה עצמה מייצר כלי אחר</span><b>קלוד עוזר סביבה ✓</b></div>
+</div>"""
+
+build_article(
+    "article-can-claude-create-images.html",
+    "האם קלוד יכול ליצור תמונות וסרטונים? מה כן ומה לא",
+    "קלוד לא יוצר ולא עורך תמונות, והוא לא מכין סרטונים מתיאור. מה הוא כן עושה עם תמונות, מה אפשר לקבל ממנו במקום (עיצובים, שקופיות, אנימציה), ואיך מקבלים תמונה בכל זאת.",
+    4,
+    f"""
+            <h2>האם קלוד יכול ליצור תמונות</h2>
+            <p>לא. קלוד קורא תמונות ומבין אותן, אבל לא מייצר תמונה חדשה. כך Anthropic עונה על זה בתיעוד הרשמי: קלוד הוא מודל שמבין תמונות בלבד, והוא לא יוצר, לא עורך ולא משנה אותן (<a href="https://platform.claude.com/docs/en/build-with-claude/vision" target="_blank" rel="noopener">התיעוד</a>).</p>
+            <p>דמיינו מבקר אמנות מעולה. הוא מסתכל על ציור ויכול לספר לכם מה יש בו, מה חסר ואיך לשפר אותו. אבל הוא לא מחזיק מכחול. אם תבקשו ממנו "תצייר לי חתול", הוא יסביר לכם מה אפשר לעשות במקום.</p>
+
+            <h2>האם קלוד יודע ליצור סרטונים</h2>
+            <p>גם לא. קלוד לא מכין סרטון מתיאור כמו "סרטון של חוף בשקיעה". מה שכן קיים הוא Claude Motion: כלי שמזיז דברים שכבר יש לכם, כמו גרפים, טקסט, צורות ותמונות, ואתם משנים בו כל מילה, מספר או תזמון.</p>
+            <p>Motion זמין היום רק ב-Team וב-Enterprise (<a href="https://claude.com/changelog" target="_blank" rel="noopener">יומן השינויים</a>). במסלולים האישיים הוא לא כלול.</p>
+
+            <h2>מה קלוד כן עושה עם תמונות</h2>
+            {rows_html([
+                ("מתאר מה יש בתמונה", "מעלים תמונה והוא מספר מה רואים בה"),
+                ("קורא טקסט מתמונה", "צילום של קבלה, שלט או מסמך הופך לטקסט שאפשר להעתיק"),
+                ("מבין גרפים וטבלאות", "שולחים צילום מסך של גרף והוא מסביר מה הוא אומר"),
+                ("נותן משוב", "על עיצוב, על דף נחיתה או על ציור: מה עובד ומה כדאי לשנות"),
+            ])}
+            <p>הוא מקבל קבצי JPEG, PNG, GIF ו-WebP. תמונה מונפשת (GIF שזז) נקראת רק בפריים הראשון, וב-claude.ai כל תמונה יכולה להיות עד 10 מגה. מי שרוצה לדעת איך מתחילים: <a href="article-what-is-claude.html">מה זה קלוד</a>.</p>
+
+            <h2>קלוד עריכת תמונות: אפשר?</h2>
+            <p>לא. הוא לא מסיר רקע, לא מבהיר פנים ולא מוחק אדם מהצילום. גם זה כתוב במפורש: הוא לא עורך ולא משנה תמונות. הוא כן יכול להגיד לכם מה לתקן ולכתוב לכם את ההוראה לכלי עריכה אחר.</p>
+
+            <h2>מה מקבלים מקלוד במקום תמונה</h2>
+            <p>לא הכל תמונה. הרבה ממה שאנשים מחפשים כשהם כותבים "תמונה" הוא בעצם עיצוב, ואת זה קלוד עושה.</p>
+            {table(["מה רוצים", "מה עושים", "באיזה מסלול"], [
+                ["תמונה של חתול, נוף או אדם", "קלוד לא יוצר. צריך כלי תמונות נפרד", "-"],
+                ["דף, שקופיות או עיצוב", "מבקשים מקלוד. <a href='article-what-is-claude-design.html'>Claude Design</a> בונה אותם", "גם Free"],
+                ["גרף, תרשים או דף קטן שרואים מיד", "Artifacts: קלוד בונה והתוצאה מופיעה לצד השיחה", "גם Free"],
+                ["אנימציה לגרף או לטקסט", "Claude Motion", "Team ו-Enterprise"],
+                ["אתר שלם עם תמונות", "<a href='article-build-website-with-ai.html'>בונים אתר עם קלוד קוד</a>, ואת התמונות מביאים מבחוץ", "מנוי בתשלום"],
+            ])}
+            <p class="art-src">מה כלול בכל מסלול: <a href="https://claude.com/pricing" target="_blank" rel="noopener">עמוד המחירים</a>. אצלנו: <a href="article-claude-free.html">מה כלול בקלוד בחינם</a>.</p>
+
+            <h2>איך מקבלים תמונה בכל זאת</h2>
+            {steps([
+                ("מבקשים מקלוד לנסח את הבקשה", ["כותבים לו מה אתם צריכים, והוא מחזיר תיאור מדויק: מה בתמונה, באיזה סגנון, באילו צבעים. <a href='article-what-is-prompt.html'>איך כותבים בקשה טובה</a>."]),
+                ("מדביקים את התיאור בכלי שיוצר תמונות", ["זה כלי אחר, לא קלוד. הוא מחזיר את התמונה."]),
+                ("מחזירים את התמונה לקלוד", ["הוא מסתכל עליה ואומר מה לתקן בתיאור, ואז מנסים שוב."]),
+            ])}
+            <p>יש גם דרך לחבר כלי כזה ישירות אל קלוד, ואז התמונה חוזרת אליו בתוך השיחה. כך עובד חיבור כזה: <a href="article-what-is-mcp.html">מה זה MCP</a>. Anthropic הודיעה ב-18 בדצמבר 2026 שקלוד רואה עכשיו את התמונה עצמה כשכלי מחובר מחזיר אחת, ולא רק שורת טקסט עליה. זה עדיין בבטא ב-API.</p>
+            <div class="note-box"><b>מה אנחנו בוחרים:</b> לעיצובים, שקופיות וגרפים משתמשים בקלוד. לתמונה של משהו אמיתי או דמיוני משתמשים בכלי תמונות נפרד, וקלוד עוזר לכתוב לו את הבקשה. רוצים ללמוד לעבוד עם קלוד מההתחלה? <a href="course.html">הקורס החינמי</a>.</div>
+
+            <h2>קלוד או כלי תמונות</h2>
+            {duo([
+                ("קלוד", "מבין ומסביר", "קורא תמונות, כותב תיאורים, נותן משוב ובונה עיצובים ושקופיות."),
+                ("כלי תמונות נפרד", "מצייר", "מייצר תמונה חדשה מתיאור. את התיאור כדאי לכתוב עם קלוד."),
+            ])}
+
+            <h2>שאלות נפוצות</h2>
+            {faq_html([
+                ("האם קלוד יכול ליצור תמונות?", "לא. Anthropic כותבת שקלוד מבין תמונות בלבד: הוא לא יוצר, לא עורך ולא משנה אותן."),
+                ("האם קלוד יודע לייצר תמונות?", "לא. הוא יודע לתאר תמונה, לקרוא ממנה טקסט ולכתוב לכם בקשה לכלי שיוצר תמונות."),
+                ("קלוד עריכת תמונות: אפשר?", "לא. הוא לא עורך תמונות. הוא כן יכול להגיד מה לתקן."),
+                ("האם קלוד יכול ליצור סרטונים?", "לא מתיאור. קיים Claude Motion שמזיז גרפים, טקסט וצורות, אבל הוא ב-Team וב-Enterprise בלבד."),
+                ("האם קלוד יודע לערוך סרטונים?", "לא מצאנו בדפים הרשמיים של Anthropic עריכת סרטון. הוא כן מבין תמונות, וב-GIF מונפש קורא רק את הפריים הראשון."),
+                ("מה אפשר להעלות לקלוד?", "תמונות JPEG, PNG, GIF ו-WebP. ב-claude.ai עד 10 מגה לתמונה."),
+                ("האם יש משהו שדומה ליצירת תמונות בקלוד?", "יש עיצובים: Claude Design בונה דפים ושקופיות, ו-Artifacts מציגים גרפים ודפים קטנים ליד השיחה. שניהם גם ב-Free. <a href='article-what-is-claude-design.html'>עוד על Claude Design</a>."),
+                ("איך מקבלים תמונה מקלוד?", "אי אפשר. כותבים איתו תיאור, ומדביקים אותו בכלי שיוצר תמונות."),
+            ])}
+            <p class="art-src">מקורות: <a href="https://platform.claude.com/docs/en/build-with-claude/vision" target="_blank" rel="noopener">תיעוד ראייה של Anthropic</a>, <a href="https://claude.com/changelog" target="_blank" rel="noopener">יומן השינויים</a>, <a href="https://claude.com/pricing" target="_blank" rel="noopener">עמוד המחירים</a>. נבדק ב-21 בדצמבר 2026.</p>""",
+    seo_title="האם קלוד יכול ליצור תמונות וסרטונים? מה כן ומה לא",
+    lead="קלוד לא יוצר תמונות ולא עורך אותן, והוא לא מכין סרטונים מתיאור. הוא כן קורא תמונות, בונה עיצובים ושקופיות, והוא עוזר לכתוב בקשה לכלי תמונות.",
+    visual=ILL_IMG,
+    date="21 בדצמבר 2026",
+)
 
 
 build_articles_index()
