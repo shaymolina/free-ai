@@ -1185,3 +1185,19 @@ body { font-size: 14.5px; }
 .im-yes .im-pic::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 18px; background: var(--brand); clip-path: polygon(0 100%, 30% 20%, 55% 70%, 75% 35%, 100% 100%); opacity: .8; }
 .im-do { animation-delay: 1.5s; }
 @media (prefers-reduced-motion: reduce) { .im-ask, .im-pair, .im-do { animation: none; } }
+
+/* איור סוכן AI לעסק */
+.ill-bz { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; }
+.bz-list { display: grid; gap: 8px; }
+.bz-list span { background: var(--bg); border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line-2); padding: 8px 10px; font-size: 13px; line-height: 1.4; color: var(--ink); display: grid; }
+.bz-list b { font-size: 13px; color: var(--brand-strong); }
+.bz-go { display: grid; justify-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--soft); }
+.bz-go i { width: 2px; height: 18px; background: var(--brand-strong); }
+.bz-ok { background: var(--bg); border-radius: var(--r-md); box-shadow: inset 0 0 0 1.5px var(--brand-strong); padding: 12px; display: grid; gap: 6px; animation: ill-up .6s cubic-bezier(.2,.8,.2,1) both .5s; }
+.bz-ok small { font-size: 12px; font-weight: 700; color: var(--soft); }
+.bz-ok p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink); }
+.bz-btns { display: flex; gap: 6px; }
+.bz-btns em { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); }
+.bz-btns em:first-child { background: var(--brand-strong); color: #fff; box-shadow: none; }
+@media (max-width: 520px) { .ill-bz { grid-template-columns: minmax(0, 1fr); } .bz-go { grid-auto-flow: column; justify-content: center; } .bz-go i { width: 18px; height: 2px; } }
+@media (prefers-reduced-motion: reduce) { .bz-ok { animation: none; } }

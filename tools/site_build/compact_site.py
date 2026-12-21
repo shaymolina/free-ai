@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "130"
+CSS_VERSION = "131"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -3183,7 +3183,7 @@ build_article(
                 ("לזכור אתכם", "הוא זוכר דברים משיחות קודמות, ככה שלא צריך להציג את עצמכם כל פעם"),
                 ("לבנות", "את זה עושים עם קלוד קוד, הכלי של אותה חברה שבונה אתרים. <a href=\"article-what-is-claude-code.html\">מה זה קלוד קוד</a>"),
             ])}
-            <p>כל אלה, חוץ מהשורה האחרונה, נמצאים במסלול החינמי (<a href="https://claude.com/pricing" target="_blank" rel="noopener">מקור</a>). <a href="guide-2.html">מתי משתמשים בקלוד ומתי בקלוד קוד</a>. ומשימות משרדיות שקלוד עושה לבד: <a href="article-claude-code-vs-cowork.html">מה זה Cowork ובמה הוא שונה מקלוד קוד</a>. ומה זה סוכן? <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>. ומה ההבדל בין קלוד לצ'אט אחר: <a href="article-claude-vs-chatgpt.html">קלוד או ChatGPT</a>. ורוצים לבנות אתר? <a href="article-build-website-with-ai.html">בניית אתר עם AI</a>. ואפליקציה? <a href="article-build-app-with-ai.html">בניית אפליקציה עם AI</a>. ובעברית? <a href="article-claude-in-hebrew.html">קלוד בעברית</a>. ומה כלול בחינם? <a href="article-claude-free.html">קלוד בחינם</a>. ויש גם עוזר אישי: <a href="article-claude-duet.html">קלוד דואט</a>. ורוצים תמונות? <a href="article-can-claude-create-images.html">האם קלוד יכול ליצור תמונות</a>. ולהקליד בקול בכל מקום במחשב: <a href="article-claude-quick-write.html">Quick write</a>.</p>
+            <p>כל אלה, חוץ מהשורה האחרונה, נמצאים במסלול החינמי (<a href="https://claude.com/pricing" target="_blank" rel="noopener">מקור</a>). <a href="guide-2.html">מתי משתמשים בקלוד ומתי בקלוד קוד</a>. ומשימות משרדיות שקלוד עושה לבד: <a href="article-claude-code-vs-cowork.html">מה זה Cowork ובמה הוא שונה מקלוד קוד</a>. ומה זה סוכן? <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>. ומה ההבדל בין קלוד לצ'אט אחר: <a href="article-claude-vs-chatgpt.html">קלוד או ChatGPT</a>. ורוצים לבנות אתר? <a href="article-build-website-with-ai.html">בניית אתר עם AI</a>. ואפליקציה? <a href="article-build-app-with-ai.html">בניית אפליקציה עם AI</a>. ובעברית? <a href="article-claude-in-hebrew.html">קלוד בעברית</a>. ומה כלול בחינם? <a href="article-claude-free.html">קלוד בחינם</a>. ויש גם עוזר אישי: <a href="article-claude-duet.html">קלוד דואט</a>. ורוצים עוזר לעסק? <a href="article-ai-agent-for-business.html">סוכן AI לעסק</a>. ורוצים תמונות? <a href="article-can-claude-create-images.html">האם קלוד יכול ליצור תמונות</a>. ולהקליד בקול בכל מקום במחשב: <a href="article-claude-quick-write.html">Quick write</a>.</p>
 
             <h2>איפה משתמשים בו</h2>
             {table(["איפה", "איך נכנסים", "למה זה טוב"], [
@@ -4472,6 +4472,7 @@ build_article(
                 ("אפשר ליצור סוכן AI בוואטסאפ?", "זה דורש חיבור חיצוני לוואטסאפ, וזה כבר שלב מתקדם. מומלץ קודם לבנות סוכן שעובד על קבצים, ורק אחר כך לחבר אפליקציות."),
             ])}
             <p class="more-link">סוכן אישי שמתחיל לעבוד לפני שמבקשים: <a href="article-claude-duet.html">קלוד דואט</a>.</p>
+            <p class="more-link">סוכן לעסק קטן, עם חשבוניות ולקוחות: <a href="article-ai-agent-for-business.html">סוכן AI לעסק</a>.</p>
             <p class="more-link">רוצים ללמוד צעד אחרי צעד? <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>, או <a href="guide-18.html">איך כותבים בקשה טובה</a>.</p>
             <p class="art-src">מקורות: <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, <a href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener">Agent SDK overview</a>, <a href="https://claude.com/product/cowork" target="_blank" rel="noopener">Claude Cowork</a>. נבדק ב-13 בדצמבר 2026.</p>"""
 ,
@@ -5820,6 +5821,108 @@ build_article(
     seo_title="האם קלוד יכול ליצור תמונות וסרטונים? מה כן ומה לא",
     lead="קלוד לא יוצר תמונות ולא עורך אותן, והוא לא מכין סרטונים מתיאור. הוא כן קורא תמונות, בונה עיצובים ושקופיות, והוא עוזר לכתוב בקשה לכלי תמונות.",
     visual=ILL_IMG,
+    date="21 בדצמבר 2026",
+)
+
+
+ILL_BZ = """<div class="ill ill-bz" aria-hidden="true">
+    <div class="bz-list">
+        <span><b>חשבונית</b>ממתינה 12 ימים</span>
+        <span><b>ליד חדש</b>שאל על מחיר</span>
+        <span><b>סוף חודש</b>דוח לרואה החשבון</span>
+    </div>
+    <div class="bz-go"><i></i>סוכן AI מכין<i></i></div>
+    <div class="bz-ok">
+        <small>טיוטה מוכנה</small>
+        <p>תזכורת תשלום ל-3 לקוחות</p>
+        <span class="bz-btns"><em>אישור</em><em>שינוי</em></span>
+    </div>
+</div>"""
+
+build_article(
+    "article-ai-agent-for-business.html",
+    "סוכן AI לעסק: מה הוא עושה, כמה עולה ואיך מתחילים",
+    "סוכן AI לעסק הוא עוזר שמטפל בחשבוניות, בלקוחות ובדוחות, ושואל אתכם לפני שהוא שולח או משלם. מה Anthropic מציעה לעסקים קטנים, מה אפשר לחבר, כמה זה עולה ואיך מתחילים.",
+    5,
+    f"""
+            <h2>מה זה סוכן AI לעסק</h2>
+            <p>סוכן AI לעסק הוא עוזר דיגיטלי שמבצע עבודה משרדית במקום שתעשו אותה ידנית: רודף אחרי חשבונית שלא שולמה, עונה לליד חדש, מכין דוח לסוף חודש. את ההחלטה האחרונה אתם מקבלים.</p>
+            <p>דמיינו עובד חדש שעובר על המייל והחשבונות, מכין הכול על שולחן, ומחכה שתחתמו. ומה זה בכלל סוכן? <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>.</p>
+            <p>Anthropic הוציאה לזה חבילה מוכנה ב-13 במאי 2026, בשם Claude for Small Business. היא רצה בתוך Cowork, האפליקציה של קלוד שעובדת על קבצים וכלים שבחרתם (<a href="https://www.anthropic.com/news/claude-for-small-business" target="_blank" rel="noopener">ההודעה של Anthropic</a>).</p>
+
+            <h2>מה סוכן AI יכול לעשות בעסק קטן</h2>
+            <p>Anthropic מציגה 15 תהליכי עבודה מוכנים, בכספים, תפעול, מכירות, שיווק, משאבי אנוש ושירות לקוחות. הנה כמה מהם:</p>
+            {rows_html([
+                ("רדיפה אחרי חשבוניות", "מדרג מי באיחור ומכין תזכורות לאישור שלכם"),
+                ("סגירת חודש", "משווה בין החשבונות, מסמן אי-התאמות ומכין דוח רווח והפסד בשפה פשוטה"),
+                ("דוח שבועי", "סיכום של העסק שמגיע לסלאק כל יום שני בבוקר"),
+                ("לידים", "עונה לפנייה חדשה ומציע מועדים לפגישה"),
+                ("שיווק", "לוח פרסומים לשבועיים וחומרים גרפיים"),
+                ("הצעת מחיר", "בונה אותה מהודעה קולית ומתמונות"),
+            ])}
+            <p class="art-src">הרשימה מהודעת ההשקה ומדף הפתרונות של Anthropic. הם מדגישים שהתשלום של המשכורות מוכן להגשה שלכם, והסוכן לא מגיש כלום בעצמו.</p>
+
+            <h2>איך סוכן AI לעסקים קטנים עובד</h2>
+            {steps([
+                ("מפעילים את החבילה", ["בתוך Cowork מפעילים את Claude for Small Business. זו התקנה בלחיצה."]),
+                ("מחברים את הכלים", ["מחברים את התוכנות שכבר יש לכם, למשל תוכנת הנהלת חשבונות או מערכת לקוחות."]),
+                ("בוחרים משימה", ["למשל סגירת חודש או רדיפה אחרי חשבוניות."]),
+                ("מאשרים", ["הסוכן מראה תוכנית לפני שהוא פועל. שום דבר לא נשלח, לא מתפרסם ולא משולם בלי אישור שלכם."]),
+                ("מפעילים בלוח זמנים", ["אחרי שהאמנתם בתהליך, קובעים מתי הוא רץ: כל יום שני, בסוף חודש, או כשנכנס ליד חדש."]),
+            ])}
+            <p class="more-link">איך כותבים לסוכן בקשה ברורה: <a href="article-what-is-prompt.html">פרומפט: מה זה ואיך כותבים</a>.</p>
+
+            <h2>מה אפשר לחבר לסוכן AI של עסק</h2>
+            <p>ב-Anthropic מונים בהשקה את QuickBooks, PayPal, HubSpot, Canva, Docusign, Google Workspace ו-Microsoft 365. בדף הפתרונות מופיעים גם Shopify, Stripe, Gusto, Xero, Slack ו-Zapier, ועוד כ-25 חיבורים.</p>
+            <p>אם תוכנה שלכם לא ברשימה, אפשר לעבוד גם מגיליון או ממייל שהעברתם לקלוד. החיבורים עצמם עובדים בשיטה שנקראת MCP: <a href="article-what-is-mcp.html">מה זה MCP</a>.</p>
+            <p class="art-src">נבדק ב-21 בדצמבר 2026 ב<a href="https://www.anthropic.com/news/claude-for-small-business" target="_blank" rel="noopener">הודעת ההשקה</a> וב<a href="https://claude.com/solutions/small-business" target="_blank" rel="noopener">דף הפתרונות לעסקים קטנים</a>.</p>
+
+            <h2>כמה עולה סוכן AI לעסק</h2>
+            <p>על החבילה עצמה אין מחיר בנפרד בדפים של Anthropic. היא רצה בתוך Cowork, ו-Cowork זמין רק במנויים בתשלום. דף הפתרונות כותב: Pro לאדם אחד, Team לעסק עם יותר מאדם אחד, שניהם חודש אחרי חודש.</p>
+            {table(["מצב", "איזה מסלול"], [
+                ["עסק של אדם אחד", "Pro"],
+                ["עסק עם כמה אנשים", "Team"],
+                ["רק רוצים לנסות שיחה", "Free, אבל בלי Cowork"],
+            ])}
+            <p>הסכום המדויק נמצא בדף המחירים של Anthropic ומשתנה, ולכן לא נכתוב אותו כאן: <a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a>. איך המכסה נגמרת: <a href="article-claude-usage-credits.html">מנוי, מכסה וקרדיטים</a>, ומחירי קלוד בעברית: <a href="article-claude-code-price.html">כמה עולה קלוד</a>.</p>
+
+            <h2>מה הסוכן לא יעשה בלי אישור</h2>
+            {rows_html([
+                ("לשלוח מייל ללקוח", "הוא מכין טיוטה, ואתם לוחצים אישור"),
+                ("לשלם", "שום תשלום לא יוצא בלי שאתם מאשרים"),
+                ("להגיש משכורות", "הוא מכין, ואתם מגישים"),
+                ("לראות מה שאין לכם", "הוא רואה רק מה שהחשבון שחיברתם רואה"),
+            ])}
+            <p>אתם בוחרים כמה פעמים הוא שואל. מי שרוצה שליטה מלאה משאיר אישור לכל צעד. רק כשאתם סומכים על תהליך, מעבירים אותו לריצה אוטומטית.</p>
+
+            <h2>האם סוכן AI לעסק עובד בעברית ובישראל</h2>
+            <p>בדפים של Anthropic לא כתוב באילו מדינות החבילה זמינה, ולא באילו שפות. ההשקה והסדנאות שלה היו בערים בארצות הברית. לכן אי אפשר להבטיח לכם שהיא פועלת לעסק ישראלי.</p>
+            <p>קלוד עצמו כותב ומבין עברית: <a href="article-claude-in-hebrew.html">קלוד בעברית</a>. כדאי להתחיל מניסוי קטן, על משימה אחת, לפני שמחברים את כל העסק.</p>
+
+            <h2>צ'אטבוט או סוכן AI לעסק</h2>
+            {duo([
+                ("צ'אטבוט", "עונה", "מחכה לשאלה ועונה עליה. לא נוגע בחשבוניות ולא פותח משימות."),
+                ("סוכן AI", "עובד", "מחובר לכלים שלכם, מתכנן, מכין עבודה ומחכה לאישור."),
+            ])}
+            <p class="more-link">סוכן אישי שמתחיל לעבוד גם לפני שמבקשים: <a href="article-claude-duet.html">קלוד דואט</a>. וההבדל בין הכלים של קלוד: <a href="article-claude-code-vs-cowork.html">קלוד קוד או Cowork</a>.</p>
+
+            <div class="note-box"><b>מה אנחנו בוחרים:</b> מתחילים בתהליך אחד שמעצבן אתכם כל חודש, למשל רדיפה אחרי חשבוניות, ומשאירים אישור לכל צעד. רק אחרי חודש בלי הפתעות מפעילים אותו לבד. ומי שרוצה ללמוד איך לבנות כלים כאלה בעצמו: <a href="course.html">הקורס החינמי</a>.</div>
+
+            <h2>שאלות נפוצות</h2>
+            {faq_html([
+                ("מה זה סוכן AI לעסק?", "עוזר דיגיטלי שמבצע עבודה משרדית בעסק, כמו חשבוניות, לידים ודוחות, ומחכה לאישור שלכם לפני שהוא שולח או משלם."),
+                ("סוכן AI לעסקים קטנים: מה יש היום?", "Anthropic הוציאה ב-13 במאי 2026 את Claude for Small Business, חבילה של חיבורים ו-15 תהליכי עבודה מוכנים שרצה בתוך Cowork."),
+                ("כמה עולה סוכן AI לעסק?", "אין מחיר נפרד לחבילה. צריך מנוי בתשלום: Pro לאדם אחד או Team לכמה אנשים. המחיר המעודכן בדף המחירים של Anthropic."),
+                ("איך מתחילים עם סוכן AI בעסק?", "מפעילים את החבילה ב-Cowork, מחברים תוכנה אחת, בוחרים משימה אחת ומאשרים את התוכנית שהסוכן מציג."),
+                ("האם סוכן AI יכול לשלם או לשלוח מיילים בלי אישור?", "לא כשהוא במצב אישור. כל תהליך מתחיל כך, ואתם מחליטים מתי להעביר אותו לריצה אוטומטית."),
+                ("אפשר להשתמש בו בעברית?", "קלוד כותב ומבין עברית, אבל Anthropic לא כותבת באילו שפות ומדינות החבילה זמינה. כדאי לנסות משימה אחת."),
+                ("מה ההבדל בין סוכן AI לצ'אטבוט?", "צ'אטבוט עונה על שאלות. סוכן מחובר לכלים, מכין עבודה ומחכה לאישור. <a href='article-what-is-ai-agent.html'>עוד על סוכנים</a>."),
+                ("אפשר לבנות סוכן לעסק בלי לתכנת?", "כן, בעזרת קלוד קוד ובקשות בעברית. <a href='course.html'>הקורס החינמי</a> מסביר איך."),
+            ])}
+            <p class="art-src">מקורות: <a href="https://www.anthropic.com/news/claude-for-small-business" target="_blank" rel="noopener">Introducing Claude for Small Business</a> (13 במאי 2026), <a href="https://claude.com/solutions/small-business" target="_blank" rel="noopener">Claude for Small Business</a>. נבדק ב-21 בדצמבר 2026.</p>""",
+    seo_title="סוכן AI לעסק: מה הוא עושה, כמה עולה ואיך מתחילים",
+    lead="סוכן AI לעסק מטפל בחשבוניות, בלקוחות ובדוחות, ומחכה לאישור שלכם לפני שהוא שולח או משלם. הנה מה ש-Anthropic מציעה לעסקים קטנים, מה אפשר לחבר וכמה זה עולה.",
+    visual=ILL_BZ,
     date="21 בדצמבר 2026",
 )
 
