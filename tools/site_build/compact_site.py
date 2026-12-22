@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "131"
+CSS_VERSION = "132"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -3183,7 +3183,7 @@ build_article(
                 ("לזכור אתכם", "הוא זוכר דברים משיחות קודמות, ככה שלא צריך להציג את עצמכם כל פעם"),
                 ("לבנות", "את זה עושים עם קלוד קוד, הכלי של אותה חברה שבונה אתרים. <a href=\"article-what-is-claude-code.html\">מה זה קלוד קוד</a>"),
             ])}
-            <p>כל אלה, חוץ מהשורה האחרונה, נמצאים במסלול החינמי (<a href="https://claude.com/pricing" target="_blank" rel="noopener">מקור</a>). <a href="guide-2.html">מתי משתמשים בקלוד ומתי בקלוד קוד</a>. ומשימות משרדיות שקלוד עושה לבד: <a href="article-claude-code-vs-cowork.html">מה זה Cowork ובמה הוא שונה מקלוד קוד</a>. ומה זה סוכן? <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>. ומה ההבדל בין קלוד לצ'אט אחר: <a href="article-claude-vs-chatgpt.html">קלוד או ChatGPT</a>. ורוצים לבנות אתר? <a href="article-build-website-with-ai.html">בניית אתר עם AI</a>. ואפליקציה? <a href="article-build-app-with-ai.html">בניית אפליקציה עם AI</a>. ובעברית? <a href="article-claude-in-hebrew.html">קלוד בעברית</a>. ומה כלול בחינם? <a href="article-claude-free.html">קלוד בחינם</a>. ויש גם עוזר אישי: <a href="article-claude-duet.html">קלוד דואט</a>. ורוצים עוזר לעסק? <a href="article-ai-agent-for-business.html">סוכן AI לעסק</a>. ורוצים תמונות? <a href="article-can-claude-create-images.html">האם קלוד יכול ליצור תמונות</a>. ולהקליד בקול בכל מקום במחשב: <a href="article-claude-quick-write.html">Quick write</a>.</p>
+            <p>כל אלה, חוץ מהשורה האחרונה, נמצאים במסלול החינמי (<a href="https://claude.com/pricing" target="_blank" rel="noopener">מקור</a>). <a href="guide-2.html">מתי משתמשים בקלוד ומתי בקלוד קוד</a>. ומשימות משרדיות שקלוד עושה לבד: <a href="article-claude-code-vs-cowork.html">מה זה Cowork ובמה הוא שונה מקלוד קוד</a>. ומה זה סוכן? <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>. ומה ההבדל בין קלוד לצ'אט אחר: <a href="article-claude-vs-chatgpt.html">קלוד או ChatGPT</a>. ורוצים לבנות אתר? <a href="article-build-website-with-ai.html">בניית אתר עם AI</a>. ואפליקציה? <a href="article-build-app-with-ai.html">בניית אפליקציה עם AI</a>. ובעברית? <a href="article-claude-in-hebrew.html">קלוד בעברית</a>. ומה כלול בחינם? <a href="article-claude-free.html">קלוד בחינם</a>. ויש גם עוזר אישי: <a href="article-claude-duet.html">קלוד דואט</a>. ורוצים עוזר לעסק? <a href="article-ai-agent-for-business.html">סוכן AI לעסק</a>. ושהוא יעבוד לבד לפי שעון? <a href="article-ai-automation.html">אוטומציה עם AI</a>. ורוצים תמונות? <a href="article-can-claude-create-images.html">האם קלוד יכול ליצור תמונות</a>. ולהקליד בקול בכל מקום במחשב: <a href="article-claude-quick-write.html">Quick write</a>.</p>
 
             <h2>איפה משתמשים בו</h2>
             {table(["איפה", "איך נכנסים", "למה זה טוב"], [
@@ -4472,7 +4472,7 @@ build_article(
                 ("אפשר ליצור סוכן AI בוואטסאפ?", "זה דורש חיבור חיצוני לוואטסאפ, וזה כבר שלב מתקדם. מומלץ קודם לבנות סוכן שעובד על קבצים, ורק אחר כך לחבר אפליקציות."),
             ])}
             <p class="more-link">סוכן אישי שמתחיל לעבוד לפני שמבקשים: <a href="article-claude-duet.html">קלוד דואט</a>.</p>
-            <p class="more-link">סוכן לעסק קטן, עם חשבוניות ולקוחות: <a href="article-ai-agent-for-business.html">סוכן AI לעסק</a>.</p>
+            <p class="more-link">סוכן לעסק קטן, עם חשבוניות ולקוחות: <a href="article-ai-agent-for-business.html">סוכן AI לעסק</a>. ומשימות שרצות לבד לפי שעון: <a href="article-ai-automation.html">אוטומציה עם AI</a>.</p>
             <p class="more-link">רוצים ללמוד צעד אחרי צעד? <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>, או <a href="guide-18.html">איך כותבים בקשה טובה</a>.</p>
             <p class="art-src">מקורות: <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, <a href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener">Agent SDK overview</a>, <a href="https://claude.com/product/cowork" target="_blank" rel="noopener">Claude Cowork</a>. נבדק ב-13 בדצמבר 2026.</p>"""
 ,
@@ -5839,6 +5839,20 @@ ILL_BZ = """<div class="ill ill-bz" aria-hidden="true">
     </div>
 </div>"""
 
+ILL_AU = """<div class="ill ill-bz ill-au" aria-hidden="true">
+    <div class="bz-list">
+        <span><b>כל יום ב-8:00</b>סיכום המיילים של אתמול</span>
+        <span><b>כל יום שני</b>דוח שבועי מהגיליון</span>
+        <span><b>1 לחודש</b>חשבוניות שלא שולמו</span>
+    </div>
+    <div class="bz-go"><i></i>קלוד מריץ לבד<i></i></div>
+    <div class="bz-ok">
+        <small>היום, 8:00</small>
+        <p>הסיכום מוכן: 4 מיילים דחופים, 2 פגישות</p>
+        <span class="bz-btns"><em>נפתח</em></span>
+    </div>
+</div>"""
+
 build_article(
     "article-ai-agent-for-business.html",
     "סוכן AI לעסק: מה הוא עושה, כמה עולה ואיך מתחילים",
@@ -5925,6 +5939,96 @@ build_article(
     visual=ILL_BZ,
     date="21 בדצמבר 2026",
 )
+
+
+build_article(
+    "article-ai-automation.html",
+    "אוטומציה עם AI: איך מפעילים משימות לבד עם קלוד, בלי לתכנת",
+    "אוטומציה עם AI היא משימה שקלוד מבצע לבד בשעה שקבעתם: סיכום מיילים, דוח שבועי, מעקב אחרי חשבוניות. איך מפעילים, מה זה עולה ומה לא כדאי להפעיל בלי אישור.",
+    5,
+    f"""
+            <h2>מה זה אוטומציה עם AI</h2>
+            <p>אוטומציה עם AI היא משימה שקלוד עושה לבד, בשעה שקבעתם, בלי שתפתחו שיחה ותבקשו. כותבים את הבקשה פעם אחת, ואחר כך מקבלים את התוצאה כל בוקר או כל יום שני.</p>
+            <p>דמיינו שעון מעורר שלא מעיר אתכם אלא עושה עבודה. אוטומציה רגילה יודעת לעשות רק מה שהגדרתם צעד אחרי צעד. כאן כותבים בעברית מה רוצים, וקלוד מבין לבד איך. ומה זה סוכן? <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>.</p>
+
+            <h2>אוטומציה AI לעסקים: מה אפשר להפעיל</h2>
+            <p>Anthropic מציינת בדף העזרה של Cowork כמה שימושים נפוצים. הנה הם, עם דוגמה לעסק:</p>
+            {rows_html([
+                ("סיכום בוקר", "קלוד עובר על מיילים, יומן והודעות מאתמול, ומכין לכם עמוד אחד"),
+                ("דוח שבועי", "מושך מספרים מהגיליון ומהכלים המחוברים ומסדר אותם לסיכום"),
+                ("מעקב", "בודק כל שבוע מה קורה אצל מתחרים או בנושא שמעניין אתכם"),
+                ("סדר בקבצים", "ממיין ומנקה תיקייה שהתמלאה"),
+                ("עדכון לצוות", "מכין סיכום סטטוס מהכלים שהצוות עובד בהם"),
+            ])}
+            <p class="art-src">הרשימה מ<a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork" target="_blank" rel="noopener">דף העזרה של Anthropic על משימות מתוזמנות ב-Cowork</a>, נבדק ב-22 בדצמבר 2026.</p>
+
+            <h2>איך מפעילים אוטומציה עם AI בקלוד</h2>
+            {steps([
+                ("פותחים שיחה בקלוד", ["אין צורך להתקין שום דבר נוסף. משימות מתוזמנות זמינות בכל המנויים בתשלום."]),
+                ("כותבים מה רוצים ומתי", ["למשל: ״כל יום שני ב-9:00 תסכם את ההודעות של השבוע בערוצי הצוות שלי״."]),
+                ("עונים על שאלות קלוד", ["הוא שואל על התדירות ועל מה בדיוק לעשות, ואז מציג שם, לוח זמנים והוראות."]),
+                ("לוחצים ״Schedule״", ["זהו. המשימה מופיעה ברשימה ״Scheduled״ בתפריט הצד."]),
+                ("בודקים תוצאה ראשונה", ["מריצים אותה פעם אחת ידנית, בודקים שהתוצאה מה שרציתם, ואז משאירים אותה לרוץ."]),
+            ])}
+            <p>אפשר גם להגדיר ידנית: שם, בקשה, מצב אישור, ותדירות. התדירות יכולה להיות כל שעה, כל יום, כל שבוע, בימי חול, או רק כשלוחצים. בכל משימה אפשר גם לבחור מודל ותיקייה.</p>
+            <p class="more-link">איך כותבים בקשה ברורה: <a href="article-what-is-prompt.html">פרומפט: מה זה ואיך כותבים</a>.</p>
+
+            <h2>כלי אוטומציה AI: שלוש דרכים בקלוד קוד</h2>
+            <p>מי שעובד בקלוד קוד מקבל שלוש אפשרויות לתזמון, לפי הטבלה של Anthropic:</p>
+            {table(["", "ענן", "Desktop", "/loop"], [
+                ["איפה רץ", "אצל Anthropic", "במחשב שלכם", "במחשב שלכם"],
+                ["המחשב צריך להיות דלוק", "לא", "כן", "כן"],
+                ["שיחה צריכה להיות פתוחה", "לא", "לא", "כן"],
+                ["גישה לקבצים במחשב", "לא", "כן", "כן"],
+                ["מרווח מינימלי", "שעה", "דקה", "דקה"],
+            ])}
+            <p>משימה בענן יכולה לרוץ לפי שעה, אבל גם לפי קריאה מכלי אחר, או כשמשהו קורה בגיטהאב, למשל כשנפתחת בקשת מיזוג חדשה. התכונה הזאת עדיין בתצוגה מקדימה, כלומר Anthropic עשויה לשנות אותה.</p>
+            <p class="art-src">מקורות: <a href="https://code.claude.com/docs/en/scheduled-tasks" target="_blank" rel="noopener">Run prompts on a schedule</a>, <a href="https://code.claude.com/docs/en/routines" target="_blank" rel="noopener">Automate work with scheduled tasks</a>. נבדק ב-22 בדצמבר 2026.</p>
+            <p class="more-link">ואם רוצים שקלוד קוד יגיב לאירוע, כמו שמירת קובץ: <a href="article-claude-code-hooks.html">Hooks בקלוד קוד</a>.</p>
+
+            <h2>אוטומציה עסקית AI או אוטומציה רגילה</h2>
+            {duo([
+                ("אוטומציה רגילה", "כללים קבועים", "אם קרה X, תעשה Y. מצוין למשימות זהות: העתקת שורה מטופס לגיליון. נשברת כשמשהו משתנה בפורמט."),
+                ("אוטומציה עם AI", "הבנה של הטקסט", "קלוד קורא, מבין ומסכם. מתאים למיילים, הודעות ומסמכים שכל פעם נראים אחרת."),
+            ])}
+            <p>כלים רגילים כמו Zapier מחברים תוכנות זו לזו. קלוד יכול להתחבר אליהם, והחיבורים עובדים בשיטה שנקראת MCP: <a href="article-what-is-mcp.html">מה זה MCP</a>.</p>
+
+            <h2>כמה עולה אוטומציה עם AI</h2>
+            <p>משימות מתוזמנות ב-Cowork כלולות בכל מנוי בתשלום (Pro, Max, Ultra, Team, Enterprise). במסלול החינמי אין. משימות בענן בקלוד קוד זמינות באותם מנויים.</p>
+            <p>כל ריצה נספרת במכסה שלכם, כמו שיחה רגילה. משימה שרצה כל שעה תאכל מהמכסה הרבה יותר ממשימה שרצה פעם בשבוע: <a href="article-claude-usage-credits.html">מנוי, מכסה וקרדיטים</a>. את המחיר המעודכן בודקים ב-<a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a>, ועוד על מסלולים: <a href="article-claude-code-price.html">כמה עולה קלוד</a>.</p>
+
+            <h2>מה לא כדאי להפעיל בלי אישור</h2>
+            {rows_html([
+                ("שליחת מייל ללקוח", "תנו לו להכין טיוטה ושלחו בעצמכם"),
+                ("תשלום", "אף פעם לא לאפשר לשלם בלי אישור"),
+                ("מחיקת קבצים", "קודם מריצים על תיקייה של בדיקה"),
+                ("פרסום ברשת", "טיוטה כן, פרסום אחרי שראיתם"),
+            ])}
+            <p>בהגדרות המשימה יש מצב אישור. אם חיבור מוגדר אצלכם ״Always ask״, משימה מתוזמנת תחכה לתשובה שלכם או תסיים בלי החיבור הזה. לכן מתחילים בקטן: משימה אחת שרק קוראת ומסכמת, ואחרי חודש בלי הפתעות מוסיפים עוד.</p>
+
+            <h2>קורס אוטומציה AI: איך לומדים בחינם</h2>
+            <p>אין צורך בקורס בתשלום כדי להתחיל. מספיק לכתוב לקלוד בעברית מה אתם רוצים ומתי. ומי שרוצה ללמוד את כל התמונה, מההתקנה ועד בניית כלים משלו, ימצא את זה ב<a href="course.html">קורס החינמי של Free AI</a>. והמסלול לעסק קטן: <a href="article-ai-agent-for-business.html">סוכן AI לעסק</a>.</p>
+
+            <div class="note-box"><b>מה אנחנו בוחרים:</b> משימה אחת שחוזרת על עצמה כל שבוע וגוזלת לכם חצי שעה, למשל דוח שבועי. מפעילים אותה ב-Cowork, בודקים את התוצאה הראשונה ביד, ורק אז משאירים אותה לרוץ.</div>
+
+            <h2>שאלות נפוצות</h2>
+            {faq_html([
+                ("מה זה אוטומציה עם AI?", "משימה שקלוד מבצע לבד בשעה שקבעתם, אחרי שכתבתם את הבקשה פעם אחת. למשל סיכום מיילים כל בוקר."),
+                ("איך מפעילים אוטומציה AI לעסקים?", "פותחים שיחה בקלוד, כותבים מה רוצים ובאיזו תדירות, ומאשרים ב-Schedule. צריך מנוי בתשלום."),
+                ("אילו כלי אוטומציה AI יש בקלוד?", "משימות מתוזמנות ב-Cowork, ובקלוד קוד: משימות בענן, משימות ב-Desktop ופקודת /loop."),
+                ("האם המחשב צריך להיות דלוק?", "במשימות ב-Cowork ובענן לא, אלא אם בחרתם תיקייה במחשב, ואז כן. ב-Desktop וב-/loop כן."),
+                ("מה ההבדל בין אוטומציה עסקית AI לאוטומציה רגילה?", "רגילה מריצה כללים קבועים. עם AI קלוד קורא ומבין טקסט שכל פעם שונה, כמו מיילים ומסמכים."),
+                ("יש קורס אוטומציה AI בחינם?", "<a href='course.html'>הקורס החינמי של Free AI</a> מלמד לעבוד עם קלוד מאפס, כולל בניית כלים שחוסכים עבודה."),
+                ("כמה פעמים ביום אפשר להריץ משימה?", "ב-Cowork: כל שעה, יום, שבוע או ידנית. בענן בקלוד קוד המרווח המינימלי הוא שעה. ב-Desktop ו-/loop אפשר כל דקה."),
+                ("אפשר לבנות אוטומציה בלי לתכנת?", "כן. ב-Cowork הכול נעשה בשיחה בעברית. <a href='article-what-is-ai-agent.html'>עוד על סוכנים</a>."),
+            ])}
+            <p class="art-src">מקורות: <a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork" target="_blank" rel="noopener">Schedule recurring tasks in Claude Cowork</a>, <a href="https://code.claude.com/docs/en/routines" target="_blank" rel="noopener">Automate work with scheduled tasks</a>, <a href="https://code.claude.com/docs/en/scheduled-tasks" target="_blank" rel="noopener">Run prompts on a schedule</a>. נבדק ב-22 בדצמבר 2026.</p>""",
+    seo_title="אוטומציה עם AI: איך מפעילים משימות לבד עם קלוד",
+    lead="אוטומציה עם AI היא משימה שקלוד עושה לבד בשעה שקבעתם: סיכום מיילים, דוח שבועי, מעקב אחרי חשבוניות. הנה איך מפעילים, מה זה עולה ומה לא כדאי להשאיר בלי אישור.",
+    visual=ILL_AU,
+    date="22 בדצמבר 2026",
+)
+
 
 
 ILL_56 = """<div class="ill ill-pr" aria-hidden="true">
