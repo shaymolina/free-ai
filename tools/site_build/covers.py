@@ -209,6 +209,7 @@ ART = {
     "article-what-is-claude-design": dict(bg="linear-gradient(160deg,#1E6F7A,#E6BB35)", pattern="sweep", stroke="#FFE7D6", op=(.12, .6, .2)),
     "article-claude-quick-write": dict(bg="linear-gradient(160deg,#2E5E4E,#C2603F)", pattern="fan", stroke="#FFE7D6", op=(.12, .6, .2)),
     "article-can-claude-create-images": dict(bg="linear-gradient(160deg,#8A4FA0,#E6BB35)", pattern="sweep", stroke="#FFE7D6", op=(.12, .6, .2)),
+    "article-whatsapp-ai-agent": dict(bg="linear-gradient(160deg,#2E7D5B,#1E2A44)", pattern="fan", stroke="#FFE7D6", op=(.12, .6, .2)),
     "article-ai-automation": dict(bg="linear-gradient(160deg,#1E6F7A,#D97757)", pattern="sweep", stroke="#FFE7D6", op=(.12, .6, .2)),
     "article-ai-agent-for-business": dict(bg="linear-gradient(160deg,#2E5E4E,#B5651D)", pattern="fan", stroke="#FFE7D6", op=(.12, .6, .2)),
     "article-claude-opus-sonnet-5-6": dict(bg="linear-gradient(160deg,#D97757,#1E2A44)", pattern="hourglass", stroke="#FFE7D6", op=(.12, .6, .2)),

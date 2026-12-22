@@ -3183,7 +3183,7 @@ build_article(
                 ("לזכור אתכם", "הוא זוכר דברים משיחות קודמות, ככה שלא צריך להציג את עצמכם כל פעם"),
                 ("לבנות", "את זה עושים עם קלוד קוד, הכלי של אותה חברה שבונה אתרים. <a href=\"article-what-is-claude-code.html\">מה זה קלוד קוד</a>"),
             ])}
-            <p>כל אלה, חוץ מהשורה האחרונה, נמצאים במסלול החינמי (<a href="https://claude.com/pricing" target="_blank" rel="noopener">מקור</a>). <a href="guide-2.html">מתי משתמשים בקלוד ומתי בקלוד קוד</a>. ומשימות משרדיות שקלוד עושה לבד: <a href="article-claude-code-vs-cowork.html">מה זה Cowork ובמה הוא שונה מקלוד קוד</a>. ומה זה סוכן? <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>. ומה ההבדל בין קלוד לצ'אט אחר: <a href="article-claude-vs-chatgpt.html">קלוד או ChatGPT</a>. ורוצים לבנות אתר? <a href="article-build-website-with-ai.html">בניית אתר עם AI</a>. ואפליקציה? <a href="article-build-app-with-ai.html">בניית אפליקציה עם AI</a>. ובעברית? <a href="article-claude-in-hebrew.html">קלוד בעברית</a>. ומה כלול בחינם? <a href="article-claude-free.html">קלוד בחינם</a>. ויש גם עוזר אישי: <a href="article-claude-duet.html">קלוד דואט</a>. ורוצים עוזר לעסק? <a href="article-ai-agent-for-business.html">סוכן AI לעסק</a>. ושהוא יעבוד לבד לפי שעון? <a href="article-ai-automation.html">אוטומציה עם AI</a>. ורוצים תמונות? <a href="article-can-claude-create-images.html">האם קלוד יכול ליצור תמונות</a>. ולהקליד בקול בכל מקום במחשב: <a href="article-claude-quick-write.html">Quick write</a>.</p>
+            <p>כל אלה, חוץ מהשורה האחרונה, נמצאים במסלול החינמי (<a href="https://claude.com/pricing" target="_blank" rel="noopener">מקור</a>). <a href="guide-2.html">מתי משתמשים בקלוד ומתי בקלוד קוד</a>. ומשימות משרדיות שקלוד עושה לבד: <a href="article-claude-code-vs-cowork.html">מה זה Cowork ובמה הוא שונה מקלוד קוד</a>. ומה זה סוכן? <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>. ומה ההבדל בין קלוד לצ'אט אחר: <a href="article-claude-vs-chatgpt.html">קלוד או ChatGPT</a>. ורוצים לבנות אתר? <a href="article-build-website-with-ai.html">בניית אתר עם AI</a>. ואפליקציה? <a href="article-build-app-with-ai.html">בניית אפליקציה עם AI</a>. ובעברית? <a href="article-claude-in-hebrew.html">קלוד בעברית</a>. ומה כלול בחינם? <a href="article-claude-free.html">קלוד בחינם</a>. ויש גם עוזר אישי: <a href="article-claude-duet.html">קלוד דואט</a>. ורוצים עוזר לעסק? <a href="article-ai-agent-for-business.html">סוכן AI לעסק</a>. ושהוא יעבוד לבד לפי שעון? <a href="article-ai-automation.html">אוטומציה עם AI</a>. ומהטלפון? <a href="article-whatsapp-ai-agent.html">סוכן AI בוואטסאפ</a>. ורוצים תמונות? <a href="article-can-claude-create-images.html">האם קלוד יכול ליצור תמונות</a>. ולהקליד בקול בכל מקום במחשב: <a href="article-claude-quick-write.html">Quick write</a>.</p>
 
             <h2>איפה משתמשים בו</h2>
             {table(["איפה", "איך נכנסים", "למה זה טוב"], [
@@ -4469,9 +4469,10 @@ build_article(
                 ("איך בונים סוכן AI בקלוד?", "הדרך הקלה: מבקשים מקלוד קוד ליצור סוכן. אחר כך מוסיפים הוראות קבועות, סקילים וחיבורים לאפליקציות."),
                 ("אפשר לבנות סוכן AI בלי לדעת לתכנת?", "כן. קלוד קוד כותב את הקבצים בשבילכם, ואתם מתארים בעברית מה הסוכן צריך לעשות."),
                 ("סוכן AI בעברית אפשרי?", "כן. קלוד מבין ועונה בעברית, וההוראות לסוכן יכולות להיות בעברית."),
-                ("אפשר ליצור סוכן AI בוואטסאפ?", "זה דורש חיבור חיצוני לוואטסאפ, וזה כבר שלב מתקדם. מומלץ קודם לבנות סוכן שעובד על קבצים, ורק אחר כך לחבר אפליקציות."),
+                ("אפשר ליצור סוכן AI בוואטסאפ?", "זה דורש חיבור חיצוני לוואטסאפ, וזה כבר שלב מתקדם. הפרטים: <a href='article-whatsapp-ai-agent.html'>סוכן AI בוואטסאפ</a>. מומלץ קודם לבנות סוכן שעובד על קבצים, ורק אחר כך לחבר אפליקציות."),
             ])}
             <p class="more-link">סוכן אישי שמתחיל לעבוד לפני שמבקשים: <a href="article-claude-duet.html">קלוד דואט</a>.</p>
+            <p class="more-link">ורוצים לדבר איתו מהטלפון? <a href="article-whatsapp-ai-agent.html">סוכן AI בוואטסאפ</a>.</p>
             <p class="more-link">סוכן לעסק קטן, עם חשבוניות ולקוחות: <a href="article-ai-agent-for-business.html">סוכן AI לעסק</a>. ומשימות שרצות לבד לפי שעון: <a href="article-ai-automation.html">אוטומציה עם AI</a>.</p>
             <p class="more-link">רוצים ללמוד צעד אחרי צעד? <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>, או <a href="guide-18.html">איך כותבים בקשה טובה</a>.</p>
             <p class="art-src">מקורות: <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, <a href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener">Agent SDK overview</a>, <a href="https://claude.com/product/cowork" target="_blank" rel="noopener">Claude Cowork</a>. נבדק ב-13 בדצמבר 2026.</p>"""
@@ -6029,6 +6030,85 @@ build_article(
     date="22 בדצמבר 2026",
 )
 
+
+
+ILL_WA = """<div class="ill ill-bz ill-au" aria-hidden="true">
+    <div class="bz-list">
+        <span><b>Telegram</b>ערוץ רשמי של Anthropic</span>
+        <span><b>Discord</b>ערוץ רשמי של Anthropic</span>
+        <span><b>iMessage</b>ערוץ רשמי, רק במק</span>
+    </div>
+    <div class="bz-go"><i></i>וואטסאפ? עוד לא<i></i></div>
+    <div class="bz-ok">
+        <small>הודעה לקלוד, מהטלפון</small>
+        <p>תבדוק אם הבנייה במחשב הסתיימה</p>
+        <span class="bz-btns"><em>נשלח</em></span>
+    </div>
+</div>"""
+
+build_article(
+    "article-whatsapp-ai-agent.html",
+    "סוכן AI בוואטסאפ: מה אפשר לעשות היום עם קלוד",
+    "אין חיבור רשמי בין קלוד לוואטסאפ. מה כן קיים: ערוצים רשמיים בטלגרם, דיסקורד ו-iMessage, ותוספים של חברות אחרות לוואטסאפ. מה כדאי לבחור ומה לא לעשות.",
+    5,
+    f"""
+            <h2>סוכן AI בוואטסאפ: מה קיים היום</h2>
+            <p>ל-Anthropic אין חיבור רשמי לוואטסאפ, כלומר אי אפשר להוסיף את קלוד לשיחה בוואטסאפ בלחיצה. מה שיש הוא ערוצים רשמיים לשלוש אפליקציות אחרות, ותוספים של חברות אחרות שמחברים לוואטסאפ על אחריותכם.</p>
+            <p>סוכן הוא עוזר שעושה משימות ולא רק עונה, ובאתר יש עליו הסבר מלא: <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>. כאן נבדוק רק איך מדברים איתו מהטלפון.</p>
+
+            <h2>הערוצים הרשמיים של קלוד קוד</h2>
+            <p>ערוץ הוא דרך לשלוח הודעה לקלוד קוד שרץ במחשב שלכם, ולקבל ממנו תשובה, מהטלפון. Anthropic מציעה שלושה:</p>
+            {rows_html([
+                ("Telegram", "יוצרים בוט דרך BotFather, מתקינים את התוסף ומחברים לפי קוד אישור"),
+                ("Discord", "יוצרים בוט בפורטל המפתחים של Discord ומתקינים את התוסף"),
+                ("iMessage", "קורא את ההודעות במחשב מק ועונה דרכן. בלי בוט ובלי שירות חיצוני"),
+            ])}
+            <p>הערוצים בתצוגה מקדימה (research preview), כלומר Anthropic עשויה לשנות אותם. הם דורשים התחברות עם חשבון claude.ai או מפתח API, ולא עובדים דרך Amazon Bedrock, Google Cloud או Microsoft Foundry. ארגונים בתוכניות Team ו-Enterprise צריכים להפעיל אותם בעצמם.</p>
+            <p class="art-src">מקור: <a href="https://code.claude.com/docs/en/channels" target="_blank" rel="noopener">Push events into a running session with channels</a>. נבדק ב-22 בדצמבר 2026.</p>
+
+            <h2>איך יוצרים סוכן AI בוואטסאפ</h2>
+            <p>יש שתי דרכים, ושתיהן לא של Anthropic:</p>
+            {duo([
+                ("תוסף מוכן", "חיבור של חברה אחרת", "בחנות התוספים של קלוד יש תוספים לוואטסאפ של חברות אחרות. חלקם מסומנים כמאומתים על ידי Anthropic. מתקינים, מחברים את החשבון ומתחילים."),
+                ("בוט משלכם", "בנייה עם קלוד קוד", "מבקשים מקלוד קוד לבנות שירות שמקבל הודעות מוואטסאפ ושולח אותן לקלוד. צריך חשבון עסקי בוואטסאפ ושרת שרץ כל הזמן."),
+            ])}
+            <p>בשתי הדרכים ההודעות שלכם עוברות דרך שירות של צד שלישי. לפני שמחברים, בודקים מה הוא שומר ומי רואה את ההודעות. עם לקוחות זה חשוב במיוחד: <a href="article-ai-agent-for-business.html">סוכן AI לעסק</a>.</p>
+            <p class="art-src">התוספים בחנות: <a href="https://claude.com/marketplace/plugins" target="_blank" rel="noopener">claude.com/marketplace/plugins</a>. נבדק ב-22 בדצמבר 2026.</p>
+
+            <h2>סוכן AI אישי בוואטסאפ: מה מתאים למי</h2>
+            {table(["", "ערוץ רשמי", "תוסף של חברה אחרת", "בוט משלכם"], [
+                ["עובד עם וואטסאפ", "לא", "כן", "כן"],
+                ["מי אחראי", "Anthropic", "החברה שבנתה אותו", "אתם"],
+                ["עלות", "כלול במנוי", "תלוי בתוסף", "שרת וחשבון עסקי"],
+                ["רמת קושי", "קל", "קל", "מתקדם"],
+            ])}
+            <p>אם הטלפון הוא רק דרך להזיז את העבודה במחשב, טלגרם עושה את אותו הדבר, בחינם ובחיבור רשמי. אם הלקוחות שלכם כבר בוואטסאפ ואתם רוצים שיקבלו מענה, בוט משלכם או תוסף מתאימים יותר.</p>
+
+            <h2>מה לא להשאיר בלי אישור</h2>
+            {rows_html([
+                ("מענה ללקוחות", "קודם טיוטות שאתם מאשרים, ורק אחר כך מענה אוטומטי"),
+                ("מחירים והבטחות", "הסוכן לא מתחייב על מחיר או מועד בלי אישור"),
+                ("מידע אישי", "לא שולחים לסוכן מספרי כרטיס, סיסמאות או תעודות זהות"),
+            ])}
+            <p>סוכן ש"מדבר" בשם העסק יכול לטעות. מתחילים בקטן, קוראים את ההודעות הראשונות ביד, ורק אחר כך נותנים לו לעבוד לבד. ועל משימות שרצות לפי שעון, בלי הודעה: <a href="article-ai-automation.html">אוטומציה עם AI</a>.</p>
+
+            <div class="note-box"><b>מה אנחנו בוחרים:</b> מתחילים בערוץ הרשמי של טלגרם, כדי להבין איך זה מרגיש לדבר עם סוכן מהטלפון. ורק אם צריך דווקא וואטסאפ, בודקים תוסף מוכן לפני שבונים בוט משלכם.</div>
+
+            <h2>שאלות נפוצות</h2>
+            {faq_html([
+                ("יש סוכן AI בוואטסאפ של קלוד?", "לא רשמי. Anthropic מציעה ערוצים לטלגרם, דיסקורד ו-iMessage. לוואטסאפ יש רק תוספים של חברות אחרות."),
+                ("איך ליצור סוכן AI בוואטסאפ?", "מתקינים תוסף של חברה אחרת מחנות התוספים, או מבקשים מקלוד קוד לבנות בוט שמחובר לחשבון עסקי בוואטסאפ."),
+                ("מה זה סוכן AI אישי בוואטסאפ?", "עוזר שמקבל הודעה מהטלפון ועושה משימה בשבילכם. עם קלוד זה אפשרי כרגע בערוצים הרשמיים, לא בוואטסאפ עצמו."),
+                ("אפשר לבנות סוכן AI בוואטסאפ בחינם?", "הערוצים הרשמיים כלולים במנוי של קלוד קוד. בוט וואטסאפ דורש לרוב שרת וחשבון עסקי, ולכן יש עלות. <a href='article-claude-code-price.html'>כמה עולה קלוד קוד</a>."),
+                ("האם זה בטוח?", "הערוצים הרשמיים כוללים רשימת מורשים, כך שרק החשבון שלכם יכול לשלוח הודעות. בתוסף של חברה אחרת בודקים בעצמכם מה נשמר."),
+                ("צריך לדעת לתכנת?", "בערוצים הרשמיים ובתוספים לא. בבוט משלכם קלוד קוד כותב את הקוד, ואתם מתארים בעברית מה רוצים: <a href='course.html'>הקורס החינמי</a>."),
+            ])}
+            <p class="art-src">מקורות: <a href="https://code.claude.com/docs/en/channels" target="_blank" rel="noopener">Channels</a>, <a href="https://claude.com/marketplace/plugins" target="_blank" rel="noopener">Claude plugins marketplace</a>. נבדק ב-22 בדצמבר 2026.</p>""",
+    seo_title="סוכן AI בוואטסאפ: מה אפשר לעשות היום עם קלוד",
+    lead="אין חיבור רשמי בין קלוד לוואטסאפ. הנה מה שכן קיים, איך יוצרים סוכן AI בוואטסאפ ואיזו דרך מתאימה למי.",
+    visual=ILL_WA,
+    date="22 בדצמבר 2026",
+)
 
 
 ILL_56 = """<div class="ill ill-pr" aria-hidden="true">
