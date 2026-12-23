@@ -1,0 +1,24 @@
+# SEO runs push their article to a seo branch; this publishes it to the live branch by itself, with no approval step.
+name: seo-auto-publish
+on:
+  push:
+    branches: ['seo-auto', 'seo-auto/**', 'claude/seo-**']
+permissions:
+  contents: write
+concurrency:
+  group: seo-auto-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Merge into the live branch
+        run: |
+          git config user.name "seo-auto-publish"
+          git config user.email "seo-auto-publish@users.noreply.github.com"
+          git checkout claude/modest-mccarthy-4tu0v3
+          git merge --no-edit "origin/${GITHUB_REF_NAME}"
+          git push origin claude/modest-mccarthy-4tu0v3
