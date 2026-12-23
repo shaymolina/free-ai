@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "132"
+CSS_VERSION = "134"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -3183,7 +3183,7 @@ build_article(
                 ("לזכור אתכם", "הוא זוכר דברים משיחות קודמות, ככה שלא צריך להציג את עצמכם כל פעם"),
                 ("לבנות", "את זה עושים עם קלוד קוד, הכלי של אותה חברה שבונה אתרים. <a href=\"article-what-is-claude-code.html\">מה זה קלוד קוד</a>"),
             ])}
-            <p>כל אלה, חוץ מהשורה האחרונה, נמצאים במסלול החינמי (<a href="https://claude.com/pricing" target="_blank" rel="noopener">מקור</a>). <a href="guide-2.html">מתי משתמשים בקלוד ומתי בקלוד קוד</a>. ומשימות משרדיות שקלוד עושה לבד: <a href="article-claude-code-vs-cowork.html">מה זה Cowork ובמה הוא שונה מקלוד קוד</a>. ומה זה סוכן? <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>. ומה ההבדל בין קלוד לצ'אט אחר: <a href="article-claude-vs-chatgpt.html">קלוד או ChatGPT</a>. ורוצים לבנות אתר? <a href="article-build-website-with-ai.html">בניית אתר עם AI</a>. ואפליקציה? <a href="article-build-app-with-ai.html">בניית אפליקציה עם AI</a>. ובעברית? <a href="article-claude-in-hebrew.html">קלוד בעברית</a>. ומה כלול בחינם? <a href="article-claude-free.html">קלוד בחינם</a>. ויש גם עוזר אישי: <a href="article-claude-duet.html">קלוד דואט</a>. ורוצים עוזר לעסק? <a href="article-ai-agent-for-business.html">סוכן AI לעסק</a>. ושהוא יעבוד לבד לפי שעון? <a href="article-ai-automation.html">אוטומציה עם AI</a>. ומהטלפון? <a href="article-whatsapp-ai-agent.html">סוכן AI בוואטסאפ</a>. ורוצים תמונות? <a href="article-can-claude-create-images.html">האם קלוד יכול ליצור תמונות</a>. ולהקליד בקול בכל מקום במחשב: <a href="article-claude-quick-write.html">Quick write</a>.</p>
+            <p>כל אלה, חוץ מהשורה האחרונה, נמצאים במסלול החינמי (<a href="https://claude.com/pricing" target="_blank" rel="noopener">מקור</a>). <a href="guide-2.html">מתי משתמשים בקלוד ומתי בקלוד קוד</a>. ומשימות משרדיות שקלוד עושה לבד: <a href="article-claude-code-vs-cowork.html">מה זה Cowork ובמה הוא שונה מקלוד קוד</a>. ומה זה סוכן? <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>. ומה ההבדל בין קלוד לצ'אט אחר: <a href="article-claude-vs-chatgpt.html">קלוד או ChatGPT</a>. ורוצים לבנות אתר? <a href="article-build-website-with-ai.html">בניית אתר עם AI</a>. ואפליקציה? <a href="article-build-app-with-ai.html">בניית אפליקציה עם AI</a>. ובעברית? <a href="article-claude-in-hebrew.html">קלוד בעברית</a>. ומה כלול בחינם? <a href="article-claude-free.html">קלוד בחינם</a>. ויש גם עוזר אישי: <a href="article-claude-duet.html">קלוד דואט</a>. ורוצים עוזר לעסק? <a href="article-ai-agent-for-business.html">סוכן AI לעסק</a>. ושהוא יעבוד לבד לפי שעון? <a href="article-ai-automation.html">אוטומציה עם AI</a>. ומהטלפון? <a href="article-whatsapp-ai-agent.html">סוכן AI בוואטסאפ</a>. ורוצים תמונות? <a href="article-can-claude-create-images.html">האם קלוד יכול ליצור תמונות</a>. ולהקליד בקול בכל מקום במחשב: <a href="article-claude-quick-write.html">Quick write</a>. ואיך מורידים את האפליקציה? <a href="article-download-claude-desktop.html">הורדת קלוד למחשב</a>.</p>
 
             <h2>איפה משתמשים בו</h2>
             {table(["איפה", "איך נכנסים", "למה זה טוב"], [
@@ -5082,7 +5082,7 @@ build_article(
                 ["כמה שימוש", "מוגבל, מתאפס כל כמה שעות", "יותר"],
             ])}
             <p class="art-src">נבדק ב-16 בדצמבר 2026 ב<a href="https://claude.com/pricing" target="_blank" rel="noopener">דף המחירים של Anthropic</a>.</p>
-            <p class="more-link">כל הפרטים על המסלול החינמי: <a href="article-claude-free.html">קלוד בחינם</a>. ומה זה קלוד: <a href="article-what-is-claude.html">הסבר פשוט</a>. והמחירים: <a href="article-claude-code-price.html">כמה עולה קלוד קוד</a>. ומה עם תמונות? <a href="article-can-claude-create-images.html">האם קלוד יכול ליצור תמונות</a>.</p>
+            <p class="more-link">כל הפרטים על המסלול החינמי: <a href="article-claude-free.html">קלוד בחינם</a>. ומה זה קלוד: <a href="article-what-is-claude.html">הסבר פשוט</a>. והמחירים: <a href="article-claude-code-price.html">כמה עולה קלוד קוד</a>. ומה עם תמונות? <a href="article-can-claude-create-images.html">האם קלוד יכול ליצור תמונות</a>. ורוצים אפליקציה במחשב? <a href="article-download-claude-desktop.html">הורדת קלוד למחשב</a>.</p>
 
             <h2>יש קלוד בעברית? מה עם הממשק</h2>
             <p>התשובה כפולה. השיחה בעברית עובדת. אבל התפריטים והכפתורים של האפליקציה לא תורגמו: בין שפות התצוגה שמרכז העזרה של קלוד מונה אין עברית (<a href="https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language" target="_blank" rel="noopener">מקור</a>).</p>
@@ -5647,7 +5647,7 @@ build_article(
                 ["אפליקציה", "אפליקציית קלוד למחשב, גרסה 19.28495.0 ומעלה"],
                 ["אינטרנט", "חובה. בלי חיבור זה לא עובד"],
             ])}
-            <p>כן, גם במסלול החינמי. מה עוד כלול בו: <a href="article-claude-free.html">קלוד בחינם</a>.</p>
+            <p>כן, גם במסלול החינמי. מה עוד כלול בו: <a href="article-claude-free.html">קלוד בחינם</a>. עוד לא התקנתם את האפליקציה? <a href="article-download-claude-desktop.html">הורדת קלוד למחשב</a>.</p>
 
             <h2>איך מפעילים את Quick Write</h2>
             {steps([
@@ -6191,6 +6191,95 @@ build_article(
     lead="שני מודלים חדשים, אותו מחיר. הנה מה השתפר, איפה הם חלשים יותר ומה מקבלים במתנה לחגים.",
     visual=ILL_56,
     date="22 בדצמבר 2026",
+)
+
+
+ILL_DL = """<div class="ill ill-dl" aria-hidden="true">
+    <div class="dl-page">
+        <small>claude.com/download</small>
+        <span class="dl-btn on">macOS · הורדה</span>
+        <span class="dl-btn">Windows · הורדה</span>
+        <span class="dl-btn">Microsoft Store</span>
+        <span class="dl-btn">Linux · בטא</span>
+    </div>
+    <div class="dl-go"><i></i>פותחים את הקובץ<i></i></div>
+    <div class="dl-app">
+        <div class="dl-tabs"><span class="on">Chat</span><span>Cowork</span><span>Code</span></div>
+        <p>שלום, במה אפשר לעזור?</p>
+        <em>נכנסים עם החשבון</em>
+    </div>
+</div>"""
+
+build_article(
+    "article-download-claude-desktop.html",
+    "הורדת קלוד למחשב: איך מורידים ומתקינים את האפליקציה",
+    "איך מורידים את קלוד למחשב ב-Windows, ב-Mac ובלינוקס: מאיפה, מה הדרישות, כמה צעדים, האם צריך מנוי, ומה ההבדל בין האפליקציה לדפדפן ולטלפון.",
+    4,
+    f"""
+            <h2>הורדת קלוד למחשב: מה מורידים</h2>
+            <p>מורידים את אפליקציית קלוד (Claude Desktop) מהדף הרשמי claude.com/download. היא עובדת ב-Mac, ב-Windows ובלינוקס (בטא), והיא חינמית להורדה ולשימוש בצ'אט, גם בלי מנוי (<a href="https://claude.com/download" target="_blank" rel="noopener">מקור</a>).</p>
+            <p>דמיינו את קלוד כחנות. בדפדפן נכנסים אליה דרך הרחוב. האפליקציה היא קיצור דרך ישר לדלת, עם עוד כמה דברים שרק היא יודעת לעשות.</p>
+
+            <h2>איך מורידים קלוד למחשב, צעד אחרי צעד</h2>
+            {steps([
+                ("נכנסים לדף ההורדה", ["כותבים בדפדפן claude.com/download. אל תורידו ממקום אחר: רק מהאתר של Anthropic."]),
+                ("בוחרים את המחשב שלכם", ["ב-Mac לוחצים על macOS ואז Download. ב-Windows לוחצים על Windows ואז Download."]),
+                ("פותחים את הקובץ שירד", ["ההתקנה מסתיימת בלחיצה. אין צורך לענות על שאלות."]),
+                ("פותחים את קלוד", ["ב-Mac מתיקיית Applications. ב-Windows מתפריט התחל (Start)."]),
+                ("נכנסים לחשבון", ["אין לכם חשבון? <a href='guide-3.html'>כך פותחים חשבון בקלוד</a>."]),
+            ])}
+            <p class="art-src">מקור: <a href="https://support.claude.com/en/articles/10065433-installing-claude-desktop" target="_blank" rel="noopener">Install Claude Desktop</a>. נבדק ב-23 בדצמבר 2026.</p>
+
+            <h2>קלוד למחשב להורדה: מה הדרישות</h2>
+            {table(["מערכת", "מה צריך", "הערה"], [
+                ["Mac", "macOS 13 (Ventura) ומעלה", "קובץ אחד לכל המחשבים, גם עם שבב של אינטל וגם של אפל"],
+                ["Windows", "Windows 10 ומעלה", "יש גרסה למעבד רגיל וגרסה ל-ARM64. אפשר גם דרך Microsoft Store"],
+                ["Linux", "Ubuntu 22.04 או Debian 12 ומעלה", "גרסת בטא. מתקינים בפקודת apt"],
+            ])}
+            <p class="art-src">מקורות: <a href="https://claude.com/download" target="_blank" rel="noopener">דף ההורדה</a>, <a href="https://code.claude.com/docs/en/desktop-quickstart" target="_blank" rel="noopener">Get started with the desktop app</a>. נבדק ב-23 בדצמבר 2026.</p>
+
+            <h2>אפליקציית קלוד למחשב: האם צריך מנוי</h2>
+            <p>לא. האפליקציה זמינה בכל המסלולים, כולל החינמי. אבל לא כל מה שבתוכה פתוח לכולם:</p>
+            {rows_html([
+                ("Chat, שיחה עם קלוד", "בכל המסלולים, גם בחינם"),
+                ("Code, קלוד קוד באפליקציה", "במסלולים בתשלום: Pro, Max, Ultra, Team ו-Enterprise"),
+                ("Cowork, קלוד שעובד על הקבצים שלכם", "במסלולים בתשלום"),
+            ])}
+            <p>מה כלול בחינם ומתי זה נגמר: <a href="article-claude-free.html">קלוד בחינם</a>. ואת המחירים בודקים כאן: <a href="article-claude-code-price.html">כמה עולה קלוד קוד</a>.</p>
+
+            <h2>האפליקציה או הדפדפן: מה עדיף</h2>
+            {duo([
+                ("בדפדפן", "claude.ai, בלי להתקין כלום", "נכנסים מכל מחשב ומתחילים. מתאים לשימוש חד-פעמי או למחשב של מישהו אחר."),
+                ("באפליקציה", "קלוד תמיד קרוב", "היא תמיד זמינה מהמחשב, יש בה כניסה מהירה מכל מקום, והיא יכולה להתחבר לקבצים ולכלים שלכם."),
+            ])}
+            <p>השיחות, הפרויקטים והזיכרון מתעדכנים בין המחשב, הדפדפן והטלפון, כל עוד נכנסתם לאותו חשבון (<a href="https://claude.com/download" target="_blank" rel="noopener">מקור</a>).</p>
+
+            <h2>קלוד לאייפון ולאנדרואיד</h2>
+            <p>לטלפון יש אפליקציה נפרדת. הכי קל להוריד אותה מהדף claude.ai/mobile, או לסרוק את הקוד שמופיע בדף ההורדה. אם מחברים את הטלפון והמחשב, אפשר להתחיל משימה בטלפון ולתת לקלוד במחשב לעבוד עליה (Cowork).</p>
+
+            <h2>קלוד קוד למחשב</h2>
+            <p>קלוד קוד הוא מצב עבודה שבו קלוד בונה ועורך קבצים בתיקייה במחשב שלכם. הוא כבר נמצא בתוך האפליקציה: לוחצים על Code בסרגל הצדדי של האפליקציה. צריך לשם כך מנוי בתשלום.</p>
+            <p>מי שמעדיף לעבוד בטרמינל (החלון השחור של הפקודות) מתקין את קלוד קוד בנפרד: <a href="guide-4.html">התקנת קלוד קוד</a>. ומה זה בכלל: <a href="article-what-is-claude-code.html">מה זה קלוד קוד</a>.</p>
+
+            <h2>אחרי ההתקנה</h2>
+            <div class="note-box"><b>הסרגל הצדדי בצד ימין ב-Windows?</b> יש לזה פתרון: <a href="article-claude-app-sidebar-right.html">הסיידבר של Claude בצד ימין</a>. ועל כתיבה בעברית: <a href="article-claude-in-hebrew.html">קלוד בעברית</a>.</div>
+            <div class="note-box"><b>מה אנחנו בוחרים:</b> מורידים את האפליקציה אם משתמשים בקלוד כל יום, ונשארים בדפדפן אם זה פעם בשבוע.</div>
+
+            <h2>שאלות נפוצות</h2>
+            {faq_html([
+                ("איך מורידים קלוד למחשב?", "נכנסים ל-claude.com/download, בוחרים macOS או Windows, לוחצים Download, פותחים את הקובץ ונכנסים עם החשבון."),
+                ("האם הורדת קלוד למחשב בחינם?", "כן. ההורדה והצ'אט חינמיים. קלוד קוד ו-Cowork באפליקציה דורשים מנוי בתשלום."),
+                ("מה הדרישות להתקנת קלוד על המחשב?", "ב-Mac: macOS 13 ומעלה. ב-Windows: Windows 10 ומעלה. בלינוקס: Ubuntu 22.04 או Debian 12 ומעלה."),
+                ("אפשר להוריד קלוד קוד למחשב?", "כן. הוא נמצא בלשונית Code באפליקציה, וגם אפשר להתקין אותו בטרמינל. צריך מנוי בתשלום."),
+                ("האם יש קלוד לאייפון?", "כן. אפליקציה נפרדת, מהדף claude.ai/mobile או מחנות האפליקציות."),
+                ("מה ההבדל בין האפליקציה לאתר claude.ai?", "אותו קלוד ואותן שיחות. האפליקציה תמיד זמינה מהמחשב, עם כניסה מהירה, ויכולה להתחבר לקבצים ולכלים שלכם."),
+            ])}
+            <p class="more-link">רוצים ללמוד לעבוד עם קלוד קוד מאפס? <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>, או <a href="article-what-is-claude.html">מה זה קלוד</a>.</p>
+            <p class="art-src">מקורות: <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a>, <a href="https://support.claude.com/en/articles/10065433-installing-claude-desktop" target="_blank" rel="noopener">מרכז העזרה</a>, <a href="https://code.claude.com/docs/en/desktop-quickstart" target="_blank" rel="noopener">תיעוד קלוד קוד</a>. נבדק ב-23 בדצמבר 2026.</p>""",
+    seo_title="הורדת קלוד למחשב: איך מורידים ומתקינים (Windows ו-Mac)",
+    lead="הורדת קלוד למחשב לוקחת כמה דקות: נכנסים לדף ההורדה הרשמי, בוחרים Mac או Windows ופותחים את הקובץ. כאן הדרישות, מה חינם ומה בתשלום.",
+    visual=ILL_DL,
+    date="23 בדצמבר 2026",
 )
 
 

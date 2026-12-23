@@ -22,6 +22,10 @@ CARDS = {
         ("Opus 5.6", "לדברים הגדולים", "$4 / $20"),
         ("Sonnet 5.6", "ליום-יום, זול בחצי", "$2 / $10"),
     ]),
+    "article-download-claude-desktop": ("הורדת קלוד למחשב", "איך מורידים ומתקינים", [
+        ("Windows", "Windows 10 ומעלה", "Free · Pro · Max"),
+        ("Mac", "macOS 13 ומעלה", "Free · Pro · Max"),
+    ]),
 }
 
 SHOT = """
