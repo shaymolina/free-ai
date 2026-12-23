@@ -155,6 +155,10 @@ def main():
     txt += [f"- [{t}]({url_of(s)}): {d}" for s, t, d in sorted(llms, key=order)]
     (SITE / "llms.txt").write_text("\n".join(txt) + "\n")
     print(f"SEO: {len(pages)} pages in sitemap")
+    try:
+        import post_image; post_image.build()  # תמונה לפוסט בפייסבוק לכל מאמר
+    except Exception as e:  # noqa: BLE001
+        print(f"post images failed: {e}")
 
 
 if __name__ == "__main__":
