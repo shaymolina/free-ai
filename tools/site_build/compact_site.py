@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "134"
+CSS_VERSION = "138"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -3576,6 +3576,7 @@ build_article(
                 ("צריך לדעת לתכנת כדי להשתמש ב-MCP?", "לא. מחברים קונקטור בלחיצה ומאשרים. רק מי שבונה שרת MCP חדש בעצמו צריך לתכנת."),
                 ("MCP עובד ב-Windows וב-Mac?", "כן. קונקטורים עובדים באתר של קלוד, באפליקציה ל-Windows ול-Mac ובקלוד קוד."),
             ])}
+            <p class="more-link">דוגמה לחיבור כזה: <a href="article-search-console-mcp.html">Search Console MCP, נתוני החיפוש של האתר בשיחה עם AI</a>.</p>
             <p class="more-link">עוד לא התחלתם? <a href="article-what-is-claude-code.html">מה זה קלוד קוד, בהסבר פשוט</a>, <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>, או <a href="guide-1.html">המדריך הכתוב מההתחלה</a>.</p>
             <p class="art-src">מקורות: <a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener">Introducing the Model Context Protocol</a>, <a href="https://claude.com/resources/articles/what-is-model-context-protocol" target="_blank" rel="noopener">What is Model Context Protocol</a>, <a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">Custom connectors using remote MCP</a>, <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude Code MCP</a>. נבדק ב-29 בנובמבר 2026.</p>"""
 ,
@@ -4505,6 +4506,82 @@ build_article(
     date="13 בדצמבר 2026",
 )
 
+ILL_SCMCP = """<div class="ill ill-bk ill-sc" aria-hidden="true">
+    <div class="bk-box gh"><b>Search Console</b><span>קלוד קוד <em>1,240</em></span><span>claude mcp <em>310</em></span><span>וייב קודינג <em>95</em></span></div>
+    <div class="bk-go"><i></i><em>קריאה בלבד</em><i></i></div>
+    <div class="bk-box dr"><b>העוזר שלכם</b><span>"ביטוי אחד עולה"</span><span>"עמוד אחד יורד"</span><span>"מה לתקן קודם"</span></div>
+</div>"""
+
+build_article(
+    "article-search-console-mcp.html",
+    "Search Console MCP: איך מחברים אותו לעוזר AI",
+    "Search Console MCP: השרת של גוגל שנותן לעוזר AI לקרוא את נתוני החיפוש של האתר. מה הוא יודע לעשות, למה הוא לא רשמי, ואיך מגדירים אותו עם OAuth.",
+    6,
+    f"""
+            <h2>מה זה Search Console MCP</h2>
+            <p>Search Console MCP הוא שרת של גוגל בכתובת <code dir="ltr">searchconsole.googleapis.com/mcp</code> שנותן לעוזר AI לקרוא את נתוני החיפוש של האתר שלכם: קליקים, חשיפות ומיקום. הוא קורא בלבד, ואי אפשר לשנות דרכו כלום באתר.</p>
+            <p>גוגל לא הכריזה עליו ואין לו עמוד תיעוד. הוא כן עונה, ועיתונאי חיפוש כתבו עליו בדצמבר 2026. לכן מתייחסים אליו כאל ניסוי, ולא בונים עליו עבודה קבועה.</p>
+            {rows_html([
+                ("מי בנה אותו", "גוגל, לפי הכתובת שלו. אין הכרזה ואין עמוד עזרה רשמי"),
+                ("מה הוא עושה", "מראה לעוזר AI את נתוני הביצועים של האתר ב-Search Console"),
+                ("מה הוא לא עושה", "לא בודק כתובות, לא שולח מפת אתר ולא מבקש אינדוקס"),
+                ("כמה זה עולה", "השרת עצמו ללא תשלום. העוזר שאתם משתמשים בו עולה לפי המנוי שלו"),
+            ])}
+            <p class="more-link">לא בטוחים מה זה MCP? <a href="article-what-is-mcp.html">מה זה MCP, בהסבר פשוט</a>.</p>
+
+            <h2>מה אפשר לשאול את העוזר</h2>
+            <p>במקום להיכנס ל-Search Console ולסנן טבלאות, כותבים שאלה בעברית, והעוזר מביא את המספרים. השרת מציע שני כלים בלבד.</p>
+            {table(["הכלי", "מה הוא עושה"], [
+                ["sites_list", "מראה לאילו אתרים יש לכם גישה, ובאיזו הרשאה"],
+                ["query", "מביא קליקים, חשיפות, אחוז הקלקה ומיקום ממוצע. אפשר לחלק לפי ביטוי, עמוד, מדינה, מכשיר או יום"],
+            ])}
+            <p>בקשה אחת מחזירה עד 25,000 שורות. בלי הוראה אחרת מקבלים 1,000.</p>
+            {rows_html([
+                ("שאלה על ביטויים", "תראה לי 20 ביטויים שקיבלו חשיפות בחודש האחרון ולא קליקים"),
+                ("שאלה על עמודים", "איזה עמוד איבד הכי הרבה קליקים בשבועיים האחרונים"),
+                ("שאלה על מכשירים", "כמה מהקליקים מגיעים מהטלפון, וכמה מהמחשב"),
+            ])}
+
+            <h2>מה השרת לא יודע לעשות</h2>
+            <p>הוא לא כולל בדיקת כתובת, מפות אתר או סטטוס אינדוקס. מי שרוצה לדעת למה עמוד לא נכנס לגוגל עדיין צריך את Search Console עצמו: <a href="article-google-search-console.html">איך מאנדקסים אתר בגוגל</a>.</p>
+            <p>גם הנתונים לא תמיד שלמים. ביטויים נדירים מוסתרים, ולכן סכום השורות קטן מסך הקליקים האמיתי. הימים האחרונים עוד נספרים, ונראים כירידה שלא קרתה.</p>
+            <p>נתוני תכונות ה-AI של גוגל זמינים לפי יום ולפי עמוד בלבד. בקשה לפי ביטוי חוזרת עם שגיאה.</p>
+
+            <h2>איך מחברים את Search Console לעוזר AI</h2>
+            <p>זה לא כפתור אחד. כדי להתחבר צריך אפליקציית OAuth משלכם בחשבון Google Cloud, כי העוזר לא יכול לרשום את עצמו מול גוגל. הצעדים מתוך מדריכים שפורסמו ב-22 עד 23 בדצמבר 2026 (<a href="https://www.searchenginejournal.com/google-server-lets-ai-assistants-query-search-console-data/602670/" target="_blank" rel="noopener">Search Engine Journal</a>, <a href="https://www.seroundtable.com/google-search-console-mcp-42834.html" target="_blank" rel="noopener">Search Engine Roundtable</a>):</p>
+            <p><b>שלב 1:</b> נכנסים ל-Google Cloud Console, יוצרים פרויקט ומפעילים בו את Google Search Console API.</p>
+            <p><b>שלב 2:</b> מגדירים אפליקציית OAuth מסוג External, ומפרסמים אותה בלשונית Audience. לפי המדריכים, אחרת ההתחברות פגה כל 7 ימים. את זה לא הצלחנו לאמת במקור של גוגל.</p>
+            <p><b>שלב 3:</b> יוצרים OAuth client מסוג Desktop app, ומעתיקים את ה-Client ID ואת ה-Client Secret.</p>
+            <p><b>שלב 4:</b> מזינים אצל העוזר את כתובת השרת, את שני הקודים ואת ההרשאה <code dir="ltr">https://www.googleapis.com/auth/webmasters.readonly</code>. היא נותנת קריאה בלבד.</p>
+            <p><b>שלב 5:</b> נכנסים עם חשבון הגוגל שיש לו גישה לאתר. אם גוגל כותבת שהאפליקציה לא אומתה, לוחצים Advanced ואז Continue. זו האפליקציה שלכם.</p>
+            <p>אצל Claude, מוסיפים חיבור מותאם ב-Customize, Connectors. שרתי MCP רחוקים נתמכים שם בכל התוכניות (<a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">מקור</a>). לא מצאנו מדריך שבדק את השרת של גוגל מול Claude, ולכן לא ניסחנו פקודה מוכנה.</p>
+            {duo([
+                ("מומלץ", "הרשאת קריאה בלבד", "webmasters.readonly. העוזר רואה נתונים ולא יכול לשנות כלום בחשבון."),
+                ("להימנע", "ההרשאה webmasters", "לפי אחד המדריכים השרת מקבל גם אותה, והיא נותנת גם כתיבה. אין סיבה לתת אותה."),
+            ])}
+            <p>דרך מהירה לניסוי: אסימון מ-OAuth Playground עם הרשאת קריאה בלבד. הוא תקף בערך שעה (לפי Search Engine Journal).</p>
+
+            <h2>האם Search Console MCP בטוח</h2>
+            <p>הוא קורא בלבד, אבל הנתונים עצמם הם של העסק: ביטויים, עמודים וכמות הגולשים. מחברים רק חשבון שאתם בעלים שלו, ומוחקים את אפליקציית ה-OAuth כשמפסיקים להשתמש בה.</p>
+            <p>השרת לא מתועד, וגוגל יכולה לשנות אותו או להוריד אותו בלי הודעה. מדריכים מ-17 ו-22 בדצמבר מראים שני כלים, ומקורות אחרים מדברים על שלושה. מה שכתוב כאן נכון ל-24 בדצמבר 2026.</p>
+
+            <h2>שאלות נפוצות</h2>
+            {faq_html([
+                ("האם Search Console MCP רשמי של גוגל?", "הכתובת שייכת לגוגל, אבל אין הכרזה ואין עמוד תיעוד, ו-Search Console לא מופיע ברשימת שרתי ה-MCP הנתמכים של גוגל. לכן לא מכנים אותו רשמי."),
+                ("איך מחברים Search Console לקלוד?", "מגדירים אפליקציית OAuth ב-Google Cloud, ומוסיפים את כתובת השרת כחיבור מותאם ב-Customize, Connectors. אף מדריך שפורסם עד היום לא בדק את זה מול Claude, ולכן זה עדיין ניסוי."),
+                ("אפשר לשנות משהו ב-Search Console דרך השרת?", "לא. שני הכלים שלו קוראים בלבד, ובהרשאת webmasters.readonly אי אפשר לכתוב בכלל."),
+                ("האם צריך לדעת לתכנת?", "לא, אבל צריך להיות נוח עם Google Cloud: ליצור פרויקט, להפעיל API וליצור OAuth client. זה לוקח בערך חצי שעה בפעם הראשונה."),
+                ("מה ההבדל בין השרת ל-Search Console API?", "הנתונים זהים. בבדיקה של Growth Radar הקליקים, החשיפות והמיקום התאימו לשורות ה-API. ההבדל הוא שהעוזר שואל בעברית ולא צריך קוד."),
+                ("מה עושים אם מקבלים שגיאה 401?", "השרת לא קיבל אסימון התחברות תקף. נכנסים שוב עם חשבון גוגל שיש לו גישה לאתר, ובודקים שה-Client ID וה-Secret הוזנו נכון."),
+            ])}
+            <p class="more-link">רוצים ללמוד לעבוד עם עוזר AI צעד אחרי צעד? <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>, או <a href="guide-13.html">איך מחברים קונקטורים בקלוד</a>.</p>
+            <p class="art-src">מקורות: <a href="https://www.searchenginejournal.com/google-server-lets-ai-assistants-query-search-console-data/602670/" target="_blank" rel="noopener">Search Engine Journal</a>, <a href="https://www.seroundtable.com/google-search-console-mcp-42834.html" target="_blank" rel="noopener">Search Engine Roundtable</a>, <a href="https://dev.to/growthradar/we-compared-googles-unannounced-search-console-mcp-server-with-the-api-43ik" target="_blank" rel="noopener">Growth Radar</a>, <a href="https://www.relevantaudience.com/seo/google-search-console-mcp-server-unannounced/" target="_blank" rel="noopener">Relevant Audience</a>. נבדק ב-24 בדצמבר 2026. לא נמצא מקור רשמי של גוגל.</p>""",
+    seo_title="Search Console MCP: חיבור לעוזר AI",
+    lead="Search Console MCP הוא שרת של גוגל שנותן לעוזר AI לקרוא את נתוני החיפוש של האתר. הוא קורא בלבד, לא מתועד, וההתחברות דורשת OAuth משלכם.",
+    visual=ILL_SCMCP,
+    date="24 בדצמבר 2026",
+)
+
 build_article(
     "article-google-search-console.html",
     "איך מאנדקסים אתר בגוגל? המדריך ל-Google Search Console",
@@ -4588,7 +4665,8 @@ build_article(
                 ("העמוד נכנס לאינדקס, אבל לא מופיע גבוה בחיפוש. למה?", "אינדוקס רק מכניס את העמוד לקטלוג. המיקום בחיפוש תלוי בתוכן, בקישורים ובתחרות."),
                 ("צריך לדעת לתכנת כדי להשתמש ב-Search Console?", "לא. את השינויים באתר, כמו תגית או מפת אתר, אפשר לבקש מקלוד קוד או מ-Lovable בעברית."),
             ])}
-            <p class="more-link">עוד שלבים אחרי שהאתר באוויר: <a href="lovable-guide-16.html">חיבור Google Analytics</a> ו<a href="lovable-guide-19.html">חיבור דומיין</a>. לבנות אתר מאפס: <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>.</p>"""
+            <p class="more-link">עוד שלבים אחרי שהאתר באוויר: <a href="lovable-guide-16.html">חיבור Google Analytics</a> ו<a href="lovable-guide-19.html">חיבור דומיין</a>. לבנות אתר מאפס: <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>.</p
+            <p class="more-link">רוצים לשאול את הנתונים בעברית? <a href="article-search-console-mcp.html">Search Console MCP: חיבור לעוזר AI</a>.</p>"""
 ,
     seo_title="איך מאנדקסים אתר בגוגל? מדריך Search Console",
     lead="איך גורמים לגוגל להכניס את האתר לחיפוש: מאמתים בעלות, שולחים מפת אתר ומבקשים אינדוקס. צעד אחרי צעד, בלי ידע טכני.",

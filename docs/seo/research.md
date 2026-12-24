@@ -220,3 +220,4 @@
 - 2026-12-24, **עודכן (לא נכתב מאמר חדש):** https://free-ai.co.il/article-what-is-claude-code. ביטוי ראשי: "מה זה claude code" (GSC: 99 חשיפות, מיקום 59.3). זנב: מה זה claude code cli, claude code למתחילים, קלודקוד, קלוד קוד, קורס claude code. נוספו: כותרת ו-H1 עם Claude Code, מקטע "Claude Code, קלודקוד, CLI: אותו דבר", ושלוש שאלות נפוצות. הבא בתור: ללא שינוי.
 
 - 2026-12-24: עודכן /article-what-is-mcp (ריצת SEO אוטומטית, GSC: mcp מה זה, 29 חשיפות, מיקום 85). נוספו מקטעים 'מה זה MCP בבינה מלאכותית' ו'מה זה MCP בקלוד קוד' ושתי שאלות נפוצות ('מה זה mcp בקיצור', 'מה זה MCP בקלוד קוד'). בלי מאמר כפול.
+- 2026-12-24: פורסם /article-search-console-mcp (בקשת בעל האתר; בריף: docs/seo/brief-search-console-mcp.md). מקורות משניים בלבד, גוגל לא תיעדה את השרת. קישורים נכנסים: /article-google-search-console, /article-what-is-mcp. לבדוק שוב כשגוגל תכריז או תתעד.

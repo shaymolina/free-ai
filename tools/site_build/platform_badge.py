@@ -13,6 +13,7 @@ ICONS = {"lovable": ("assets/images/brands/lovable-mark.svg", "Lovable"),
 EXTRA = {"article-whisper": ["openai"],
          "article-github-backup": ["github", "gdrive"],
          "article-what-is-mcp": ["mcp"],
+         "article-search-console-mcp": ["mcp"],
          "article-claude-code-vs-codex-cursor": ["openai"],
          "article-website-online": ["github"]}
 HREF = re.compile(r'href="([^"#?]+?)(?:\.html)?"')
