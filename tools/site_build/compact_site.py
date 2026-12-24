@@ -4515,7 +4515,7 @@ ILL_SCMCP = """<div class="ill ill-bk ill-sc" aria-hidden="true">
 build_article(
     "article-search-console-mcp.html",
     "Search Console MCP: איך מחברים אותו לעוזר AI",
-    "Search Console MCP: מחברים את Search Console לעוזר AI ושואלים בעברית כמה קליקים קיבלתם. הצעדים, ושאלות אמיתיות עם התשובות שחזרו.",
+    "Search Console MCP: מחברים את Search Console לעוזר AI ושואלים בעברית כמה קליקים קיבלתם. הצעדים, ומה אפשר לשאול.",
     5,
     f"""
             <h2>מה זה Search Console MCP</h2>
@@ -4528,7 +4528,7 @@ build_article(
             ])}
 
             <h2>איך מחברים Search Console לעוזר AI</h2>
-            <p>אצלנו זה מחובר ועובד. ההגדרה עצמה לפי המדריך של גוגל ומסמך העזרה של Claude, והצעדים:</p>
+            <p>ההגדרה עצמה לפי המדריך של גוגל ומסמך העזרה של Claude, והצעדים:</p>
             <p><b>שלב 1:</b> ב-Google Cloud Console יוצרים פרויקט ומפעילים בו את Google Search Console API.</p>
             <p><b>שלב 2:</b> מגדירים אפליקציית OAuth מסוג External ויוצרים OAuth client מסוג Desktop app. מעתיקים את ה-Client ID ואת ה-Client Secret.</p>
             <p><b>שלב 3:</b> בקלוד נכנסים ל-Customize, Connectors ומוסיפים חיבור מותאם. הכתובת שמזינים:</p>
@@ -4539,21 +4539,7 @@ build_article(
             <p>ההגדרה היא כמה מסכים ב-Google Cloud והעתקה של שני קודים.</p>
 
             <h2>מה שואלים אחרי שמתחברים</h2>
-            <p>הצעד הראשון: העוזר מריץ <code dir="ltr">sites_list</code> ומראה אילו אתרים יש לכם. הצעד השני: <code dir="ltr">query</code> מביא את המספרים. אצלנו חזרו חמישה אתרים, ואחד מהם free-ai.co.il.</p>
-            <p>שאלנו על ביטויי החיפוש בארבעת השבועות האחרונים, והתשובה:</p>
-            {table(["הביטוי", "חשיפות", "קליקים", "מיקום"], [
-                ["קלוד", "100", "1", "12.3"],
-                ["ריפו", "19", "1", "7.8"],
-                ["claude ai עברית חינם", "6", "0", "59.8"],
-                ["claude ai עברית", "4", "0", "65.8"],
-            ])}
-            <p>שאלנו גם כמה מהקליקים מגיעים מהטלפון:</p>
-            {table(["מכשיר", "חשיפות", "קליקים", "מיקום ממוצע"], [
-                ["טלפון", "447", "40", "11.0"],
-                ["מחשב", "1,023", "27", "29.4"],
-                ["טאבלט", "21", "2", "24.4"],
-            ])}
-            <p>בטלפון האתר מופיע הרבה יותר גבוה (מיקום 11 מול 29), ולכן שם באים רוב הקליקים. האתר חדש והמספרים קטנים, והדוגמה כאן להראות איך נראית תשובה.</p>
+            <p>כותבים שאלה כמו שמדברים. כמה לדוגמה:</p>
             {rows_html([
                 ("שאלה על ביטויים", "תראה לי 20 ביטויים שקיבלו חשיפות בחודש האחרון ולא קליקים"),
                 ("שאלה על עמודים", "איזה עמוד איבד הכי הרבה קליקים בשבועיים האחרונים"),
@@ -4577,9 +4563,9 @@ build_article(
                 ("מה ההבדל בין השרת ל-Search Console API?", "השרת קורא מאותו API. ההבדל הוא שהעוזר שואל בעברית ולא צריך לכתוב קוד."),
             ])}
             <p class="more-link">רוצים ללמוד לעבוד עם עוזר AI צעד אחרי צעד? <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>, או <a href="guide-13.html">איך מחברים קונקטורים בקלוד</a>.</p>
-            <p class="art-src">מקורות: <a href="https://www.searchenginejournal.com/google-server-lets-ai-assistants-query-search-console-data/602670/" target="_blank" rel="noopener">Search Engine Journal</a>, <a href="https://www.seroundtable.com/google-search-console-mcp-42834.html" target="_blank" rel="noopener">Search Engine Roundtable</a>, <a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">Claude Help Center</a>. הדוגמאות הן נתונים אמיתיים מ-Search Console של האתר, 24 בנובמבר עד 21 בדצמבר 2026.</p>""",
+            <p class="art-src">מקורות: <a href="https://www.searchenginejournal.com/google-server-lets-ai-assistants-query-search-console-data/602670/" target="_blank" rel="noopener">Search Engine Journal</a>, <a href="https://www.seroundtable.com/google-search-console-mcp-42834.html" target="_blank" rel="noopener">Search Engine Roundtable</a>, <a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">Claude Help Center</a>.</p>""",
     seo_title="Search Console MCP: חיבור לעוזר AI",
-    lead="מחברים את Search Console לעוזר AI ושואלים בעברית אילו ביטויים עולים. הצעדים, והתשובות האמיתיות שחזרו מהאתר שלנו.",
+    lead="מחברים את Search Console לעוזר AI ושואלים בעברית אילו ביטויים עולים. הצעדים, ומה אפשר לשאול.",
     visual=ILL_SCMCP,
     date="24 בדצמבר 2026",
 )
