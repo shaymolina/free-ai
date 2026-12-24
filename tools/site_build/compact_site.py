@@ -4531,7 +4531,9 @@ build_article(
             <p>אצלנו זה מחובר ועובד. ההגדרה עצמה לפי המדריך של גוגל ומסמך העזרה של Claude, והצעדים:</p>
             <p><b>שלב 1:</b> ב-Google Cloud Console יוצרים פרויקט ומפעילים בו את Google Search Console API.</p>
             <p><b>שלב 2:</b> מגדירים אפליקציית OAuth מסוג External ויוצרים OAuth client מסוג Desktop app. מעתיקים את ה-Client ID ואת ה-Client Secret.</p>
-            <p><b>שלב 3:</b> בקלוד נכנסים ל-Customize, Connectors ומוסיפים חיבור מותאם עם הכתובת <code dir="ltr">https://searchconsole.googleapis.com/mcp</code>. מזינים את שני הקודים (<a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">איך מוסיפים חיבור מותאם</a>).</p>
+            <p><b>שלב 3:</b> בקלוד נכנסים ל-Customize, Connectors ומוסיפים חיבור מותאם. הכתובת שמזינים:</p>
+            <p dir="ltr" style="text-align:right"><code>https://searchconsole.googleapis.com/mcp</code></p>
+            <p>מזינים את שני הקודים (<a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">איך מוסיפים חיבור מותאם</a>).</p>
             <p><b>שלב 4:</b> כשמתבקשים הרשאה, בוחרים רק את <code dir="ltr">webmasters.readonly</code>. זו קריאה בלבד.</p>
             <p><b>שלב 5:</b> נכנסים עם חשבון הגוגל שיש לו גישה לאתר. אם גוגל כותבת שהאפליקציה לא אומתה, ממשיכים (בדרך כלל דרך Advanced). זו האפליקציה שיצרתם, אז זה בסדר.</p>
             <p>ההגדרה היא כמה מסכים ב-Google Cloud והעתקה של שני קודים.</p>
