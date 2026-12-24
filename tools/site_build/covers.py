@@ -189,6 +189,7 @@ ART = {
     "article-what-is-prompt": dict(bg="linear-gradient(160deg,#F2E8DC,#E3CDB6)", pattern="sweep", stroke="#9A3B22", op=(.15, .55, .2)),
     "article-claude-code-vs-codex-cursor": dict(bg="linear-gradient(160deg,#1F1F1F,#3A2418)", pattern="hourglass", stroke="#D97757", op=(.2, .7, .25)),
     "article-claude-code-not-working": dict(bg="linear-gradient(160deg,#5C1E0F,#1F1F1F)", pattern="s", stroke="#FF9F8A", op=(.15, .65, .2)),
+    "article-claude-meta-ads": dict(bg="linear-gradient(160deg,#2E5E4E,#12291F)", pattern="fan", stroke="#FFD9C7", op=(.1, .6, .2)),
     "article-search-console-mcp": dict(bg="linear-gradient(160deg,#2B4C7E,#132544)", pattern="field", stroke="#BFD6FF", op=(.2, .55, .25), n=40, width=.9),
     "article-what-is-mcp": dict(bg="linear-gradient(160deg,#E6BB35,#C2603F)", pattern="field", stroke="#3A1608", op=(.2, .5, .2), n=40, width=.9),
     "article-website-online": dict(bg="linear-gradient(160deg,#2E5E4E,#12291F)", pattern="sweep", stroke="#FFD9C7", op=(.12, .65, .2)),

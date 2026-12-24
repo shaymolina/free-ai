@@ -225,3 +225,5 @@
 
 
 - 2026-12-24: עודכן /article-claude-skills (במקום מאמר חדש) לפי GSC+Trends על "claude skills": נוספו "איך בונים סקיל בעצמכם", תיקיית הסקילים, וסקיל מול פקודה. מקור: code.claude.com/docs/en/skills.
+
+- 2026-12-24: פורסם /article-claude-meta-ads (בקשת בעל האתר; בריף: docs/seo/brief-claude-meta-ads.md). קישורים נכנסים: article-what-is-mcp, article-what-is-ai-agent, article-claude-skills. הבא בתור: ללא שינוי.
