@@ -218,3 +218,5 @@
 - 2026-12-23, https://support.claude.com/en/articles/10065433-installing-claude-desktop ו-https://claude.com/download ו-https://code.claude.com/docs/en/desktop-quickstart: אפליקציית Claude Desktop ל-macOS (13 ומעלה, קובץ אחד לאינטל ולאפל), Windows (10 ומעלה, x64 ו-ARM64, גם ב-Microsoft Store) ולינוקס (בטא, Ubuntu 22.04 / Debian 12 ומעלה, apt); זמינה בכל המסלולים כולל Free; Chat בכולם, Claude Code ו-Cowork במסלולים בתשלום; ההיסטוריה, הפרויקטים והזיכרון מסונכרנים בין מחשב, דפדפן וטלפון.
 
 - 2026-12-24, **עודכן (לא נכתב מאמר חדש):** https://free-ai.co.il/article-what-is-claude-code. ביטוי ראשי: "מה זה claude code" (GSC: 99 חשיפות, מיקום 59.3). זנב: מה זה claude code cli, claude code למתחילים, קלודקוד, קלוד קוד, קורס claude code. נוספו: כותרת ו-H1 עם Claude Code, מקטע "Claude Code, קלודקוד, CLI: אותו דבר", ושלוש שאלות נפוצות. הבא בתור: ללא שינוי.
+
+- 2026-12-24: עודכן /article-what-is-mcp (ריצת SEO אוטומטית, GSC: mcp מה זה, 29 חשיפות, מיקום 85). נוספו מקטעים 'מה זה MCP בבינה מלאכותית' ו'מה זה MCP בקלוד קוד' ושתי שאלות נפוצות ('מה זה mcp בקיצור', 'מה זה MCP בקלוד קוד'). בלי מאמר כפול.
