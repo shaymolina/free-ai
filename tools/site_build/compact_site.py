@@ -3149,6 +3149,15 @@ build_article(
                 ("מבקשים כרגיל", ["כותבים מה רוצים בעברית. קלוד בוחר את הסקיל לבד, או שכותבים / ואת שם הסקיל."]),
             ])}
 
+            <h2>איך בונים סקיל בעצמכם</h2>
+            <p>בקלוד קוד סקיל הוא תיקייה אחת עם קובץ אחד בשם <span dir="ltr">SKILL.md</span>. אין מה להתקין (<a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">מקור</a>).</p>
+            {steps([
+                ("פותחים תיקייה עם שם הסקיל", ['בתיקיית <span dir="ltr">~/.claude/skills/</span> לכל הפרויקטים שלכם, או ב-<span dir="ltr">.claude/skills/</span> בתוך פרויקט אחד. בווינדוס זו תיקיית <span dir="ltr">.claude</span> בתוך תיקיית המשתמש.']),
+                ("כותבים את הקובץ", ['בראש הקובץ שורת <span dir="ltr">name</span> ושורת <span dir="ltr">description</span> בין שני קווי <span dir="ltr">---</span>. ה-description אומר לקלוד מתי להשתמש בסקיל. מתחתיהן כותבים את ההוראות בעברית.']),
+                ("מפעילים", ['כותבים <span dir="ltr">/</span> ואת שם הסקיל, או פשוט מבקשים את המשימה וקלוד טוען אותו לבד.']),
+            ])}
+            <p>לא רוצים לכתוב לבד? מבקשים מ-skill-creator שיכתוב את זה איתכם בשיחה.</p>
+
             <h2>על מה לשים לב</h2>
             {rows_html([
                 ("מתקינים רק ממקור מוכר", 'Anthropic כותבת את זה במפורש: סקיל זדוני יכול לגרום לקלוד להריץ דברים שלא קשורים למה שהוא אמור לעשות (<a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">מקור</a>)'),
@@ -3164,15 +3173,17 @@ build_article(
                 ("סקילים זה בחינם?", 'לפי מרכז העזרה של Anthropic, סקילים זמינים בכל המסלולים, גם ב-Free, כשיצירת קבצים מופעלת (<a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude" target="_blank" rel="noopener">מקור</a>, נבדק ב-25 בנובמבר 2026). קלוד קוד עצמו דורש מנוי, <a href="article-claude-code-price.html">כמה הוא עולה</a>.'),
                 ("יש סקילים לקלוד בעברית?", 'כן. <a href="skills.html">הסקילים שלנו</a> כתובים בעברית ומחזירים תשובות בעברית, ומורידים אותם בחינם.'),
                 ("מה ההבדל בין סקיל ל-MCP?", 'סקיל הוא ידע: הוא מלמד את קלוד איך לעבוד. MCP הוא חיבור: הוא נותן לקלוד גישה לחשבון, כמו Gmail או יומן. <a href="article-what-is-mcp.html">מה זה MCP</a>.'),
+                ("איפה תיקיית הסקילים של קלוד קוד?", 'סקילים אישיים נשמרים ב-<span dir="ltr">~/.claude/skills/</span>, וסקילים של פרויקט ב-<span dir="ltr">.claude/skills/</span> בתוך הפרויקט (<a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">מקור</a>).'),
+                ("מה ההבדל בין סקיל לפקודת / (command)?", "כמעט אין. לפי התיעוד של Anthropic, פקודות מותאמות אישית אוחדו לסקילים: קובץ פקודה ישן ממשיך לעבוד, וסקיל יכול לצרף קבצים נוספים."),
                 ("אפשר לבנות סקיל משלי?", "כן. skill-creator בונה אותו איתכם בשיחה. מתארים משימה שאתם עושים שוב ושוב, והוא כותב את ההוראות."),
             ])}
             <p class="more-link">רוצים ללמוד לבנות עם קלוד קוד מההתחלה? <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>.</p>
-            <p class="art-src">מקורות: <a href="https://claude.com/docs/skills/overview" target="_blank" rel="noopener">סקירת הסקילים של Claude</a>, <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">תיעוד Agent Skills</a>, <a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude" target="_blank" rel="noopener">מרכז העזרה של Anthropic</a>, <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">סקילים בקלוד קוד</a>. נבדק ב-25 בנובמבר 2026.</p>'''
+            <p class="art-src">מקורות: <a href="https://claude.com/docs/skills/overview" target="_blank" rel="noopener">סקירת הסקילים של Claude</a>, <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">תיעוד Agent Skills</a>, <a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude" target="_blank" rel="noopener">מרכז העזרה של Anthropic</a>, <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">סקילים בקלוד קוד</a>. נבדק ב-24 בדצמבר 2026.</p>'''
 ,
     seo_title="10 סקילים לקלוד (Claude Skills) שכדאי להתקין",
     lead="להתחיל מארבעת הסקילים ש-Anthropic כבר בנתה: Excel, Word, PowerPoint ו-PDF. אחריהם שלושה שמגיעים עם קלוד קוד, ועוד שלושה לבנייה ולבדיקה של אתרים.",
     visual=ILL_SKILLS,
-    date="25 בנובמבר 2026",
+    date="24 בדצמבר 2026",
 )
 
 build_article(
