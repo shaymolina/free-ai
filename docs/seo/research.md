@@ -221,3 +221,4 @@
 
 - 2026-12-24: עודכן /article-what-is-mcp (ריצת SEO אוטומטית, GSC: mcp מה זה, 29 חשיפות, מיקום 85). נוספו מקטעים 'מה זה MCP בבינה מלאכותית' ו'מה זה MCP בקלוד קוד' ושתי שאלות נפוצות ('מה זה mcp בקיצור', 'מה זה MCP בקלוד קוד'). בלי מאמר כפול.
 - 2026-12-24: פורסם /article-search-console-mcp (בקשת בעל האתר; בריף: docs/seo/brief-search-console-mcp.md). מקורות משניים בלבד, גוגל לא תיעדה את השרת. קישורים נכנסים: /article-google-search-console, /article-what-is-mcp. לבדוק שוב כשגוגל תכריז או תתעד.
+- 2026-12-24: נכתב מחדש /article-search-console-mcp (בקשת בעל האתר: פרקטי, בלי הסתייגויות). חוברו בפועל sites_list ו-query מול free-ai.co.il, והטבלאות במאמר הן נתוני אמת (24.11-21.12). צעדי ה-OAuth ממדריכים ומ-Claude Help Center, לא נוסו מחדש.
