@@ -3685,14 +3685,14 @@ build_article(
 build_article(
     "article-claude-code-vs-cowork.html",
     "מה ההבדל בין קלוד קוד לקלוד Cowork",
-    "מה ההבדל בין קלוד קוד לקלוד Cowork: קלוד קוד בונה אתרים ותוכנות, Cowork עושה משימות עם מסמכים, טבלאות ומצגות. מה עולה, איפה עובדים ומה לבחור.",
+    "מה זה Claude Cowork ומה ההבדל בינו לקלוד קוד: Cowork מקבל משימה ומחזיר טבלה, מצגת או דוח גמורים, קלוד קוד בונה אתרים ותוכנות. מה עולה, איפה עובדים ומה לבחור.",
     4,
     f"""
             <h2>התשובה הקצרה</h2>
             <p>קלוד קוד (Claude Code) בונה דברים: אתר, אפליקציה, מערכת. קלוד Cowork עושה בשבילכם עבודה משרדית: מסדר קבצים, ממלא טבלה, מכין מצגת או דוח.</p>
             <p>שניהם של Anthropic, שניהם עובדים לבד עד שהמשימה גמורה, ושניהם כלולים באותו מנוי בתשלום, מ-Pro ומעלה.</p>
 
-            <h2>מה זה Cowork</h2>
+            <h2>מה זה Claude Cowork</h2>
             <p>תחשבו על עוזר אישי שיושב ליד השולחן שלכם. לא שואלים אותו שאלה ומחכים לתשובה, אלא נותנים לו משימה: &quot;תעבור על 40 הקבלות בתיקייה ותכין לי טבלת הוצאות לפי חודש&quot;. הוא פותח את הקבצים, עובד, ומחזיר טבלה מוכנה.</p>
             <p>זה Cowork. לפי Anthropic, הוא בנוי על אותו מנוע כמו קלוד קוד, רק בלי טרמינל (חלון הפקודות השחור של המתכנתים) ובשביל עבודה שהיא לא תכנות.</p>
             {rows_html([
@@ -3700,7 +3700,11 @@ build_article(
                 ("אפליקציות", 'מתחבר ליומן, למייל ולכלים אחרים דרך קונקטורים. <a href="guide-13.html">מה זה קונקטורים</a>'),
                 ("משימות קבועות", "כותבים /schedule, והוא עושה את המשימה כל בוקר או כל שבוע, גם כשהמחשב כבוי"),
                 ("Word, Excel, PowerPoint", "מחזיר קבצים אמיתיים, לא רק טקסט בצ'אט"),
+                ("כמה דברים במקביל", "משימה גדולה מתפצלת לחלקים שרצים יחד: בזמן שהוא כותב טיוטה, הוא כבר מחפש חומר ומסדר קבצים"),
+                ("דפדפן משלו", "כשצריך לפתוח אתר או למלא טופס, הוא פותח דפדפן נפרד בצד, לא את שלכם. בלי התחברויות ובלי לשונית שלכם. בדסקטופ של Pro, Max, Ultra ו-Team"),
+                ("בטלפון ובדפדפן", "אותה עבודה ממשיכה בין המחשב, האתר והטלפון, כי המשימות נשמרות בחשבון"),
             ])}
+            <p>רואים כל צעד: איזה קובץ נפתח, באיזה כלי הוא משתמש, מה הוא החליט. אם הוא טועה בכיוון, עוצרים ומכוונים אותו.</p>
             <p>בספטמבר 2026 Anthropic איחדה את Cowork עם הצ'אט הרגיל. במנויים שכבר קיבלו את השינוי אין יותר כפתור נפרד. כותבים לקלוד בתיבה הרגילה, והוא מבין לבד אם זו שאלה או משימה.</p>
 
             <h2>ההבדל בטבלה</h2>
@@ -3742,6 +3746,8 @@ build_article(
             <h2>שאלות נפוצות</h2>
             {faq_html([
                 ("האם Cowork בחינם?", "לא. Cowork זמין רק במנויים בתשלום: Pro, Max, Ultra, Team ו-Enterprise. במסלול החינמי יש צ'אט בלבד."),
+                ("מה זה claude cowork בשורה אחת?", "עוזר של קלוד שנותנים לו משימה במקום שאלה. הוא עובד על הקבצים והאפליקציות שבחרתם, גם כשאתם לא מול המסך, ומחזיר קובץ גמור: טבלה, מצגת, דוח."),
+                ("אפשר להשתמש ב-Cowork מהטלפון?", "כן, במנויי Pro, Max, Ultra ו-Team. המשימות רצות בענן ונשמרות בחשבון, אז מתחילים במחשב וממשיכים בטלפון."),
                 ("מה ההבדל בין קלוד קוד לקלוד קוורק?", "קוורק, קו וורק או קווארק זה Cowork. קלוד קוד בונה אתרים ותוכנות, Cowork עושה משימות עם מסמכים, טבלאות ומצגות."),
                 ("אפשר לבנות אתר עם Cowork?", 'אפשר לבקש ממנו דף פשוט, אבל אתר שעולה לאוויר ומתעדכן בונים עם קלוד קוד. <a href="article-what-is-claude-code.html">מה זה קלוד קוד</a>.'),
                 ("צריך לדעת לתכנת?", "לא בשביל אף אחד מהם. כותבים בעברית מה רוצים, ומאשרים כשהוא שואל."),
@@ -3750,12 +3756,12 @@ build_article(
             ])}
             <p class="more-link">ההבדל בין קלוד הרגיל לקלוד קוד: <a href="guide-2.html">מתי משתמשים בקלוד ומתי בקלוד קוד</a>. עוד לא הכרתם את קלוד? <a href="article-what-is-claude.html">מה זה קלוד ואיך מתחילים</a>.</p>
             <p class="more-link">רוצים לבנות אתר ראשון? <a href="course.html">קורס קלוד קוד בחינם ובעברית</a>, או <a href="guide-1.html">המדריך הכתוב מההתחלה</a>.</p>
-            <p class="art-src">מקורות: <a href="https://claude.com/product/cowork" target="_blank" rel="noopener">Claude Cowork</a>, <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" rel="noopener">Get started with Claude Cowork</a>, <a href="https://claude.com/resources/articles/cowork-is-now-claude" target="_blank" rel="noopener">Cowork and chat are now one Claude</a>, <a href="https://claude.com/pricing" target="_blank" rel="noopener">Claude pricing</a>. נבדק ב-1 בדצמבר 2026.</p>"""
+            <p class="art-src">מקורות: <a href="https://claude.com/product/cowork" target="_blank" rel="noopener">Claude Cowork</a>, <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" rel="noopener">Get started with Claude Cowork</a>, <a href="https://claude.com/resources/articles/cowork-is-now-claude" target="_blank" rel="noopener">Cowork and chat are now one Claude</a>, <a href="https://claude.com/pricing" target="_blank" rel="noopener">Claude pricing</a>. נבדק ב-1 בדצמבר 2026 ועודכן ב-25 בדצמבר 2026.</p>"""
 ,
-    seo_title="קלוד קוד או Cowork? מה ההבדל ומתי משתמשים בכל אחד",
-    lead="קלוד קוד בונה אתרים ותוכנות. Cowork עושה בשבילכם עבודה משרדית: טבלאות, מצגות, סידור קבצים. מה ההבדל, כמה עולה ומה לבחור.",
+    seo_title="Claude Cowork: מה זה, כמה עולה ומה ההבדל מקלוד קוד",
+    lead="מה זה Claude Cowork: עוזר שנותנים לו משימה והוא מחזיר טבלה, מצגת או דוח גמורים. מה הוא עושה, כמה זה עולה ומה ההבדל מקלוד קוד.",
     visual=ILL_COWORK,
-    date="1 בדצמבר 2026",
+    date="25 בדצמבר 2026",
 )
 
 build_article(

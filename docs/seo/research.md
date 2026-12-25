@@ -227,3 +227,4 @@
 - 2026-12-24: עודכן /article-claude-skills (במקום מאמר חדש) לפי GSC+Trends על "claude skills": נוספו "איך בונים סקיל בעצמכם", תיקיית הסקילים, וסקיל מול פקודה. מקור: code.claude.com/docs/en/skills.
 
 - 2026-12-24: פורסם /article-claude-meta-ads (בקשת בעל האתר; בריף: docs/seo/brief-claude-meta-ads.md). קישורים נכנסים: article-what-is-mcp, article-what-is-ai-agent, article-claude-skills. הבא בתור: ללא שינוי.
+- 2026-12-25, https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork ו-https://claude.com/product/cowork: Cowork רץ בענן; משימות מתחילות בדסקטופ, באתר או בטלפון (Pro, Max, Ultra, Team; Enterprise כשבעלים מפעיל); דפדפן פנימי בצד בדסקטופ (Pro, Max, Ultra, Team); חלקים שרצים במקביל; משימות מתוזמנות. עודכן המאמר /article-claude-code-vs-cowork (ביטוי ראשי: claude cowork / מה זה claude cowork) במקום מאמר חדש.
