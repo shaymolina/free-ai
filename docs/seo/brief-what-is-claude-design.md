@@ -10,3 +10,5 @@ H2: מה זה / איפה פותחים (האתר העצמאי נסגר) / כמה 
 קישורים נכנסים: article-build-website-with-ai, article-claude-vs-chatgpt, עמוד המאמרים
 עובדות (17.12.2026): https://support.claude.com/en/articles/14604416-get-started-with-claude-design (בכל המסלולים כולל Free, דולק כברירת מחדל; האתר העצמאי נסגר ב-14.12.2026; שלוש דרכי תיקון; /design ו-/design-sync בקלוד קוד; מערכות עיצוב לא ב-Free); https://www.anthropic.com/news/claude-design-anthropic-labs (הושק 17.4.2026 כתצוגה מקדימה; ייצוא PPTX או שליחה ל-Canva); https://support.claude.com/en/articles/17440474 (מעבר מהגרסה העצמאית).
 הערה: בלי השוואת איכות מול Figma, אין נתון רשמי.
+
+עדכון 27.12.2026: זנב עברי (longtail): קלוד דיזיין מה זה, כמה עולה קלוד דיזיין, איך עובדים עם קלוד דיזיין, מה ההבדל בין קלוד לקלוד דיזיין, קלוד קוד דיזיין, קורס קלוד דיזיין. עובדות מ-https://support.claude.com/en/articles/14604416 : ייצוא HTML/PDF/PNG/ZIP, שליחה ל-Canva ועוד, בלי היסטוריית גרסאות, בלי הורדה נפרדת.
