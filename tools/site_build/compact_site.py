@@ -5537,6 +5537,9 @@ build_article(
             <p>לוחצים Share ואז Export. הקבצים: HTML, PDF, PNG ו-ZIP (תחת More formats). HTML הוא קובץ של דף אינטרנט, ו-ZIP הוא תיקייה דחוסה. אפשר גם לשלוח ישר לכלים כמו Canva, Lovable, Base44, Replit, v0, Vercel, Netlify, Gamma, Miro ו-Wix.</p>
             <p>אין עדיין היסטוריית גרסאות, כלומר אי אפשר לחזור לגרסה קודמת. לפני שינוי גדול שמרו עותק (<a href="https://support.claude.com/en/articles/14604416-get-started-with-claude-design" target="_blank" rel="noopener">מרכז העזרה</a>).</p>
 
+            <h2>איך הופכים עיצוב של קלוד דיזיין לאתר אמיתי</h2>
+            <p>כשהעיצוב מוכן, פותחים את התפריט שמתחת לשם העיצוב ובוחרים Hand off to Claude Code (<a href="https://support.claude.com/en/articles/14604416-get-started-with-claude-design" target="_blank" rel="noopener">מרכז העזרה</a>).</p>
+
             <h2>קלוד דיזיין, קלוד קוד או Canva: מה בוחרים</h2>
             {table(["", "מה הוא עושה", "מתי משתמשים"], [
                 ["Claude Design", "מצייר עיצוב מתיאור", "כשצריך לראות איך זה ייראה"],
@@ -5558,7 +5561,7 @@ build_article(
                 ("אפשר להשתמש ב-Claude Design מהטלפון?", "כן. בטלפון מבקשים ועורכים, ואת הגדרות השיתוף משנים במחשב."),
                 ("האם Claude Design מחליף את Figma?", "לא בטוח. Anthropic לא מציגה אותו כתחליף. אם אתם עובדים ב-Figma, נסו עיצוב אחד בשניהם."),
             ])}
-            <p class="art-src">מקורות: <a href="https://support.claude.com/en/articles/14604416-get-started-with-claude-design" target="_blank" rel="noopener">התחלה עם Claude Design</a>, <a href="https://www.anthropic.com/news/claude-design-anthropic-labs" target="_blank" rel="noopener">הודעת ההשקה</a>, <a href="https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude" target="_blank" rel="noopener">מעבר מהגרסה העצמאית</a>. נבדק ב-27 בדצמבר 2026.</p>""",
+            <p class="art-src">מקורות: <a href="https://support.claude.com/en/articles/14604416-get-started-with-claude-design" target="_blank" rel="noopener">התחלה עם Claude Design</a>, <a href="https://www.anthropic.com/news/claude-design-anthropic-labs" target="_blank" rel="noopener">הודעת ההשקה</a>, <a href="https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude" target="_blank" rel="noopener">מעבר מהגרסה העצמאית</a>. נבדק ב-29 בדצמבר 2026.</p>""",
     seo_title="קלוד דיזיין (Claude Design): מה זה ואיך משתמשים בו",
     lead="קלוד דיזיין, או Claude Design, הוא כלי של Anthropic שמצייר עיצובים, מצגות ואבות טיפוס לפי תיאור במילים. הוא בחינם, והוא נמצא היום בתוך קלוד.",
     visual=ILL_DSN,
