@@ -1222,3 +1222,28 @@ body { font-size: 14.5px; }
 .a2-body code { overflow-wrap: anywhere; word-break: break-all; }
 .a2-body p code { white-space: normal; display: inline; unicode-bidi: plaintext; }
 .a2-body p code { white-space: normal !important; }
+
+/* איור תוסף קלוד לכרום */
+.ill-ch { align-items: center; }
+.ch-win { background: var(--bg); border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line-2); overflow: hidden; }
+.ch-bar { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--line-2); }
+.ch-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); }
+.ch-bar span { margin-inline-start: 8px; font-size: 12px; color: var(--soft); direction: ltr; }
+.ch-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.ch-page { padding: 12px; display: grid; gap: 8px; align-content: start; border-inline-end: 1px solid var(--line-2); }
+.ch-page b { display: block; height: 10px; width: 55%; border-radius: 4px; background: var(--ink); opacity: .75; }
+.ch-page u { display: block; height: 22px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line-2); text-decoration: none; background: var(--bg); animation: ch-fill .6s ease both 1.2s; }
+.ch-page u:nth-of-type(2) { animation-delay: 1.6s; }
+.ch-page u:nth-of-type(3) { animation-delay: 2s; }
+.ch-page em { font-style: normal; font-size: 12px; font-weight: 700; text-align: center; padding: 5px; border-radius: 6px; background: var(--brand-strong); color: #fff; }
+.ch-panel { padding: 12px; display: grid; gap: 8px; align-content: start; }
+.ch-panel small { font-size: 12px; font-weight: 700; color: var(--brand-strong); }
+.ch-msg { background: var(--bg); border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line-2); padding: 8px 10px; display: grid; gap: 6px; animation: ill-up .6s cubic-bezier(.2,.8,.2,1) both .3s; }
+.ch-msg p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink); }
+.ch-ans { animation-delay: .9s; box-shadow: inset 0 0 0 1.5px var(--brand-strong); }
+.ch-btns { display: flex; gap: 6px; }
+.ch-btns em { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); }
+.ch-btns em:first-child { background: var(--brand-strong); color: #fff; box-shadow: none; }
+@keyframes ch-fill { from { background: var(--bg); } to { background: color-mix(in srgb, var(--brand-strong) 18%, var(--bg)); } }
+@media (max-width: 520px) { .ch-body { grid-template-columns: minmax(0, 1fr); } .ch-page { border-inline-end: 0; border-bottom: 1px solid var(--line-2); } }
+@media (prefers-reduced-motion: reduce) { .ch-msg, .ch-page u { animation: none; } }

@@ -216,6 +216,7 @@ ART = {
     "article-ai-agent-for-business": dict(bg="linear-gradient(160deg,#2E5E4E,#B5651D)", pattern="fan", stroke="#FFE7D6", op=(.12, .6, .2)),
     "article-claude-opus-sonnet-5-6": dict(bg="linear-gradient(160deg,#D97757,#1E2A44)", pattern="hourglass", stroke="#FFE7D6", op=(.12, .6, .2)),
     "article-claude-duet": dict(bg="linear-gradient(160deg,#C2603F,#2F6F8F)", pattern="fan", stroke="#FFE7D6", op=(.12, .6, .2)),
+    "article-claude-chrome-extension": dict(bg="linear-gradient(160deg,#3F7D6E,#D97757)", pattern="sweep", stroke="#FFE7D6", op=(.12, .6, .2)),
     "article-muse-vs-claude": dict(bg="linear-gradient(160deg,#2B4C7E,#D97757)", pattern="fan", stroke="#FFE7D6", op=(.12, .6, .2)),
     "article-claude-free": dict(bg="linear-gradient(160deg,#2E7D5B,#E6BB35)", pattern="field", stroke="#FFE7D6", op=(.15, .6, .2), n=36, width=.9),
     "article-claude-code-vs-copilot": dict(bg="linear-gradient(160deg,#2F6F8F,#C2603F)", pattern="sweep", stroke="#FFE7D6", op=(.12, .6, .2)),
