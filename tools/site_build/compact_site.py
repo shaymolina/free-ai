@@ -9,7 +9,7 @@ from pathlib import Path
 from clean_urls import clean
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-CSS_VERSION = "138"
+CSS_VERSION = "139"
 COUPON = "RVJ34jcn4j1"
 
 NAV = [("index.html", "דף הבית"), ("courses.html", "קורסים"), ("guides.html", "מדריכים"), ("skills.html", "סקילים"), ("articles.html", "מאמרים")]
@@ -3207,7 +3207,7 @@ build_article(
                 ("לזכור אתכם", "הוא זוכר דברים משיחות קודמות, ככה שלא צריך להציג את עצמכם כל פעם"),
                 ("לבנות", "את זה עושים עם קלוד קוד, הכלי של אותה חברה שבונה אתרים. <a href=\"article-what-is-claude-code.html\">מה זה קלוד קוד</a>"),
             ])}
-            <p>כל אלה, חוץ מהשורה האחרונה, נמצאים במסלול החינמי (<a href="https://claude.com/pricing" target="_blank" rel="noopener">מקור</a>). <a href="guide-2.html">מתי משתמשים בקלוד ומתי בקלוד קוד</a>. ומשימות משרדיות שקלוד עושה לבד: <a href="article-claude-code-vs-cowork.html">מה זה Cowork ובמה הוא שונה מקלוד קוד</a>. ומה זה סוכן? <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>. ומה ההבדל בין קלוד לצ'אט אחר: <a href="article-claude-vs-chatgpt.html">קלוד או ChatGPT</a>. ורוצים לבנות אתר? <a href="article-build-website-with-ai.html">בניית אתר עם AI</a>. ואפליקציה? <a href="article-build-app-with-ai.html">בניית אפליקציה עם AI</a>. ובעברית? <a href="article-claude-in-hebrew.html">קלוד בעברית</a>. ומה כלול בחינם? <a href="article-claude-free.html">קלוד בחינם</a>. ויש גם עוזר אישי: <a href="article-claude-duet.html">קלוד דואט</a>. ורוצים עוזר לעסק? <a href="article-ai-agent-for-business.html">סוכן AI לעסק</a>. ושהוא יעבוד לבד לפי שעון? <a href="article-ai-automation.html">אוטומציה עם AI</a>. ומהטלפון? <a href="article-whatsapp-ai-agent.html">סוכן AI בוואטסאפ</a>. ורוצים תמונות? <a href="article-can-claude-create-images.html">האם קלוד יכול ליצור תמונות</a>. ולהקליד בקול בכל מקום במחשב: <a href="article-claude-quick-write.html">Quick write</a>. ואיך מורידים את האפליקציה? <a href="article-download-claude-desktop.html">הורדת קלוד למחשב</a>.</p>
+            <p>כל אלה, חוץ מהשורה האחרונה, נמצאים במסלול החינמי (<a href="https://claude.com/pricing" target="_blank" rel="noopener">מקור</a>). <a href="guide-2.html">מתי משתמשים בקלוד ומתי בקלוד קוד</a>. ומשימות משרדיות שקלוד עושה לבד: <a href="article-claude-code-vs-cowork.html">מה זה Cowork ובמה הוא שונה מקלוד קוד</a>. ומה זה סוכן? <a href="article-what-is-ai-agent.html">מה זה סוכן AI</a>. ומה ההבדל בין קלוד לצ'אט אחר: <a href="article-claude-vs-chatgpt.html">קלוד או ChatGPT</a>. ורוצים לבנות אתר? <a href="article-build-website-with-ai.html">בניית אתר עם AI</a>. ואפליקציה? <a href="article-build-app-with-ai.html">בניית אפליקציה עם AI</a>. ובעברית? <a href="article-claude-in-hebrew.html">קלוד בעברית</a>. ומה כלול בחינם? <a href="article-claude-free.html">קלוד בחינם</a>. ויש גם עוזר אישי: <a href="article-claude-duet.html">קלוד דואט</a>. ורוצים עוזר לעסק? <a href="article-ai-agent-for-business.html">סוכן AI לעסק</a>. ושהוא יעבוד לבד לפי שעון? <a href="article-ai-automation.html">אוטומציה עם AI</a>. ומהטלפון? <a href="article-whatsapp-ai-agent.html">סוכן AI בוואטסאפ</a>. ורוצים תמונות? <a href="article-can-claude-create-images.html">האם קלוד יכול ליצור תמונות</a>. ולהקליד בקול בכל מקום במחשב: <a href="article-claude-quick-write.html">Quick write</a>. ואיך מורידים את האפליקציה? <a href="article-download-claude-desktop.html">הורדת קלוד למחשב</a>. ורוצים קלוד בתוך הדפדפן? <a href="article-claude-chrome-extension.html">תוסף קלוד לכרום</a>.</p>
 
             <h2>איפה משתמשים בו</h2>
             {table(["איפה", "איך נכנסים", "למה זה טוב"], [
@@ -5279,7 +5279,7 @@ build_article(
                 ("כותבים בעברית", ['שואלים משהו אמיתי, למשל: "תעזור לי לכתוב הודעה לבעל הדירה".']),
                 ("מבקשים תיקון", ['לא אהבת? כותבים "קצר יותר" או "פחות רשמי", והוא מתקן.']),
             ])}
-            <p class="more-link">רוצים אפליקציה על המחשב או בטלפון: <a href="article-download-claude-desktop.html">הורדת קלוד למחשב</a>.</p>
+            <p class="more-link">רוצים אפליקציה על המחשב או בטלפון: <a href="article-download-claude-desktop.html">הורדת קלוד למחשב</a>. וקלוד בתוך כרום: <a href="article-claude-chrome-extension.html">תוסף קלוד לכרום</a>.</p>
 
             <h2>האם קלוד עובד בעברית</h2>
             <p>כן. כותבים לקלוד בעברית רגילה והוא עונה בעברית. אותו דבר בקלוד קוד: מסבירים במילים מה לבנות, והוא בונה.</p>
@@ -5765,7 +5765,7 @@ build_article(
                 ("עבודה מראש", "הוא מתחיל משימה בלי שביקשתם, ושואל אתכם לפני צעד רגיש"),
                 ("עבודה גם כשהטלפון סגור", "הוא רץ על מחשב משלו בענן, ולכן ממשיך אחרי שסוגרים את האפליקציה"),
             ])}
-            <p class="more-link">ההבדל בינו לבין קלוד קוד וקלוד Cowork: <a href="article-claude-code-vs-cowork.html">קלוד קוד או Cowork</a>.</p>
+            <p class="more-link">ההבדל בינו לבין קלוד קוד וקלוד Cowork: <a href="article-claude-code-vs-cowork.html">קלוד קוד או Cowork</a>. וקלוד בתוך הדפדפן: <a href="article-claude-chrome-extension.html">תוסף קלוד לכרום</a>.</p>
 
             <h2>איך סוכן AI אישי כמו דואט עובד</h2>
             {steps([
@@ -5838,6 +5838,100 @@ build_article(
     lead="קלוד דואט הוא סוכן AI אישי של Anthropic. הוא שולח דף בוקר, מכין לפגישות ומתחיל משימות לפני שביקשתם. הוא כלול ב-Pro ומעלה, בלי תוספת תשלום.",
     visual=ILL_DUET,
     date="20 בדצמבר 2026",
+)
+
+
+ILL_CHROME = """<div class="ill ill-ch" aria-hidden="true">
+    <div class="ch-win">
+        <div class="ch-bar"><i></i><i></i><i></i><span>mail.example.com</span></div>
+        <div class="ch-body">
+            <div class="ch-page"><b></b><u></u><u></u><u></u><em>שלח</em></div>
+            <div class="ch-panel">
+                <small>Claude</small>
+                <div class="ch-msg"><p>מלא לי את הטופס מהפרטים בגיליון</p></div>
+                <div class="ch-msg ch-ans"><p>מילאתי 4 שדות. לשלוח?</p><span class="ch-btns"><em>כן</em><em>עוד לא</em></span></div>
+            </div>
+        </div>
+    </div>
+</div>"""
+
+build_article(
+    "article-claude-chrome-extension.html",
+    "תוסף קלוד לכרום: מה הוא עושה ואיך מתקינים",
+    "תוסף קלוד לכרום (Claude in Chrome) פותח את קלוד בחלונית בצד הדפדפן, והוא יכול ללחוץ ולמלא טפסים בשבילכם. איך מתקינים, כמה עולה, אם זה בטוח ומה עושים כשלא מתחבר.",
+    5,
+    f"""
+            <h2>מה זה תוסף קלוד לכרום</h2>
+            <p>תוסף הוא תוספת קטנה שמתקינים בדפדפן, כמו אפליקציה בטלפון. התוסף של קלוד נקרא Claude in Chrome, והוא פותח חלונית עם קלוד בצד של כרום. קלוד רואה את הדף שפתוח אצלכם, ויכול ללחוץ על כפתורים, להקליד ולמלא טפסים באתרים שכבר התחברתם אליהם (<a href="https://support.claude.com/en/articles/12012173-getting-started-with-claude-in-chrome" target="_blank" rel="noopener">מרכז העזרה</a>).</p>
+            <p>דמיינו עוזר שיושב לידכם ליד המחשב, מחזיק את העכבר שלכם, ואתם רואים כל מה שהוא עושה. אם אתם מכירים את הצ'אט של קלוד, זה אותו קלוד, רק בתוך הדפדפן: <a href="article-what-is-claude.html">מה זה קלוד</a>.</p>
+
+            <h2>מה אפשר לעשות עם התוסף</h2>
+            {rows_html([
+                ("סיכום והשוואה", "קלוד קורא כמה לשוניות פתוחות ומשווה ביניהן. גוררים לשוניות לקבוצה שלו והוא רואה את כולן"),
+                ("העתקת פרטים ומילוי טפסים", "הוא שולף פרטים מדף אחד ומכניס אותם לטופס או למסמך, בלי שתעתיקו אחד אחד"),
+                ("עבודה ברקע", "הוא ממשיך במשימה גם כשעוברים ללשונית אחרת, כל עוד כרום פתוח"),
+                ("קבצים מוכנים", "הוא יכול להחזיר קובץ Excel, מצגת או דוח, בלי שתעתיקו ותדביקו"),
+                ("בדיקת אתר למי שבונה אחד", "הוא קורא שגיאות מהדפדפן ובודק שהדף שבניתם עובד"),
+            ])}
+
+            <h2>איך מתקינים את התוסף</h2>
+            {steps([
+                ("פותחים את גוגל כרום", ["הוראות ההתקנה הרשמיות מדברות על גוגל כרום. במכשירי נייד ובדפדפנים אחרים מרכז העזרה כותב שהוא לא נתמך."]),
+                ("מחפשים אותו בחנות של כרום", ["החנות נקראת Chrome Web Store. מחפשים Claude in Chrome, או לוחצים על Add to Chrome בדף <a href='https://claude.com/chrome' target='_blank' rel='noopener'>claude.com/chrome</a>."]),
+                ("לוחצים Add to Chrome", ["כרום מוסיף את התוסף ומציג רשימת הרשאות."]),
+                ("מתחברים עם חשבון קלוד", ["אותו חשבון שאתם משתמשים בו באתר ובאפליקציה. אין לכם? <a href='article-what-is-claude.html'>איך פותחים חשבון</a>."]),
+                ("מצמידים את התוסף", ["לוחצים על סמל חתיכת הפאזל בסרגל של כרום, ואז על סיכת התליה ליד Claude. כך הסמל תמיד בהישג יד."]),
+                ("פותחים את החלונית", ["לוחצים על סמל Claude, והחלונית נפתחת בצד ונשארת פתוחה בזמן שגולשים."]),
+            ])}
+
+            <h2>הורדת תוסף קלוד לכרום: בחינם או בתשלום</h2>
+            <p>דף המוצר של Anthropic כותב שהתוסף זמין בכל המסלולים בתשלום. במסלול החינמי הוא לא כלול.</p>
+            {table(["מסלול", "התוסף"], [
+                ["Free", "לא כלול"],
+                ["Pro, Max, Ultra", "כלול"],
+                ["Team", "כלול, והמנהל של הארגון יכול להגביל באילו אתרים הוא עובד"],
+                ["Enterprise", "כלול, אבל בעל החשבון בארגון צריך להפעיל אותו"],
+            ])}
+            <p>מה כלול בחינם: <a href="article-claude-free.html">קלוד בחינם</a>. כמה עולה מסלול: <a href="article-claude-usage-credits.html">מנוי וקרדיטים בקלוד</a>.</p>
+
+            <h2>האם התוסף בטוח</h2>
+            <p>Anthropic עצמה כותבת שהוא "עדיין מסוכן", גם עם מערכות הגנה. הסיכון הראשי נקרא prompt injection: אתר יכול להחביא בתוך הדף הוראות לקלוד, כמו פתק שמישהו הדביק על דלת. קלוד עלול לקרוא את הפתק ולציית.</p>
+            {rows_html([
+                ("מה Anthropic ממליצה לא לעשות", "בנקים, ניהול סיסמאות, מידע רפואי ומה שקשור להתחברויות"),
+                ("על מה קלוד שואל", "הוא עוצר ומחכה לאישור שלכם לפני קנייה, פעולה כספית וכל דבר שאי אפשר לבטל"),
+                ("מצב אישור אוטומטי", "קלוד בודק כל פעולה לפני שהוא מבצע אותה, ועוצר כשצריך אתכם. זו ברירת המחדל בחלונית"),
+                ("מצב הרשאות (Permissions Mode)", "אתם מאשרים אתר אחרי אתר"),
+            ])}
+            <div class="note-box"><b>מה אנחנו בוחרים:</b> מתחילים במצב הרשאות, על אתרים מוכרים ועל משימות שאפשר לראות איך הן מסתיימות.</div>
+
+            <h2>תוסף קלוד קוד לכרום</h2>
+            <p>יש גם חיבור בין התוסף לקלוד קוד, הכלי של קלוד לבניית אתרים ותוכנות. קלוד קוד בונה את האתר, והתוסף פותח אותו בדפדפן, לוחץ, בודק ומדווח על שגיאות. מה זה קלוד קוד: <a href="article-what-is-claude-code.html">מה זה קלוד קוד</a>.</p>
+            {steps([
+                ("מתקינים את התוסף", ["צריך גרסה 1.0.36 ומעלה."]),
+                ("מפעילים את קלוד קוד עם הכרום", ["כותבים בחלון שבו קלוד קוד רץ: claude --chrome"]),
+                ("מבקשים ממנו לבדוק משהו", ["למשל לפתוח את האתר שבניתם ולנסות למלא את טופס ההתחברות."]),
+            ])}
+            <p>צריך מנוי ישיר של Anthropic. <a href="course.html">הקורס החינמי של קלוד קוד</a> מתחיל מההתחלה.</p>
+
+            <h2>קלוד קוד לא מזהה את התוסף</h2>
+            <p>התיעוד הרשמי מציע לעבור על זה לפי הסדר:</p>
+            {rows_html([
+                ("בדיקה שהוא מותקן", "פותחים בכרום את הכתובת chrome://extensions ובודקים שהתוסף מופיע ומופעל"),
+                ("חיבור מחדש", "כותבים בקלוד קוד /chrome ובוחרים באפשרות לחבר מחדש (Reconnect extension)"),
+                ("הפעלה מחדש", "סוגרים ופותחים את כרום ואת קלוד קוד"),
+            ])}
+            <p>תקלות אחרות בקלוד קוד: <a href="article-claude-code-not-working.html">קלוד קוד לא עובד</a>.</p>
+
+            <h2>שאלות נפוצות</h2>
+            {faq_html([
+                ("האם הוא עובד ב-Windows?", "כן. התיעוד של קלוד קוד מתאר את החיבור ב-Windows, ב-macOS וב-Linux."),
+                ("האם אפשר להשתמש בסקילים בתוסף?", "כן. סקילים, תוספים וחיבורים שהגדרתם זמינים בחלונית. מה זה סקיל: <a href='article-claude-skills.html'>10 סקילים לקלוד</a>."),
+            ])}
+            <p class="art-src">מקורות: <a href="https://claude.com/chrome" target="_blank" rel="noopener">דף המוצר</a>, <a href="https://support.claude.com/en/articles/12012173-getting-started-with-claude-in-chrome" target="_blank" rel="noopener">מרכז העזרה</a>, <a href="https://code.claude.com/docs/en/chrome" target="_blank" rel="noopener">תיעוד קלוד קוד</a>. נבדק ב-30 בדצמבר 2026.</p>""",
+    seo_title="תוסף קלוד לכרום: מה הוא עושה ואיך מתקינים",
+    lead="תוסף קלוד לכרום פותח את קלוד בחלונית בצד הדפדפן. הוא קורא את הדף שפתוח, ויכול ללחוץ ולמלא טפסים בשבילכם. צריך מנוי בתשלום, ובמסלול החינמי הוא לא כלול.",
+    visual=ILL_CHROME,
+    date="30 בדצמבר 2026",
 )
 
 

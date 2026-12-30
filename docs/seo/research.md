@@ -230,3 +230,5 @@
 - 2026-12-25, https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork ו-https://claude.com/product/cowork: Cowork רץ בענן; משימות מתחילות בדסקטופ, באתר או בטלפון (Pro, Max, Ultra, Team; Enterprise כשבעלים מפעיל); דפדפן פנימי בצד בדסקטופ (Pro, Max, Ultra, Team); חלקים שרצים במקביל; משימות מתוזמנות. עודכן המאמר /article-claude-code-vs-cowork (ביטוי ראשי: claude cowork / מה זה claude cowork) במקום מאמר חדש.
 
 - 2026-12-29: פורסם /article-muse-vs-claude, באישור בעל האתר אחרי שראה אותו (שאלה מקבוצת פייסבוק; בריף: docs/seo/brief-muse-vs-claude.md). ביטוי ראשי: מיוז או קלוד. זנב: מיוז מה זה, muse מחיר, muse בעברית. קישורים נכנסים: article-what-is-ai-agent, article-claude-duet, article-what-is-claude-code. המאמר "קלוד דואט או מיוז" נשאר מוסר. מיוז נפתח בישראל ב-17.12.2026 לפי העיתונות; מטא לא פרסמה מחיר בשקלים. לבדוק שוב כשתפרסם.
+
+- 30.12.2026: פורסם article-claude-chrome-extension (תוסף קלוד לכרום: מה הוא עושה ואיך מתקינים). ביטוי ראשי: תוסף קלוד לכרום. זנב: התקנת/הורדת תוסף קלוד לכרום, תוסף קלוד קוד לכרום. מקשרים אליו: what-is-claude, claude-duet, download-claude-desktop. הבא בתור: Trends breakout נוסף אם יופיע.
