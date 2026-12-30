@@ -231,7 +231,7 @@ def build_skill(s):
         dl = (f'<div class="sk-btns"><a href="{s["zip"]}" class="a2-btn" download>הורדה חינם (ZIP)</a></div>'
               + '<dl class="sk-dl">'
               + f'<div><dt>מה הוא שולח לאתר</dt><dd>{s["sends"]}</dd></div>'
-              + '<div><dt>גרסה ורישיון</dt><dd>1.2.1, ברישיון MIT. רשימת השינויים נמצאת בתוך הקובץ.</dd></div></dl>'
+              + '<div><dt>גרסה ורישיון</dt><dd>1.2.2, ברישיון MIT. רשימת השינויים נמצאת בתוך הקובץ.</dd></div></dl>'
               + install_html())
     else:
         dl = (f'<div class="sk-btns"><a href="{zip_url(s["src"])}" class="a2-btn" download>הורדה חינם (ZIP)</a>'
